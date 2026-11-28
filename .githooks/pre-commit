@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs the playground checker before every commit. Install with:
+#   git config core.hooksPath .githooks
+# (Claude sessions do this automatically at startup.)
+cd "$(git rev-parse --show-toplevel)" || exit 1
+python3 .playground/build_index.py >/dev/null && git add index.html
+python3 .playground/validate.py --quiet || {
+  echo
+  echo "Commit blocked by playground rules. See MANIFESTO.md."
+  exit 1
+}
