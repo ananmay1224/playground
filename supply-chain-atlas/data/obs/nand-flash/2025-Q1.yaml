@@ -1,0 +1,15 @@
+# Off-Season Slowdown and Inventory Pressure Drive Over 20% QoQ Revenue Drop for Top Five NAND Flash Brands in 1Q25, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# Only the top five are listed; their shares are of the whole market.
+source: trendforce-nand-1q25
+period: 2025-Q1
+shares: {basis: revenue, denominator: global NAND flash revenue}
+output: {unit: USD}
+total: {value: 1.20226e+10, unit: USD}
+covers: 0.913
+rows:
+  - {from: samsung, shares: 0.319, output: 4.2e+09}
+  - {from: sk-hynix, shares: 0.166, output: 2.1866e+09, notes: "SK Group"}
+  - {from: micron, shares: 0.154, output: 2.025e+09}
+  - {from: kioxia, shares: 0.146, output: 1.916e+09}
+  - {from: sandisk, shares: 0.129, output: 1.695e+09}

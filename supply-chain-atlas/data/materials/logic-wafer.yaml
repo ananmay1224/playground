@@ -1,0 +1,7 @@
+id: logic-wafer
+name: Logic wafer (all nodes)
+category: semiconductor
+notes: >
+  Processed logic wafers, from foundries or made in-house. Not used directly in the
+  bill of materials; it holds market data that's only reported across all nodes (e.g.
+  TrendForce foundry revenue). Use the two slices below for inputs.

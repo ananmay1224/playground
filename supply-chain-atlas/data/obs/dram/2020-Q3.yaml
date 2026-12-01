@@ -1,0 +1,14 @@
+# Rising Shipments and Falling Prices Limit DRAM Revenue Growth for 3Q20 to Merely 2% QoQ, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-dram-3q20
+period: 2020-Q3
+shares: {basis: revenue, denominator: global DRAM revenue}
+output: {unit: USD}
+market: {value: 1.7457e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.413, output: 7.214e+09}
+  - {from: sk-hynix, shares: 0.282, output: 4.928e+09}
+  - {from: micron, shares: 0.25, output: 4.371e+09}
+  - {from: nanya, shares: 0.03, output: 5.22e+08}
+  - {from: winbond, shares: 0.009, output: 1.56e+08}
+  - {from: psmc, shares: 0.003, output: 5.7e+07}

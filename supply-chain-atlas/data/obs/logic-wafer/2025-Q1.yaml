@@ -1,0 +1,20 @@
+# Tariff Effects and China Subsidies Soften 1Q25 Downturn; Foundry Revenue Decline Narrows to 5.4%, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# Samsung counts its foundry business only (from 2Q23; earlier releases included System LSI).
+source: trendforce-foundry-1q25
+period: 2025-Q1
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 3.6403e+10, unit: USD}
+covers: 0.97
+rows:
+  - {from: tsmc, shares: 0.676, output: 2.5517e+10}
+  - {from: samsung, shares: 0.077, output: 2.893e+09}
+  - {from: smic, shares: 0.06, output: 2.247e+09}
+  - {from: umc, shares: 0.047, output: 1.759e+09}
+  - {from: globalfoundries, shares: 0.042, output: 1.575e+09}
+  - {from: hua-hong, shares: 0.027, output: 1.011e+09}
+  - {from: vis, shares: 0.01, output: 3.63e+08}
+  - {from: tower, shares: 0.009, output: 3.58e+08}
+  - {from: nexchip, shares: 0.009, output: 3.53e+08}
+  - {from: psmc, shares: 0.009, output: 3.27e+08}

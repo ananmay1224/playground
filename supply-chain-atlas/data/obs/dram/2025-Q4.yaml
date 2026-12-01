@@ -1,0 +1,15 @@
+# Price Rally Drives 4Q25 DRAM Revenue Up 29.4%; Samsung Regains No. 1 Market Share, Says TrendForce
+# From 1Q25 TrendForce's DRAM coverage includes Chinese suppliers, inside 'Others' until CXMT is listed by name.
+# Taken from the release text; the table image wasn't transcribed.
+source: trendforce-dram-4q25
+period: 2025-Q4
+shares: {basis: revenue, denominator: global DRAM revenue}
+output: {unit: USD}
+market: {value: 5.358e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.36, output: 1.93e+10}
+  - {from: sk-hynix, shares: 0.321, output: 1.722e+10}
+  - {from: micron, shares: 0.224, output: 1.198e+10}
+  - {from: nanya, shares: {value: 0.0181, estimated: true}, output: 9.7e+08, notes: "share computed as revenue / the stated market total"}
+  - {from: winbond, shares: {value: 0.00554, estimated: true}, output: 2.97e+08, notes: "share computed as revenue / the stated market total"}
+  - {from: psmc, shares: {value: 0.000616, estimated: true}, output: 3.3e+07, notes: "share computed as revenue / the stated market total"}

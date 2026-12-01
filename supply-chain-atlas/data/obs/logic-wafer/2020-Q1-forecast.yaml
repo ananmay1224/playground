@@ -1,0 +1,21 @@
+# Foundry Revenue Estimated to Grow by 30% YoY in 1Q20, while COVID-19 Pandemic May Hinder Future Market Demand, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# TrendForce's projection, published before the quarter ended (revenue marked 'E' in its table).
+source: trendforce-foundry-1q20-forecast
+period: 2020-Q1
+forecast: true
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 1.806e+10, unit: USD}
+covers: 0.957
+rows:
+  - {from: tsmc, shares: 0.541, output: 1.02e+10}
+  - {from: samsung, shares: 0.159, output: 2.996e+09}
+  - {from: globalfoundries, shares: 0.077, output: 1.452e+09}
+  - {from: umc, shares: 0.074, output: 1.397e+09}
+  - {from: smic, shares: 0.045, output: 8.48e+08}
+  - {from: tower, shares: 0.016, output: 3e+08}
+  - {from: vis, shares: 0.014, output: 2.58e+08}
+  - {from: psmc, shares: 0.013, output: 2.51e+08}
+  - {from: hua-hong, shares: 0.011, output: 2e+08}
+  - {from: db-hitek, shares: 0.008, output: 1.58e+08}

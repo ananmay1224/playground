@@ -1,0 +1,57 @@
+# Sources that publish on a schedule. Each source in sources.yaml that is one
+# issue of a feed says so with `feed:`. `python -m atlas due` lists the issues
+# we haven't captured yet. See docs/model/feeds.md for the capture workflow.
+
+- id: trendforce-dram-quarterly
+  publisher: TrendForce
+  title: Quarterly DRAM revenue ranking
+  materials: [dram]
+  cadence: quarterly
+  url: https://www.trendforce.com/presscenter/news/Semiconductors
+  find: Title names a quarter (e.g. "3Q26") plus "DRAM" and "revenue". The ranking is a table image in the release.
+  notes: Usually 7 to 12 weeks after the quarter ends. Revises the prior quarter in its second column.
+
+- id: trendforce-nand-quarterly
+  publisher: TrendForce
+  title: Quarterly NAND flash revenue ranking
+  materials: [nand-flash]
+  cadence: quarterly
+  url: https://www.trendforce.com/presscenter/news/Semiconductors
+  find: Title names a quarter plus "NAND Flash" and "revenue". Top five only since 1Q25.
+  notes: Some quarters have no release (3Q25 was only found as the prior-quarter column of 4Q25).
+
+- id: trendforce-foundry-quarterly
+  publisher: TrendForce
+  title: Quarterly top-10 foundry revenue ranking
+  materials: [logic-wafer]
+  cadence: quarterly
+  url: https://www.trendforce.com/presscenter/news/Semiconductors
+  find: Title names a quarter plus "Foundries" or "Foundry Revenue".
+  notes: Until 1Q21 these were projections published mid-quarter (store them with forecast true). Actuals come about 10 weeks after quarter end.
+
+- id: mercury-cpu-quarterly
+  publisher: Mercury Research (via press)
+  title: Quarterly x86 CPU market share
+  materials: [notebook-cpu]
+  cadence: quarterly
+  url: https://www.theregister.com/
+  find: Search for "Mercury Research" plus the quarter. The report itself is paid; cite the article.
+  notes: x86 only. Mobile shares are usually given; whether by units or revenue often isn't.
+
+- id: intel-10k
+  publisher: SEC EDGAR
+  title: Intel annual report (10-K)
+  materials: [notebook-cpu, leading-edge-logic-wafer]
+  cadence: annual
+  url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000050863&type=10-K
+  find: The newest 10-K. Check "Properties" for fab and assembly countries.
+  notes: Facility evidence, not shares. Fiscal year ends late December; filed about a month later.
+
+- id: amd-10k
+  publisher: SEC EDGAR
+  title: AMD annual report (10-K)
+  materials: [notebook-cpu]
+  cadence: annual
+  url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000002488&type=10-K
+  find: The newest 10-K. Check "Properties" and the manufacturing risk factors.
+  notes: Facility and supplier evidence, not shares.

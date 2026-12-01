@@ -1,0 +1,14 @@
+# NAND Flash Giants Suffer Revenue Loss of 16.8% in 4Q18, Dragged Down by Falling Prices, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-nand-4q18
+period: 2018-Q4
+shares: {basis: revenue, denominator: global NAND flash revenue}
+output: {unit: USD}
+market: {value: 1.41599e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.304, output: 4.3043e+09}
+  - {from: kioxia, shares: 0.193, output: 2.7315e+09, notes: "Toshiba"}
+  - {from: micron, shares: 0.154, output: 2.179e+09}
+  - {from: western-digital, shares: 0.153, output: 2.173e+09}
+  - {from: sk-hynix, shares: 0.112, output: 1.5876e+09}
+  - {from: intel, shares: 0.078, output: 1.107e+09}

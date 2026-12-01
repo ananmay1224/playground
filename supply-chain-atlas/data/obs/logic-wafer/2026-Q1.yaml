@@ -1,0 +1,20 @@
+# Strong AI Demand and Early Consumer Electronics Inventory Build Drive Top 10 Foundries to 3.7% QoQ Revenue Growth in 1Q26, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# Samsung counts its foundry business only (from 2Q23; earlier releases included System LSI).
+source: trendforce-foundry-1q26
+period: 2026-Q1
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 4.7953e+10, unit: USD}
+covers: 0.968
+rows:
+  - {from: tsmc, shares: 0.723, output: 3.5855e+10}
+  - {from: samsung, shares: 0.065, output: 3.201e+09}
+  - {from: smic, shares: 0.051, output: 2.505e+09}
+  - {from: umc, shares: 0.039, output: 1.93e+09}
+  - {from: globalfoundries, shares: 0.033, output: 1.634e+09}
+  - {from: hua-hong, shares: 0.025, output: 1.23e+09}
+  - {from: tower, shares: 0.008, output: 4.14e+08}
+  - {from: nexchip, shares: 0.008, output: 4e+08}
+  - {from: vis, shares: 0.008, output: 3.98e+08}
+  - {from: psmc, shares: 0.008, output: 3.86e+08}

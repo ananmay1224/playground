@@ -1,0 +1,15 @@
+# Combined Revenue of Top Five Global NAND Flash Suppliers Rose by 83.7% QoQ for 1Q26 as Supply Shortages Drove Price Hikes
+# Transcribed from the ranking table image in the release.
+# Only the top five are listed; their shares are of the whole market.
+source: trendforce-nand-1q26
+period: 2026-Q1
+shares: {basis: revenue, denominator: global NAND flash revenue}
+output: {unit: USD}
+total: {value: 3.89037e+10, unit: USD}
+covers: 0.909
+rows:
+  - {from: samsung, shares: 0.316, output: 1.35101e+10}
+  - {from: sk-hynix, shares: 0.176, output: 7.5336e+09, notes: "SK Group"}
+  - {from: kioxia, shares: 0.139, output: 5.96e+09}
+  - {from: micron, shares: 0.139, output: 5.95e+09}
+  - {from: sandisk, shares: 0.139, output: 5.95e+09}

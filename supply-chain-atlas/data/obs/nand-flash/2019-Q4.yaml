@@ -1,0 +1,14 @@
+# Driven by Strong Demand from Data Center Clients, 4Q19 NAND Flash Revenue Grows 8.5%, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-nand-4q19
+period: 2019-Q4
+shares: {basis: revenue, denominator: global NAND flash revenue}
+output: {unit: USD}
+market: {value: 1.2546e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.355, output: 4.4511e+09}
+  - {from: kioxia, shares: 0.187, output: 2.3407e+09}
+  - {from: western-digital, shares: 0.147, output: 1.838e+09}
+  - {from: micron, shares: 0.113, output: 1.422e+09}
+  - {from: intel, shares: 0.097, output: 1.217e+09}
+  - {from: sk-hynix, shares: 0.096, output: 1.2074e+09}

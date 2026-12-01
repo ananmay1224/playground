@@ -1,0 +1,14 @@
+# Sustained by Upsurge in Bit Shipments, Global 2Q22 DRAM Revenue Grows by 6.5% QoQ, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-dram-2q22
+period: 2022-Q2
+shares: {basis: revenue, denominator: global DRAM revenue}
+output: {unit: USD}
+market: {value: 2.5594e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.435, output: 1.113e+10}
+  - {from: sk-hynix, shares: 0.274, output: 7.011e+09}
+  - {from: micron, shares: 0.245, output: 6.271e+09}
+  - {from: nanya, shares: 0.024, output: 6.13e+08}
+  - {from: winbond, shares: 0.009, output: 2.39e+08}
+  - {from: psmc, shares: 0.002, output: 6.3e+07}

@@ -1,0 +1,14 @@
+# NAND Flash Industry Revenue Grows 2.9% in 3Q23, Expected to Surge Over 20% in Q4, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# From 1Q23 TrendForce uses calendar quarters for every supplier (Micron's fiscal quarters were used before).
+source: trendforce-nand-3q23
+period: 2023-Q3
+shares: {basis: revenue, denominator: global NAND flash revenue}
+output: {unit: USD}
+market: {value: 9.2291e+09, unit: USD}
+rows:
+  - {from: samsung, shares: 0.314, output: 2.9e+09}
+  - {from: sk-hynix, shares: 0.202, output: 1.864e+09, notes: "SK Group"}
+  - {from: western-digital, shares: 0.169, output: 1.556e+09}
+  - {from: kioxia, shares: 0.145, output: 1.336e+09}
+  - {from: micron, shares: 0.125, output: 1.15e+09}

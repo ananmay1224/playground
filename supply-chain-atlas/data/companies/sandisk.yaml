@@ -1,0 +1,7 @@
+id: sandisk
+name: SanDisk
+hq_country: US
+valid_from: "2025-02"
+notes: >
+  Runs its NAND fabs jointly with Kioxia in Japan. This id is the company spun off
+  from Western Digital in February 2025; the older SanDisk was part of WD from 2016.

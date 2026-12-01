@@ -1,0 +1,15 @@
+# NAND Flash Revenue Surged Over 20% in 2Q25, SK Group Market Share Jumped to 21%, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# Only the top five are listed; their shares are of the whole market.
+source: trendforce-nand-2q25
+period: 2025-Q2
+shares: {basis: revenue, denominator: global NAND flash revenue}
+output: {unit: USD}
+total: {value: 1.46712e+10, unit: USD}
+covers: 0.93
+rows:
+  - {from: samsung, shares: 0.329, output: 5.2e+09}
+  - {from: sk-hynix, shares: 0.211, output: 3.3352e+09, notes: "SK Group"}
+  - {from: kioxia, shares: 0.135, output: 2.135e+09}
+  - {from: micron, shares: 0.133, output: 2.1e+09}
+  - {from: sandisk, shares: 0.12, output: 1.901e+09}

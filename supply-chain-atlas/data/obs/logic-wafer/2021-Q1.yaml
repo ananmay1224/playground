@@ -1,0 +1,18 @@
+# Quarterly Revenue of Top 10 Foundries Breaks Records in 1Q21 Owing to Price Hikes Caused by Tight Foundry Capacities, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-foundry-1q21
+period: 2021-Q1
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 2.2753e+10, unit: USD}
+covers: 0.96
+rows:
+  - {from: tsmc, shares: 0.55, output: 1.2902e+10}
+  - {from: samsung, shares: 0.17, output: 4.108e+09}
+  - {from: umc, shares: 0.07, output: 1.677e+09}
+  - {from: globalfoundries, shares: 0.05, output: 1.301e+09}
+  - {from: smic, shares: 0.05, output: 1.104e+09}
+  - {from: psmc, shares: 0.02, output: 3.88e+08}
+  - {from: tower, shares: 0.01, output: 3.47e+08}
+  - {from: vis, shares: 0.01, output: 3.27e+08}
+  - {from: hua-hong, shares: 0.02, output: 6e+08, notes: "HHGrace 305 + HLMC 295, each 1%; summed"}

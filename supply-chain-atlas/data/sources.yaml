@@ -1,0 +1,782 @@
+# Every number in data/ points at one of these.
+# `published` is when the information became public. Backtests (--as-of) hide
+# anything published later, so get this date right.
+
+- id: trendforce-dram-4q25
+  title: "Price Rally Drives 4Q25 DRAM Revenue Up 29.4%; Samsung Regains No. 1 Market Share"
+  url: https://www.trendforce.com/presscenter/news/20260226-12937.html
+  publisher: TrendForce
+  published: 2026-02-26
+  retrieved: 2026-11-28
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-nand-4q25
+  title: "AI Server Storage Demand Surges; Top Five NAND Flash Suppliers Post 23.8% QoQ Revenue Growth in 4Q25"
+  url: https://www.trendforce.com/presscenter/news/20260303-12943.html
+  publisher: TrendForce
+  published: 2026-03-03
+  retrieved: 2026-11-28
+  feed: trendforce-nand-quarterly
+
+- id: register-mercury-q4-2025
+  title: "AMD climbs in desktop and server CPUs while Intel battles supply squeeze (Mercury Research Q4 2025)"
+  url: https://www.theregister.com/2026/02/13/amd_intel_market_share/
+  publisher: The Register
+  published: 2026-02-13
+  retrieved: 2026-11-28
+  feed: mercury-cpu-quarterly
+
+- id: trendforce-foundry-2q25
+  title: "2Q25 Foundry Revenue Surges 14.6% to Record High, TSMC's Market Share Hits 70%"
+  url: https://www.trendforce.com/presscenter/news/20250901-12691.html
+  publisher: TrendForce
+  published: 2025-09-01
+  retrieved: 2026-11-28
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-china-2025
+  title: "Memory Giants' China Investments Soar in 2025: Samsung Xi'an Up 67%, SK hynix Wuxi, Dalian Hit Trillion-Won"
+  url: https://www.trendforce.com/news/2026/03/27/news-memory-giants-china-investments-soar-in-2025-samsung-xian-up-67-5-sk-hynix-wuxi-dalian-hit-trillion-won/
+  publisher: TrendForce
+  published: 2026-03-27
+  retrieved: 2026-11-28
+
+- id: trendforce-skhynix-2026-08
+  title: "SK hynix's Chongqing Sale Plan Signals a Global Production Reset, Not a China Exit"
+  url: https://www.trendforce.com/news/2026/08/10/news-sk-hynixs-chongqing-sale-plan-signals-a-global-production-reset-not-a-china-exit-or-full-ownership-of-every-site/
+  publisher: TrendForce
+  published: 2026-08-10
+  retrieved: 2026-11-28
+
+- id: taipeitimes-micron-2023-09
+  title: "Micron invests in Taichung fab"
+  url: https://taipeitimes.com/News/biz/archives/2023/09/11/2003806037
+  publisher: Taipei Times (CNA)
+  published: 2023-09-11
+  retrieved: 2026-11-28
+
+- id: intel-10k-2024
+  title: "Intel Corporation Form 10-K, fiscal year 2024"
+  url: https://www.sec.gov/Archives/edgar/data/50863/000005086325000009/intc-20241228.htm
+  publisher: SEC EDGAR
+  published: 2025-01-31
+  retrieved: 2026-11-29
+  feed: intel-10k
+  # Lists wafer fabs (Oregon, Arizona, Ireland, Israel) and assembly and test in Costa Rica, China, Malaysia and Vietnam. Names Intel Products (Chengdu).
+
+- id: amd-10k-2024
+  title: "Advanced Micro Devices Form 10-K, fiscal year 2024"
+  url: https://www.sec.gov/Archives/edgar/data/0000002488/000000248825000012/amd-20241228.htm
+  publisher: SEC EDGAR
+  published: 2025-02-05
+  retrieved: 2026-11-29
+  feed: amd-10k
+  # TSMC makes AMD's CPUs and GPUs at 7 nm and below. Most assembly and test is done by two joint ventures with Tongfu Microelectronics (AMD holds 15%), in China and Malaysia.
+
+- id: intel-10k-2025
+  title: "Intel Corporation Form 10-K, fiscal year 2025"
+  url: https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm
+  publisher: SEC EDGAR
+  published: 2026-01-23
+  retrieved: 2026-11-30
+  feed: intel-10k
+  # Used for inventories and cost of sales (inventory days). Figures read from the filing's XBRL data.
+
+- id: amd-10k-2025
+  title: "Advanced Micro Devices Form 10-K, fiscal year 2025"
+  url: https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm
+  publisher: SEC EDGAR
+  published: 2026-02-04
+  retrieved: 2026-11-30
+  feed: amd-10k
+  # Used for inventories and cost of sales (inventory days). Figures read from the filing's XBRL data.
+
+# ---------------------------------------------------------------- TrendForce quarterly rankings, backfilled
+# Found by crawling TrendForce's press center (Semiconductors). Numbers come from each
+# release's ranking table image. Ids: trendforce-<product>-<quarter>[-forecast].
+
+- id: trendforce-nand-4q18
+  title: "NAND Flash Giants Suffer Revenue Loss of 16.8% in 4Q18, Dragged Down by Falling Prices, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20190221-10105.html
+  publisher: TrendForce
+  published: 2019-02-21
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-dram-4q18
+  title: "DRAM Revenue Took a Turn for the Worse in 4Q18; Suppliers Declining in Profitability, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20190225-10106.html
+  publisher: TrendForce
+  published: 2019-02-25
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-foundry-1q19-forecast
+  title: "Global Top Ten IC Foundries Ranked for 1Q19, with TSMC Expected to Reach 48.1% Market Share, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20190318-10113.html
+  publisher: TrendForce
+  published: 2019-03-18
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-nand-1q19
+  title: "Revenues for NAND Flash Brands 1Q Fall by 23.8% QoQ While Prices Fall Non-stop in 2Q, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20190530-10141.html
+  publisher: TrendForce
+  published: 2019-05-30
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-2q19-forecast
+  title: "Global Top Ten Foundries for 2Q19 Perform Less-than-expected Due to Sliding Demand and High Inventories, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20190613-10149.html
+  publisher: TrendForce
+  published: 2019-06-13
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-dram-2q19
+  title: "2Q19 DRAM Revenue Falls by 9.1% QoQ, with 3Q19 Quotes Still Set to Fall, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20190808-10172.html
+  publisher: TrendForce
+  published: 2019-08-08
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-nand-2q19
+  title: "Fall in Prices Offset Bit Shipment Growth, with 2Q19 Revenues of NAND Flash Brands Trending Flat from 1Q19, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20190815-10175.html
+  publisher: TrendForce
+  published: 2019-08-15
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-3q19-forecast
+  title: "TrendForce Estimates a 13% QoQ Growth in Global Foundry Revenue for 3Q19; Peak Season Will Be Weaker Than Expected Due to the US-China Trade Dispute"
+  url: https://www.trendforce.com/presscenter/news/20190904-10182.html
+  publisher: TrendForce
+  published: 2019-09-04
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-dram-3q19
+  title: "Demand for Preemptive 3Q19 DRAM Shipment Rises, Pushing Global DRAM Revenue Up by 4%, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20191118-10198.html
+  publisher: TrendForce
+  published: 2019-11-18
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-nand-3q19
+  title: "3Q19 NAND Flash Revenue Grows 10% amidst Resurging Pre-Peak Season Demand for Shipment, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20191125-10200.html
+  publisher: TrendForce
+  published: 2019-11-25
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-dram-4q19
+  title: "Global DRAM Revenue Holds Steady in 4Q19 as Shipment Growth Offsets Price Declines, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20200218-10224.html
+  publisher: TrendForce
+  published: 2020-02-18
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-nand-4q19
+  title: "Driven by Strong Demand from Data Center Clients, 4Q19 NAND Flash Revenue Grows 8.5%, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20200221-10225.html
+  publisher: TrendForce
+  published: 2020-02-21
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-1q20-forecast
+  title: "Foundry Revenue Estimated to Grow by 30% YoY in 1Q20, while COVID-19 Pandemic May Hinder Future Market Demand, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20200319-10246.html
+  publisher: TrendForce
+  published: 2020-03-19
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-dram-1q20
+  title: "As DRAM Market Enters Period of Price Hikes, Revenue Drops by 4.6% QoQ in 1Q20 Due to COVID-19’s Impact on Shipment, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20200513-10308.html
+  publisher: TrendForce
+  published: 2020-05-13
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-nand-1q20
+  title: "NAND Flash Revenue Undergoes 8.3% QoQ Growth in 1Q20 in Light of Surging Demand from Data Centers, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20200525-10332.html
+  publisher: TrendForce
+  published: 2020-05-25
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-2q20-forecast
+  title: "Total Foundry Revenue Increases by 20% YoY in 2Q20, While Market Uncertainties Remain in 2H20, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20200611-10347.html
+  publisher: TrendForce
+  published: 2020-06-11
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-dram-2q20
+  title: "DRAM Revenue Rises by 15.4% in 2Q20, with Possible Decline in Prices Expected for 3Q20, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20200819-10443.html
+  publisher: TrendForce
+  published: 2020-08-19
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-foundry-3q20-forecast
+  title: "Foundry Revenue Projected to Grow by 14% YoY in 3Q20 as Downstream Clients Exhibit Strong Demand, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20200824-10451.html
+  publisher: TrendForce
+  published: 2020-08-24
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-nand-2q20
+  title: "NAND Flash Revenue Rises 6.5% QoQ in 2Q20 Due to Pandemic-Induced Demand Growth for Cloud Services, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20200827-10460.html
+  publisher: TrendForce
+  published: 2020-08-27
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-dram-3q20
+  title: "Rising Shipments and Falling Prices Limit DRAM Revenue Growth for 3Q20 to Merely 2% QoQ, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20201119-10559.html
+  publisher: TrendForce
+  published: 2020-11-19
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-nand-3q20
+  title: "NAND Flash Revenue for 3Q20 up by Only 0.3% QoQ Owing to Weak Server Sales, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20201126-10568.html
+  publisher: TrendForce
+  published: 2020-11-26
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-4q20-forecast
+  title: "Total Revenue of Top 10 Foundries Expected to Increase by 18% YoY in 4Q20 While UMC Overtakes GlobalFoundries for Third Place, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20201207-10587.html
+  publisher: TrendForce
+  published: 2020-12-07
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-foundry-1q21-forecast
+  title: "Revenue of Top 10 Foundries Expected to Increase by 20% YoY in 1Q21 in Light of Fully Loaded Capacities, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20210224-10675.html
+  publisher: TrendForce
+  published: 2021-02-24
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-nand-4q20
+  title: "Owing to High Demand from Smartphone Manufacturers, NAND Flash Revenue Undergoes Mere 2.9% QoQ Decline in 4Q20, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20210303-10687.html
+  publisher: TrendForce
+  published: 2021-03-03
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-dram-4q20
+  title: "DRAM Revenue for 4Q20 Undergoes Modest 1.1% Increase QoQ in Light of Continued Rising Shipment and Falling Prices, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20210304-10690.html
+  publisher: TrendForce
+  published: 2021-03-04
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-dram-1q21
+  title: "DRAM Revenue for 1Q21 Undergoes 8.7% Increase QoQ Thanks to Increased Shipment as Well as Higher Prices, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20210511-10777.html
+  publisher: TrendForce
+  published: 2021-05-11
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-nand-1q21
+  title: "Global NAND Flash Revenue for 1Q21 Rises by 5.1% QoQ Thanks to Better-Than-Expected Demand for Notebooks and Smartphones, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20210526-10803.html
+  publisher: TrendForce
+  published: 2021-05-26
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-1q21
+  title: "Quarterly Revenue of Top 10 Foundries Breaks Records in 1Q21 Owing to Price Hikes Caused by Tight Foundry Capacities, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20210531-10809.html
+  publisher: TrendForce
+  published: 2021-05-31
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-dram-2q21
+  title: "DRAM Revenue Undergoes 26% Increase QoQ for 2Q21 Owing to Rising Quotes and Higher-Than-Expected Shipment, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20210823-10905.html
+  publisher: TrendForce
+  published: 2021-08-23
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-nand-2q21
+  title: "NAND Flash Revenue for 2Q21 Rises by 10.8% QoQ Due to Strong Notebook Demand and Procurements for Data Centers, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20210826-10911.html
+  publisher: TrendForce
+  published: 2021-08-26
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-2q21
+  title: "Foundry Revenue for 2Q21 Reaches Historical High Once Again with 6% QoQ Growth Thanks to Increased ASP and Persistent Demand, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20210831-10914.html
+  publisher: TrendForce
+  published: 2021-08-31
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-dram-3q21
+  title: "DRAM Industry’s Revenue Rises by 10% QoQ for 3Q21 Thanks to Slight Shipment Growth and Ongoing Quote Hikes, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20211116-11007.html
+  publisher: TrendForce
+  published: 2021-11-16
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-nand-3q21
+  title: "NAND Flash Revenue Rises by 15% QoQ for 3Q21 Thanks to Demand from Smartphone and Data Center Markets, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20211124-11023.html
+  publisher: TrendForce
+  published: 2021-11-24
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-3q21
+  title: "Foundry Revenue Rises by 12% QoQ for 3Q21 Thanks to Peak Season, New Production Capacity, and Rising Prices, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20211202-11036.html
+  publisher: TrendForce
+  published: 2021-12-02
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-nand-4q21
+  title: "Total NAND Flash Revenue Drops 2.1% QoQ in 4Q21 Due to Slowing Demand and Falling Prices, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20220222-11131.html
+  publisher: TrendForce
+  published: 2022-02-22
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-4q21
+  title: "Top 10 Foundries Post Record 4Q21 Performance for 10th Consecutive Quarter at US$29.55B, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20220314-11159.html
+  publisher: TrendForce
+  published: 2022-03-14
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-dram-1q22
+  title: "As Inflation Intensifies and Consumer Demand Weakens, Global DRAM Revenue Falls 4.0% QoQ in 1Q22, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20220518-11220.html
+  publisher: TrendForce
+  published: 2022-05-18
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-dram-2q22
+  title: "Sustained by Upsurge in Bit Shipments, Global 2Q22 DRAM Revenue Grows by 6.5% QoQ, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20220815-11337.html
+  publisher: TrendForce
+  published: 2022-08-15
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-nand-2q22
+  title: "Rising Contract Pricing Offsets Falling Demand, Total 2Q22 NAND Flash Revenue Increases 1.1% QoQ, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20220831-11362.html
+  publisher: TrendForce
+  published: 2022-08-31
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-2q22
+  title: "Consumer Terminals Market Reverses as Tide of Shortages Recedes, 2Q22 Output Value Growth at Top 10 Foundries Falls to 3.9% QoQ, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20220927-11398.html
+  publisher: TrendForce
+  published: 2022-09-27
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-nand-3q22
+  title: "Global NAND Flash Revenue Fell by 24.3% QoQ for 3Q23 as Suppliers Made Large Price Concessions That in Turn Impacted Their Results, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20221123-11467.html
+  publisher: TrendForce
+  published: 2022-11-23
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-3q22
+  title: "Global Top 10 Foundries’ Total Revenue Grew by 6% QoQ for 3Q22, but Foundry Industry’s Revenue Performance Will Enter Correction Period in 4Q22, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20221208-11495.html
+  publisher: TrendForce
+  published: 2022-12-08
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-dram-4q22
+  title: "Global DRAM Revenue Fell by More Than 30% for 4Q22 as Suppliers Made Large Price Concessions to Drive Shipments, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20230302-11588.html
+  publisher: TrendForce
+  published: 2023-03-02
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-nand-4q22
+  title: "Global NAND Flash Revenue Reports a QoQ Decline of 25% in 4Q22 as ASP Drops Further, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20230317-11618.html
+  publisher: TrendForce
+  published: 2023-03-17
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-dram-1q23
+  title: "DRAM Industry Q1 Revenues Decline 21.2% QoQ, Marking Third Consecutive Quarter of Downturn, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20230525-11688.html
+  publisher: TrendForce
+  published: 2023-05-25
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-nand-1q23
+  title: "Total NAND Flash Revenue Falls 16.1% in 1Q23 as Demand Continues to Decline, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20230601-11698.html
+  publisher: TrendForce
+  published: 2023-06-01
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-1q23
+  title: "Top 10 Foundries Report Nearly 20% QoQ Revenue Decline in 1Q23, Continued Slide Expected in Q2, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20230612-11719.html
+  publisher: TrendForce
+  published: 2023-06-12
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-dram-2q23
+  title: "Q2 DRAM Industry Revenue Rebounds with a 20.4% Quarterly Increase, Q3 Operating Profit Margin Expected to Turn from Loss to Gains, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20230824-11805.html
+  publisher: TrendForce
+  published: 2023-08-24
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-foundry-2q23
+  title: "Top Ten Semiconductor Foundries Report a 1.1% Quarterly Revenue Decline in 2Q23, Anticipated to Rebound in 3Q23, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20230905-11827.html
+  publisher: TrendForce
+  published: 2023-09-05
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-nand-3q23
+  title: "NAND Flash Industry Revenue Grows 2.9% in 3Q23, Expected to Surge Over 20% in Q4, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20231205-11946.html
+  publisher: TrendForce
+  published: 2023-12-05
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-3q23
+  title: "Top 10 Foundries Experience 7.9% QoQ Growth in 3Q23, with a Continued Upward Trend Predicted for Q4, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20231206-11949.html
+  publisher: TrendForce
+  published: 2023-12-06
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-dram-4q23
+  title: "DRAM Industry Sees Nearly 30% Revenue Growth in 4Q23 Due to Rising Prices and Volume, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20240305-12060.html
+  publisher: TrendForce
+  published: 2024-03-05
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-nand-1q24
+  title: "NAND Flash Industry Revenue Grew 28.1% in 1Q24, Growth Expected to Continue into Q2, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20240529-12153.html
+  publisher: TrendForce
+  published: 2024-05-29
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-1q24
+  title: "TrendForce: Top 10 Global Foundries at 4.3% QoQ Drop in 1Q24 Revenue as SMIC Climbed to 3rd Spot, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20240612-12184.html
+  publisher: TrendForce
+  published: 2024-06-12
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-dram-2q24
+  title: "DRAM Industry Revenue Surges 24.8% in 2Q24, Upward Revision of Contract Price Increase for Q3, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20240815-12254.html
+  publisher: TrendForce
+  published: 2024-08-15
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-nand-2q24
+  title: "NAND Flash Shipments Growth Slows in 2Q24, Revenue Up 14% Driven by AI SSD Demand, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20240909-12297.html
+  publisher: TrendForce
+  published: 2024-09-09
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-dram-3q24
+  title: "Server DRAM and HBM Boost 3Q24 DRAM Industry Revenue by 13.6% QoQ, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20241126-12380.html
+  publisher: TrendForce
+  published: 2024-11-26
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-nand-3q24
+  title: "Enterprise SSD Demand Soars While Consumer Orders Lag, Driving 3Q24 NAND Flash Revenue Up 4.8%, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20241127-12383.html
+  publisher: TrendForce
+  published: 2024-11-27
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-3q24
+  title: "Advanced Processes and Chinese Policies Drive 3Q24 Global Top 10 Foundry Revenue to Record Highs, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20241205-12398.html
+  publisher: TrendForce
+  published: 2024-12-05
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-dram-4q24
+  title: "Server DRAM and HBM Continue to Drive Growth, 4Q24 DRAM Industry Revenue Increases by 9.9% QoQ, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20250227-12492.html
+  publisher: TrendForce
+  published: 2025-02-27
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-nand-4q24
+  title: "Weak Consumer Electronics Demand Drives 4Q24 NAND Flash Revenue Down 6.2% QoQ, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20250303-12494.html
+  publisher: TrendForce
+  published: 2025-03-03
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-4q24
+  title: "4Q24 Global Top 10 Foundries Set New Revenue Record, TSMC Leads in Advanced Process Nodes, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20250310-12510.html
+  publisher: TrendForce
+  published: 2025-03-10
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-nand-1q25
+  title: "Off-Season Slowdown and Inventory Pressure Drive Over 20% QoQ Revenue Drop for Top Five NAND Flash Brands in 1Q25, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20250529-12600.html
+  publisher: TrendForce
+  published: 2025-05-29
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-dram-1q25
+  title: "DRAM Revenue Drops 5.5% in the First Quarter of 2025; SK hynix Overtakes Samsung for Top Spot, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20250603-12603.html
+  publisher: TrendForce
+  published: 2025-06-03
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-foundry-1q25
+  title: "Tariff Effects and China Subsidies Soften 1Q25 Downturn; Foundry Revenue Decline Narrows to 5.4%, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20250609-12612.html
+  publisher: TrendForce
+  published: 2025-06-09
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-nand-2q25
+  title: "NAND Flash Revenue Surged Over 20% in 2Q25, SK Group Market Share Jumped to 21%, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20250828-12688.html
+  publisher: TrendForce
+  published: 2025-08-28
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-dram-2q25
+  title: "2Q25 DRAM Revenue Jumps 17.1%, SK hynix Expands Market Share as Taiwanese Vendors Deliver Strong Growth, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20250902-12694.html
+  publisher: TrendForce
+  published: 2025-09-02
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-dram-3q25
+  title: "Global DRAM Revenue Jumps 30.9% in 3Q25, Micron’s Market Share Climbs by 3.7 Percentage Points, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20251126-12802.html
+  publisher: TrendForce
+  published: 2025-11-26
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-foundry-3q25
+  title: "Consumer Electronics and AI Product Launches Lift 3Q25 Top-10 Foundry Revenue by 8.1%, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20251212-12834.html
+  publisher: TrendForce
+  published: 2025-12-12
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-foundry-4q25
+  title: "AI Demand Drives 4Q25 Global Top 10 Foundries Revenue Up 2.6% QoQ; Samsung Gains Share and Tower Moves Up in Rankings, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20260312-12965.html
+  publisher: TrendForce
+  published: 2026-03-12
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-nand-1q26
+  title: "Combined Revenue of Top Five Global NAND Flash Suppliers Rose by 83.7% QoQ for 1Q26 as Supply Shortages Drove Price Hikes"
+  url: https://www.trendforce.com/presscenter/news/20260525-13058.html
+  publisher: TrendForce
+  published: 2026-05-25
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-foundry-1q26
+  title: "Strong AI Demand and Early Consumer Electronics Inventory Build Drive Top 10 Foundries to 3.7% QoQ Revenue Growth in 1Q26, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20260612-13095.html
+  publisher: TrendForce
+  published: 2026-06-12
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+- id: trendforce-nand-2q26
+  title: "Combined Revenue of Top Five NAND Flash Brands Rises 77% QoQ in 2Q26; Micron Moves Up to Third Place, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20260818-13186.html
+  publisher: TrendForce
+  published: 2026-08-18
+  retrieved: 2026-11-29
+  feed: trendforce-nand-quarterly
+
+- id: trendforce-dram-2q26
+  title: "DRAM Industry Revenue Rises 59.5% QoQ in 2Q26 as Supply Expansion Continues to Lag Demand Growth, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20260907-13219.html
+  publisher: TrendForce
+  published: 2026-09-07
+  retrieved: 2026-11-29
+  feed: trendforce-dram-quarterly
+
+- id: trendforce-foundry-2q26
+  title: "Global Foundry Revenue Approaches US$53.49 Billion in 2Q26 as SMIC Narrows Market Share Gap with Samsung, Says TrendForce"
+  url: https://www.trendforce.com/presscenter/news/20260909-13225.html
+  publisher: TrendForce
+  published: 2026-09-09
+  retrieved: 2026-11-29
+  feed: trendforce-foundry-quarterly
+
+# ---------------------------------------------------------------- shock events (data/events/)
+- id: usgs-us7000m9g4
+  title: "M 7.4 - 15 km S of Hualien City, Taiwan"
+  url: https://earthquake.usgs.gov/earthquakes/eventpage/us7000m9g4
+  publisher: USGS
+  published: 2024-04-02
+  retrieved: 2026-11-29
+  # Epicentre 23.8356 N, 121.5976 E, depth 40 km; origin 2024-04-02 23:58 UTC (2024-04-03 local). Read from the FDSN event API.
+
+- id: register-tsmc-quake-2024
+  title: "TSMC shrugs off impact of Taiwan earthquake"
+  url: https://www.theregister.com/2024/04/04/tsmc_earthquake_fine/
+  publisher: The Register
+  published: 2024-04-04
+  retrieved: 2026-11-29
+  # Quotes TSMC's 3 April TWSE filing on tool recovery. Gives intensity 5 at Hsinchu, Longtan and Zhunan, 4 at Taichung and Tainan.
+
+- id: supplychaindive-taiwan-quake-2024
+  title: "Taiwan earthquake's impact on chip industry likely to be 'moderate,' experts say"
+  url: https://www.supplychaindive.com/news/taiwan-earthquake-impact-semiconductor-supply-chain-tsmc-micron/712388/
+  publisher: Supply Chain Dive
+  published: 2024-04-05
+  retrieved: 2026-11-29
+
+- id: reuters-ukraine-neon-2022
+  title: "Neon gas crisis threatens world's chip supplies"
+  url: https://techcentral.co.za/neon-gas-crisis-threatens-worlds-chip-supplies/208716/
+  publisher: Reuters (via TechCentral)
+  published: 2022-03-11
+  retrieved: 2026-11-29
+  # Reuters story (Alexandra Alper, Brenda Goh) as republished by TechCentral. Share range is from the companies and Techcet.
+
+- id: renesas-naka-fire-2021
+  title: "Notice Regarding the Semiconductor Manufacturing Factory (Naka Factory) Fire"
+  url: https://www.renesas.com/en/about/press-room/notice-regarding-semiconductor-manufacturing-factory-naka-factory-fire
+  publisher: Renesas Electronics
+  published: 2021-03-19
+  retrieved: 2026-11-29
+
+- id: renesas-naka-update10-2021
+  title: "UPDATE 10 - Notice Regarding the Semiconductor Manufacturing Factory (Naka Factory) Fire: Production Capacity Recovery Status"
+  url: https://www.renesas.com/en/about/press-room/update-10-notice-regarding-semiconductor-manufacturing-factory-naka-factory-fire-production-capacity
+  publisher: Renesas Electronics
+  published: 2021-06-25
+  retrieved: 2026-11-29
+
+- id: comtrade-exports-2020
+  title: "UN Comtrade: 2020 exports by reporter to World, HS 280429, 847130, 850760, 852351, 854231, 854232"
+  url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2020&flowCode=X&partnerCode=0&customsCode=C00&motCode=0
+  publisher: UN Comtrade
+  published: 2021-02-03
+  retrieved: 2026-11-30
+  # published = the first reporter's release. Each row in data/trade/*/2020.yaml has its own `released` date.
+
+- id: comtrade-exports-2021
+  title: "UN Comtrade: 2021 exports by reporter to World, HS 280429, 847130, 850760, 852351, 854231, 854232"
+  url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2021&flowCode=X&partnerCode=0&customsCode=C00&motCode=0
+  publisher: UN Comtrade
+  published: 2022-01-14
+  retrieved: 2026-11-30
+  # published = the first reporter's release. Each row in data/trade/*/2021.yaml has its own `released` date.
+
+- id: comtrade-exports-2022
+  title: "UN Comtrade: 2022 exports by reporter to World, HS 280429, 847130, 850760, 852351, 854231, 854232"
+  url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2022&flowCode=X&partnerCode=0&customsCode=C00&motCode=0
+  publisher: UN Comtrade
+  published: 2023-01-24
+  retrieved: 2026-11-30
+  # published = the first reporter's release. Each row in data/trade/*/2022.yaml has its own `released` date.
+
+- id: comtrade-exports-2023
+  title: "UN Comtrade: 2023 exports by reporter to World, HS 280429, 847130, 850760, 852351, 854231, 854232"
+  url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2023&flowCode=X&partnerCode=0&customsCode=C00&motCode=0
+  publisher: UN Comtrade
+  published: 2024-01-11
+  retrieved: 2026-11-30
+  # published = the first reporter's release. Each row in data/trade/*/2023.yaml has its own `released` date.
+
+- id: comtrade-exports-2024
+  title: "UN Comtrade: 2024 exports by reporter to World, HS 280429, 847130, 850760, 852351, 854231, 854232"
+  url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&flowCode=X&partnerCode=0&customsCode=C00&motCode=0
+  publisher: UN Comtrade
+  published: 2025-02-03
+  retrieved: 2026-11-30
+  # published = the first reporter's release. Each row in data/trade/*/2024.yaml has its own `released` date.

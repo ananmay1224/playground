@@ -1,0 +1,13 @@
+# NAND Flash Shipments Growth Slows in 2Q24, Revenue Up 14% Driven by AI SSD Demand, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-nand-2q24
+period: 2024-Q2
+shares: {basis: revenue, denominator: global NAND flash revenue}
+output: {unit: USD}
+market: {value: 1.67966e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.369, output: 6.2e+09}
+  - {from: sk-hynix, shares: 0.221, output: 3.7158e+09, notes: "SK Group"}
+  - {from: kioxia, shares: 0.138, output: 2.326e+09}
+  - {from: micron, shares: 0.118, output: 1.981e+09}
+  - {from: western-digital, shares: 0.105, output: 1.761e+09}

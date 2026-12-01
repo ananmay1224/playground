@@ -1,0 +1,27 @@
+# Bill of materials: `from` is an input to `to`.
+# No quantities or cost shares yet. Those need a teardown source.
+
+- {from: notebook-cpu,  to: laptop,       essential: true, confidence: high}
+- {from: dram,          to: laptop,       essential: true, confidence: high}
+- {from: ssd,           to: laptop,       essential: true, confidence: high}
+- {from: display-panel, to: laptop,       essential: true, confidence: high}
+- {from: battery-pack,  to: laptop,       essential: true, confidence: high}
+
+- {from: nand-flash,    to: ssd,          essential: true, confidence: high}
+- {from: li-ion-cell,   to: battery-pack, essential: true, confidence: high}
+
+# Logic silicon. Intel's in-house wafers and its TSMC purchases are both
+# `supplies` edges into Intel (see supplies.yaml).
+- {from: leading-edge-logic-wafer, to: notebook-cpu,  essential: true, confidence: high}
+- {from: mature-logic-wafer,       to: ssd,           essential: true, confidence: high, notes: SSD controller}
+- {from: mature-logic-wafer,       to: display-panel, essential: true, confidence: high, notes: display driver ICs}
+
+- {from: silicon-wafer, to: leading-edge-logic-wafer, essential: true, confidence: high}
+- {from: silicon-wafer, to: mature-logic-wafer,       essential: true, confidence: high}
+- {from: silicon-wafer, to: dram,                     essential: true, confidence: high}
+- {from: silicon-wafer, to: nand-flash,               essential: true, confidence: high}
+- {from: polysilicon,   to: silicon-wafer,            essential: true, confidence: high}
+
+- {from: neon-gas, to: leading-edge-logic-wafer, confidence: high, notes: DUV lithography laser gas}
+- {from: neon-gas, to: mature-logic-wafer,       confidence: high, notes: DUV lithography laser gas}
+- {from: neon-gas, to: dram,                     confidence: high, notes: DUV lithography laser gas}

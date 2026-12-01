@@ -1,0 +1,21 @@
+# Total Revenue of Top 10 Foundries Expected to Increase by 18% YoY in 4Q20 While UMC Overtakes GlobalFoundries for Third Place, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# TrendForce's projection, published before the quarter ended (revenue marked 'E' in its table).
+source: trendforce-foundry-4q20-forecast
+period: 2020-Q4
+forecast: true
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 2.1718e+10, unit: USD}
+covers: 0.961
+rows:
+  - {from: tsmc, shares: 0.556, output: 1.255e+10}
+  - {from: samsung, shares: 0.164, output: 3.715e+09}
+  - {from: umc, shares: 0.069, output: 1.569e+09}
+  - {from: globalfoundries, shares: 0.066, output: 1.494e+09}
+  - {from: smic, shares: 0.043, output: 9.63e+08}
+  - {from: tower, shares: 0.015, output: 3.4e+08}
+  - {from: psmc, shares: 0.014, output: 3.12e+08}
+  - {from: vis, shares: 0.013, output: 2.97e+08}
+  - {from: hua-hong, shares: 0.012, output: 2.69e+08}
+  - {from: db-hitek, shares: 0.009, output: 2.09e+08}

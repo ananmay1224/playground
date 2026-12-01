@@ -1,0 +1,20 @@
+# Top Ten Semiconductor Foundries Report a 1.1% Quarterly Revenue Decline in 2Q23, Anticipated to Rebound in 3Q23, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# Samsung counts its foundry business only (from 2Q23; earlier releases included System LSI).
+source: trendforce-foundry-2q23
+period: 2023-Q2
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 2.6249e+10, unit: USD}
+covers: 0.95
+rows:
+  - {from: tsmc, shares: 0.564, output: 1.5656e+10}
+  - {from: samsung, shares: 0.117, output: 3.234e+09}
+  - {from: globalfoundries, shares: 0.067, output: 1.845e+09}
+  - {from: umc, shares: 0.066, output: 1.833e+09}
+  - {from: smic, shares: 0.056, output: 1.56e+09}
+  - {from: hua-hong, shares: 0.03, output: 8.45e+08}
+  - {from: tower, shares: 0.013, output: 3.57e+08}
+  - {from: psmc, shares: 0.012, output: 3.3e+08}
+  - {from: vis, shares: 0.012, output: 3.21e+08}
+  - {from: nexchip, shares: 0.01, output: 2.68e+08}
