@@ -1,0 +1,19 @@
+# TrendForce Estimates a 13% QoQ Growth in Global Foundry Revenue for 3Q19; Peak Season Will Be Weaker Than Expected Due to the US-China Trade Dispute
+# Transcribed from the ranking table image in the release.
+# TrendForce's projection, published before the quarter ended (revenue marked 'E' in its table).
+source: trendforce-foundry-3q19-forecast
+period: 2019-Q3
+forecast: true
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+rows:
+  - {from: tsmc, shares: 0.505, output: 9.152e+09}
+  - {from: samsung, shares: 0.185, output: 3.352e+09}
+  - {from: globalfoundries, shares: 0.083, output: 1.505e+09}
+  - {from: umc, shares: 0.067, output: 1.209e+09}
+  - {from: smic, shares: 0.044, output: 7.99e+08}
+  - {from: tower, shares: 0.017, output: 3.12e+08}
+  - {from: hua-hong, shares: 0.013, output: 2.38e+08}
+  - {from: vis, shares: 0.013, output: 2.29e+08}
+  - {from: psmc, shares: 0.013, output: 2.27e+08}
+  - {from: db-hitek, shares: 0.008, output: 1.46e+08}

@@ -1,0 +1,47 @@
+# Production sites: one company making this material, at one plant where we know it.
+# A site with `company` and no `facility` holds the company's total (its market share
+# lives here) and anything not yet placed at a plant. A plant site's `share_of_company`
+# splits that total across plants; the map shows those splits as estimates.
+# Numbers come from release files in data/obs/<material>/, whose rows attach here.
+# valid_from / valid_to mark when a company made the material under this id.
+
+# ---------------------------------------------------------------- Company level
+- {company: samsung, confidence: high}
+- company: sk-hynix
+  confidence: high
+  notes: >
+    SK Group: SK hynix plus Solidigm (Intel's former NAND business) from 2022.
+- {company: kioxia, confidence: high}
+- {company: micron, confidence: high}
+- company: intel
+  confidence: high
+  valid_to: "2021-12"
+  notes: >
+    Sold its NAND business to SK hynix; the first closing (Dalian fab and SSDs, now
+    Solidigm) was in December 2021.
+- company: western-digital
+  confidence: high
+  valid_to: "2025-02"
+  notes: Spun its flash business off as SanDisk in February 2025.
+- company: sandisk
+  confidence: high
+  valid_from: "2025-02"
+  notes: >
+    Spun off from Western Digital in February 2025. TrendForce reports it from 1Q25.
+
+# ---------------------------------------------------------------- Plants
+- {facility: samsung-pyeongtaek, confidence: high}
+- facility: samsung-xian
+  confidence: high
+  share_of_company: {value: 0.325, basis: volume, denominator: Samsung NAND production (China), period: 2025, source: trendforce-china-2025, estimated: true}
+  notes: >
+    Source gives China at 30-35% of 2025 NAND output; Xi'an is Samsung's NAND fab there.
+- {facility: sk-hynix-cheongju, confidence: high}
+- facility: sk-hynix-dalian
+  confidence: high
+  share_of_company: {value: 0.425, basis: volume, denominator: SK hynix NAND production (China), period: 2025, source: trendforce-china-2025, estimated: true}
+  notes: >
+    Source gives China at 40-45% of 2025 NAND output; Dalian is the NAND fab there.
+- {facility: kioxia-yokkaichi, confidence: high}
+- {facility: kioxia-kitakami, confidence: high}
+- {facility: micron-singapore, confidence: high}

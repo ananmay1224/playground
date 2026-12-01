@@ -1,0 +1,20 @@
+# Global Top Ten Foundries for 2Q19 Perform Less-than-expected Due to Sliding Demand and High Inventories, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# TrendForce's projection, published before the quarter ended (revenue marked 'E' in its table).
+source: trendforce-foundry-2q19-forecast
+period: 2019-Q2
+forecast: true
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+market: {value: 1.5363e+10, unit: USD}
+rows:
+  - {from: tsmc, shares: 0.492, output: 7.553e+09}
+  - {from: samsung, shares: 0.18, output: 2.773e+09}
+  - {from: globalfoundries, shares: 0.087, output: 1.336e+09}
+  - {from: umc, shares: 0.075, output: 1.16e+09}
+  - {from: smic, shares: 0.051, output: 7.9e+08}
+  - {from: tower, shares: 0.02, output: 3.06e+08}
+  - {from: hua-hong, shares: 0.015, output: 2.3e+08}
+  - {from: vis, shares: 0.014, output: 2.14e+08}
+  - {from: psmc, shares: 0.013, output: 1.94e+08}
+  - {from: db-hitek, shares: 0.009, output: 1.44e+08}

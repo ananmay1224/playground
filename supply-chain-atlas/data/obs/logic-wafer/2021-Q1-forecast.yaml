@@ -1,0 +1,21 @@
+# Revenue of Top 10 Foundries Expected to Increase by 20% YoY in 1Q21 in Light of Fully Loaded Capacities, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# TrendForce's projection, published before the quarter ended (revenue marked 'E' in its table).
+source: trendforce-foundry-1q21-forecast
+period: 2021-Q1
+forecast: true
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 2.259e+10, unit: USD}
+covers: 1.0
+rows:
+  - {from: tsmc, shares: 0.56, output: 1.291e+10}
+  - {from: samsung, shares: 0.18, output: 4.052e+09}
+  - {from: umc, shares: 0.07, output: 1.603e+09}
+  - {from: globalfoundries, shares: 0.07, output: 1.469e+09}
+  - {from: smic, shares: 0.05, output: 1.059e+09}
+  - {from: tower, shares: 0.02, output: 3.45e+08}
+  - {from: psmc, shares: 0.02, output: 3.4e+08}
+  - {from: vis, shares: 0.01, output: 3.27e+08}
+  - {from: hua-hong, shares: 0.01, output: 2.88e+08}
+  - {from: db-hitek, shares: 0.01, output: 1.97e+08}

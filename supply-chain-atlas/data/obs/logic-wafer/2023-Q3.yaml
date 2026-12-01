@@ -1,0 +1,20 @@
+# Top 10 Foundries Experience 7.9% QoQ Growth in 3Q23, with a Continued Upward Trend Predicted for Q4, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# Samsung counts its foundry business only (from 2Q23; earlier releases included System LSI).
+source: trendforce-foundry-3q23
+period: 2023-Q3
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 2.8286e+10, unit: USD}
+covers: 0.95
+rows:
+  - {from: tsmc, shares: 0.579, output: 1.7249e+10}
+  - {from: samsung, shares: 0.124, output: 3.69e+09}
+  - {from: globalfoundries, shares: 0.062, output: 1.852e+09}
+  - {from: umc, shares: 0.06, output: 1.801e+09}
+  - {from: smic, shares: 0.054, output: 1.62e+09}
+  - {from: hua-hong, shares: 0.026, output: 7.66e+08}
+  - {from: tower, shares: 0.012, output: 3.58e+08}
+  - {from: vis, shares: 0.011, output: 3.33e+08}
+  - {from: intel, shares: 0.01, output: 3.11e+08, notes: "IFS"}
+  - {from: psmc, shares: 0.01, output: 3.05e+08}

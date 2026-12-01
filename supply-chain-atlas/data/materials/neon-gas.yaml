@@ -1,0 +1,5 @@
+id: neon-gas
+name: Neon gas
+category: material
+hs_codes: ["280429"]  # rare gases other than argon: neon, krypton, xenon, helium
+notes: Used in the excimer lasers for DUV lithography.

@@ -1,0 +1,47 @@
+# Places where things are made. These are what climate and political events hit.
+# Coordinates are city-level (location_precision: city) unless stated. What each
+# plant makes is in sites/<material>.yaml. `operators` lists who runs it over time;
+# the first listed at any date is the operator its output counts for.
+# Plant locations are public company information; per-plant citations still to add.
+
+# ---------------------------------------------------------------- Samsung
+- {id: samsung-pyeongtaek, name: Samsung Pyeongtaek campus, operators: [{company: samsung}], country: KR, city: Pyeongtaek, lat: 37.02, lon: 127.05, location_precision: city}
+- {id: samsung-hwaseong, name: Samsung Hwaseong campus, operators: [{company: samsung}], country: KR, city: Hwaseong, lat: 37.21, lon: 127.06, location_precision: city}
+- {id: samsung-xian, name: Samsung Xi'an NAND fab, operators: [{company: samsung}], country: CN, city: Xi'an, lat: 34.21, lon: 108.85, location_precision: city}
+
+# ---------------------------------------------------------------- SK hynix (incl. Solidigm)
+- {id: sk-hynix-icheon, name: SK hynix Icheon campus, operators: [{company: sk-hynix}], country: KR, city: Icheon, lat: 37.2, lon: 127.48, location_precision: city}
+- {id: sk-hynix-cheongju, name: SK hynix Cheongju campus, operators: [{company: sk-hynix}], country: KR, city: Cheongju, lat: 36.64, lon: 127.43, location_precision: city}
+- {id: sk-hynix-wuxi, name: SK hynix Wuxi DRAM fab, operators: [{company: sk-hynix}], country: CN, city: Wuxi, lat: 31.49, lon: 120.36, location_precision: city}
+- {id: sk-hynix-dalian, name: SK hynix (Solidigm) Dalian NAND fab, operators: [{company: intel, valid_to: "2021-12"}, {company: sk-hynix, valid_from: "2022-01"}], country: CN, city: Dalian, lat: 39.1, lon: 121.72, location_precision: city, notes: "Intel's until the first closing of its NAND sale to SK hynix, December 2021."}
+
+# ---------------------------------------------------------------- Micron
+- {id: micron-hiroshima, name: Micron Hiroshima fab, operators: [{company: micron}], country: JP, city: Higashihiroshima, lat: 34.43, lon: 132.74, location_precision: city}
+- {id: micron-taichung, name: Micron Taichung fabs, operators: [{company: micron}], country: TW, city: Taichung, lat: 24.21, lon: 120.62, location_precision: city}
+- {id: micron-taoyuan, name: Micron Taoyuan fab, operators: [{company: micron}], country: TW, city: Taoyuan, lat: 25.04, lon: 121.38, location_precision: city}
+- {id: micron-singapore, name: Micron Singapore NAND fabs, operators: [{company: micron}], country: SG, city: Singapore, lat: 1.37, lon: 103.94, location_precision: city}
+
+# ---------------------------------------------------------------- Other memory
+- {id: nanya-new-taipei, name: Nanya Taishan fabs, operators: [{company: nanya}], country: TW, city: New Taipei, lat: 25.06, lon: 121.42, location_precision: city}
+- {id: kioxia-yokkaichi, name: Kioxia Yokkaichi plant, operators: [{company: kioxia}, {company: western-digital, valid_to: "2025-02"}, {company: sandisk, valid_from: "2025-02"}], country: JP, city: Yokkaichi, lat: 34.97, lon: 136.62, location_precision: city, notes: "Run jointly with Western Digital's flash business, SanDisk since February 2025. Its output counts as Kioxia's until the partners' sites are split (#10)."}
+- {id: kioxia-kitakami, name: Kioxia Kitakami plant, operators: [{company: kioxia}, {company: western-digital, valid_to: "2025-02"}, {company: sandisk, valid_from: "2025-02"}], country: JP, city: Kitakami, lat: 39.29, lon: 141.11, location_precision: city, notes: "Run jointly with Western Digital's flash business, SanDisk since February 2025. Its output counts as Kioxia's until the partners' sites are split (#10)."}
+
+# ---------------------------------------------------------------- Leading-edge logic
+- {id: tsmc-fab18-tainan, name: TSMC Fab 18 (Tainan), operators: [{company: tsmc}], country: TW, city: Tainan, lat: 23.11, lon: 120.27, location_precision: city, notes: 5 nm and 3 nm.}
+- {id: tsmc-fab15-taichung, name: TSMC Fab 15 (Taichung), operators: [{company: tsmc}], country: TW, city: Taichung, lat: 24.21, lon: 120.61, location_precision: city, notes: 7 nm and 6 nm.}
+- {id: tsmc-fab20-hsinchu, name: TSMC Fab 20 (Hsinchu Baoshan), operators: [{company: tsmc}], country: TW, city: Hsinchu, lat: 24.74, lon: 121.08, location_precision: city, notes: 2 nm.}
+- {id: tsmc-arizona, name: TSMC Arizona, operators: [{company: tsmc}], country: US, city: Phoenix, lat: 33.75, lon: -112.13, location_precision: city, notes: 4 nm.}
+- {id: intel-oregon, name: Intel Ronler Acres (Oregon), operators: [{company: intel}], country: US, city: Hillsboro, lat: 45.54, lon: -122.96, location_precision: city}
+- {id: intel-fab34-ireland, name: Intel Fab 34 (Leixlip), operators: [{company: intel}], country: IE, city: Leixlip, lat: 53.36, lon: -6.52, location_precision: city, notes: Intel 4 and Intel 3.}
+- {id: intel-fab52-arizona, name: Intel Fab 52 (Chandler), operators: [{company: intel}], country: US, city: Chandler, lat: 33.27, lon: -111.88, location_precision: city, notes: Intel 18A.}
+- {id: smic-shanghai, name: SMIC Shanghai advanced fab, operators: [{company: smic}], country: CN, city: Shanghai, lat: 31.2, lon: 121.6, location_precision: city, notes: 7 nm-class at small volume.}
+
+# ---------------------------------------------------------------- CPU assembly and test
+# Wafers from the fabs above are cut, packaged and tested here before going to
+# laptop makers. Countries are from the 10-Ks; cities are the known sites in them.
+- {id: intel-chengdu, name: Intel Chengdu assembly and test, operators: [{company: intel}], country: CN, city: Chengdu, lat: 30.57, lon: 104.07, location_precision: city, sources: [intel-10k-2024], notes: Intel Products (Chengdu) Co.}
+- {id: intel-malaysia, name: Intel Malaysia assembly and test (Penang and Kulim), operators: [{company: intel}], country: MY, city: Penang, lat: 5.35, lon: 100.3, location_precision: city, sources: [intel-10k-2024], notes: "Two campuses, Penang and Kulim, shown as one site. Intel is expanding here."}
+- {id: intel-vietnam, name: Intel Vietnam assembly and test, operators: [{company: intel}], country: VN, city: Ho Chi Minh City, lat: 10.85, lon: 106.8, location_precision: city, sources: [intel-10k-2024]}
+- {id: intel-costa-rica, name: Intel Costa Rica assembly and test, operators: [{company: intel}], country: CR, city: "Belén", lat: 9.98, lon: -84.18, location_precision: city, sources: [intel-10k-2024]}
+- {id: amd-atmp-penang, name: AMD ATMP joint venture (Penang), operators: [{company: amd, share: 0.15}], country: MY, city: Penang, lat: 5.37, lon: 100.4, location_precision: city, sources: [amd-10k-2024], notes: "Run by a joint venture with Tongfu Microelectronics; AMD holds 15%. Tongfu isn't in the atlas yet, so AMD is the only operator listed."}
+- {id: amd-atmp-suzhou, name: AMD ATMP joint venture (Suzhou), operators: [{company: amd, share: 0.15}], country: CN, city: Suzhou, lat: 31.3, lon: 120.62, location_precision: city, sources: [amd-10k-2024], notes: "Run by a joint venture with Tongfu Microelectronics; AMD holds 15%. Tongfu isn't in the atlas yet, so AMD is the only operator listed."}

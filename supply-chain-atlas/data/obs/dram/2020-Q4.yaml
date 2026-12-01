@@ -1,0 +1,14 @@
+# DRAM Revenue for 4Q20 Undergoes Modest 1.1% Increase QoQ in Light of Continued Rising Shipment and Falling Prices, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-dram-4q20
+period: 2020-Q4
+shares: {basis: revenue, denominator: global DRAM revenue}
+output: {unit: USD}
+market: {value: 1.7652e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.421, output: 7.44e+09}
+  - {from: sk-hynix, shares: 0.295, output: 5.202e+09}
+  - {from: micron, shares: 0.23, output: 4.056e+09}
+  - {from: nanya, shares: 0.029, output: 5.19e+08}
+  - {from: winbond, shares: 0.009, output: 1.57e+08}
+  - {from: psmc, shares: 0.003, output: 5.6e+07}

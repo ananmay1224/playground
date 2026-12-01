@@ -1,0 +1,51 @@
+# The war shut Ukraine's two big neon purifiers. Neon has no producers in the atlas
+# yet, so the world share comes from the source, not the graph. Once Ukrainian neon
+# plants are in the graph, impact.py uses them and ignores share_of_world.
+id: ukraine-neon-2022
+name: Russian invasion halts Ukrainian neon
+label: war
+start: 2022-02-24
+status: settled
+sources: [reuters-ukraine-neon-2022]
+
+footprints:
+  - kind: countries
+    countries: [UA]
+    materials: [neon-gas]
+    share_of_world:
+      low: 0.45
+      high: 0.54
+      tier: 0
+      source: reuters-ukraine-neon-2022
+      quote: "Some 45-54% of the world's semiconductor-grade neon"
+      notes: Share of semiconductor-grade neon from Ingas and Cryoin, per the companies and Techcet.
+    capacity_loss:
+      low: 1.0
+      high: 1.0
+      tier: 0
+      source: reuters-ukraine-neon-2022
+      quote: "Both firms have shut their operations"
+    substitution_days:
+      low: 270
+      high: 730
+      tier: 0
+      source: reuters-ukraine-neon-2022
+      quote: "nine months to two years to ramp up"
+      notes: An analyst's estimate for producers elsewhere to ramp up, not a measured figure.
+    notes: No restart date was given, so duration_days is left unknown.
+
+claims:
+  - text: Cryoin halted on the day of the invasion.
+    tier: 0
+    source: reuters-ukraine-neon-2022
+    quote: "halted operations on 24 February when the attacks began"
+  - text: Before the invasion, about three quarters of Ingas's neon went to chipmaking.
+    tier: 0
+    source: reuters-ukraine-neon-2022
+    quote: "with about 75% going to the chip industry"
+
+out_of_model:
+  - name: Ingas (Mariupol)
+    why: Neon producers aren't in the atlas yet.
+  - name: Cryoin (Odesa)
+    why: Neon producers aren't in the atlas yet.

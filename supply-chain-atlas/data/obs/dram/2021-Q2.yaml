@@ -1,0 +1,14 @@
+# DRAM Revenue Undergoes 26% Increase QoQ for 2Q21 Owing to Rising Quotes and Higher-Than-Expected Shipment, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-dram-2q21
+period: 2021-Q2
+shares: {basis: revenue, denominator: global DRAM revenue}
+output: {unit: USD}
+market: {value: 2.4114e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.436, output: 1.051e+10}
+  - {from: sk-hynix, shares: 0.279, output: 6.72e+09}
+  - {from: micron, shares: 0.226, output: 5.448e+09}
+  - {from: nanya, shares: 0.034, output: 8.09e+08}
+  - {from: winbond, shares: 0.01, output: 2.38e+08}
+  - {from: psmc, shares: 0.003, output: 6.5e+07}

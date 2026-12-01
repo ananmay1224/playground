@@ -1,0 +1,17 @@
+# DRAM Industry Revenue Rises 59.5% QoQ in 2Q26 as Supply Expansion Continues to Lag Demand Growth, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# From 1Q25 TrendForce's DRAM coverage includes Chinese suppliers, inside 'Others' until CXMT is listed by name.
+# From the prior-quarter column of the next quarter's release; no release of its own was found.
+source: trendforce-dram-2q26
+period: 2026-Q1
+shares: {basis: revenue, denominator: global DRAM revenue}
+output: {unit: USD}
+market: {value: 9.7e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.385, output: 3.7323e+10}
+  - {from: sk-hynix, shares: 0.288, output: 2.7982e+10}
+  - {from: micron, shares: 0.224, output: 2.175e+10}
+  - {from: cxmt, shares: 0.076, output: 7.339e+09}
+  - {from: nanya, shares: 0.016, output: 1.552e+09}
+  - {from: winbond, shares: 0.006, output: 5.68e+08}
+  - {from: psmc, shares: 0.0004, output: 4.3e+07}

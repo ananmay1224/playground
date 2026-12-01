@@ -1,0 +1,14 @@
+# Revenues for NAND Flash Brands 1Q Fall by 23.8% QoQ While Prices Fall Non-stop in 2Q, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-nand-1q19
+period: 2019-Q1
+shares: {basis: revenue, denominator: global NAND flash revenue}
+output: {unit: USD}
+market: {value: 1.07919e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.299, output: 3.2292e+09}
+  - {from: kioxia, shares: 0.202, output: 2.18e+09, notes: "Toshiba"}
+  - {from: micron, shares: 0.165, output: 1.776e+09}
+  - {from: western-digital, shares: 0.149, output: 1.61e+09}
+  - {from: sk-hynix, shares: 0.095, output: 1.0237e+09}
+  - {from: intel, shares: 0.085, output: 9.15e+08}

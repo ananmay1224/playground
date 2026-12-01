@@ -1,0 +1,21 @@
+# TrendForce: Top 10 Global Foundries at 4.3% QoQ Drop in 1Q24 Revenue as SMIC Climbed to 3rd Spot, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# Samsung counts its foundry business only (from 2Q23; earlier releases included System LSI).
+# From the prior-quarter column of the next quarter's release; no release of its own was found.
+source: trendforce-foundry-1q24
+period: 2023-Q4
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 3.0489e+10, unit: USD}
+covers: 0.95
+rows:
+  - {from: tsmc, shares: 0.612, output: 1.966e+10}
+  - {from: samsung, shares: 0.113, output: 3.619e+09}
+  - {from: smic, shares: 0.052, output: 1.678e+09}
+  - {from: umc, shares: 0.054, output: 1.727e+09}
+  - {from: globalfoundries, shares: 0.058, output: 1.854e+09}
+  - {from: hua-hong, shares: 0.02, output: 6.57e+08}
+  - {from: tower, shares: 0.011, output: 3.52e+08}
+  - {from: psmc, shares: 0.01, output: 3.3e+08}
+  - {from: nexchip, shares: 0.01, output: 3.08e+08}
+  - {from: vis, shares: 0.01, output: 3.04e+08}

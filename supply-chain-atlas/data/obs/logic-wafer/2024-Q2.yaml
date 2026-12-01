@@ -1,0 +1,21 @@
+# Advanced Processes and Chinese Policies Drive 3Q24 Global Top 10 Foundry Revenue to Record Highs, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# Samsung counts its foundry business only (from 2Q23; earlier releases included System LSI).
+# From the prior-quarter column of the next quarter's release; no release of its own was found.
+source: trendforce-foundry-3q24
+period: 2024-Q2
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 3.1962e+10, unit: USD}
+covers: 0.96
+rows:
+  - {from: tsmc, shares: 0.623, output: 2.0819e+10}
+  - {from: samsung, shares: 0.115, output: 3.833e+09}
+  - {from: smic, shares: 0.057, output: 1.901e+09}
+  - {from: umc, shares: 0.053, output: 1.756e+09}
+  - {from: globalfoundries, shares: 0.049, output: 1.632e+09}
+  - {from: hua-hong, shares: 0.021, output: 7.08e+08}
+  - {from: tower, shares: 0.011, output: 3.51e+08}
+  - {from: vis, shares: 0.01, output: 3.42e+08}
+  - {from: psmc, shares: 0.01, output: 3.2e+08}
+  - {from: nexchip, shares: 0.009, output: 3e+08}

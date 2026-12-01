@@ -1,0 +1,20 @@
+# 2Q25 Foundry Revenue Surges 14.6% to Record High, TSMC’s Market Share Hits 70%, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# Samsung counts its foundry business only (from 2Q23; earlier releases included System LSI).
+source: trendforce-foundry-2q25
+period: 2025-Q2
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 4.1718e+10, unit: USD}
+covers: 0.97
+rows:
+  - {from: tsmc, shares: 0.702, output: 3.0239e+10}
+  - {from: samsung, shares: 0.073, output: 3.159e+09}
+  - {from: smic, shares: 0.051, output: 2.209e+09}
+  - {from: umc, shares: 0.044, output: 1.903e+09}
+  - {from: globalfoundries, shares: 0.039, output: 1.688e+09}
+  - {from: hua-hong, shares: 0.025, output: 1.061e+09}
+  - {from: vis, shares: 0.009, output: 3.79e+08}
+  - {from: tower, shares: 0.009, output: 3.72e+08}
+  - {from: nexchip, shares: 0.008, output: 3.63e+08}
+  - {from: psmc, shares: 0.008, output: 3.45e+08}

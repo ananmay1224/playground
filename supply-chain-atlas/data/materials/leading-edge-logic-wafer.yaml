@@ -1,0 +1,8 @@
+id: leading-edge-logic-wafer
+name: Leading-edge logic wafer (7 nm and below)
+category: semiconductor
+parent: logic-wafer
+notes: >
+  What laptop CPUs need. No sourced market share yet, so analyses fall back to the
+  all-node foundry share, which understates how concentrated this is. 7 nm and below
+  was 74% of TSMC's own 2025 wafer revenue.

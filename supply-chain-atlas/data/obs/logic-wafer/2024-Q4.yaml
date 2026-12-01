@@ -1,0 +1,20 @@
+# 4Q24 Global Top 10 Foundries Set New Revenue Record, TSMC Leads in Advanced Process Nodes, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# Samsung counts its foundry business only (from 2Q23; earlier releases included System LSI).
+source: trendforce-foundry-4q24
+period: 2024-Q4
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 3.8482e+10, unit: USD}
+covers: 0.96
+rows:
+  - {from: tsmc, shares: 0.671, output: 2.6854e+10}
+  - {from: samsung, shares: 0.081, output: 3.26e+09}
+  - {from: smic, shares: 0.055, output: 2.207e+09}
+  - {from: umc, shares: 0.047, output: 1.867e+09}
+  - {from: globalfoundries, shares: 0.046, output: 1.83e+09}
+  - {from: hua-hong, shares: 0.026, output: 1.042e+09}
+  - {from: tower, shares: 0.01, output: 3.87e+08}
+  - {from: vis, shares: 0.009, output: 3.57e+08}
+  - {from: nexchip, shares: 0.009, output: 3.44e+08}
+  - {from: psmc, shares: 0.008, output: 3.33e+08}

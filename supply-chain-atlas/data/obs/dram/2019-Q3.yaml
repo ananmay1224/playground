@@ -1,0 +1,14 @@
+# Demand for Preemptive 3Q19 DRAM Shipment Rises, Pushing Global DRAM Revenue Up by 4%, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-dram-3q19
+period: 2019-Q3
+shares: {basis: revenue, denominator: global DRAM revenue}
+output: {unit: USD}
+market: {value: 1.5447e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.461, output: 7.119e+09}
+  - {from: sk-hynix, shares: 0.286, output: 4.411e+09}
+  - {from: micron, shares: 0.199, output: 3.073e+09}
+  - {from: nanya, shares: 0.031, output: 4.75e+08}
+  - {from: winbond, shares: 0.01, output: 1.56e+08}
+  - {from: psmc, shares: 0.005, output: 7.8e+07}

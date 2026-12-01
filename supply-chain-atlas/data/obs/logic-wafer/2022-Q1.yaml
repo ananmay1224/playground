@@ -1,0 +1,20 @@
+# Consumer Terminals Market Reverses as Tide of Shortages Recedes, 2Q22 Output Value Growth at Top 10 Foundries Falls to 3.9% QoQ, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# From the prior-quarter column of the next quarter's release; no release of its own was found.
+source: trendforce-foundry-2q22
+period: 2022-Q1
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 3.1957e+10, unit: USD}
+covers: 0.98
+rows:
+  - {from: tsmc, shares: 0.536, output: 1.7529e+10}
+  - {from: samsung, shares: 0.163, output: 5.328e+09}
+  - {from: umc, shares: 0.069, output: 2.264e+09}
+  - {from: globalfoundries, shares: 0.059, output: 1.94e+09}
+  - {from: smic, shares: 0.056, output: 1.842e+09}
+  - {from: hua-hong, shares: 0.032, output: 1.044e+09}
+  - {from: psmc, shares: 0.02, output: 6.65e+08}
+  - {from: vis, shares: 0.015, output: 4.82e+08}
+  - {from: nexchip, shares: 0.014, output: 4.43e+08}
+  - {from: tower, shares: 0.013, output: 4.21e+08}

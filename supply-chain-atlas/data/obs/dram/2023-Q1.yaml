@@ -1,0 +1,14 @@
+# DRAM Industry Q1 Revenues Decline 21.2% QoQ, Marking Third Consecutive Quarter of Downturn, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-dram-1q23
+period: 2023-Q1
+shares: {basis: revenue, denominator: global DRAM revenue}
+output: {unit: USD}
+market: {value: 9.663e+09, unit: USD}
+rows:
+  - {from: samsung, shares: 0.432, output: 4.17e+09}
+  - {from: micron, shares: 0.282, output: 2.722e+09}
+  - {from: sk-hynix, shares: 0.239, output: 2.312e+09}
+  - {from: nanya, shares: 0.022, output: 2.11e+08}
+  - {from: winbond, shares: 0.01, output: 9.5e+07}
+  - {from: psmc, shares: 0.002, output: 2e+07}

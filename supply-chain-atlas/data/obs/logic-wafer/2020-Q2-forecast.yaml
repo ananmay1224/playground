@@ -1,0 +1,21 @@
+# Total Foundry Revenue Increases by 20% YoY in 2Q20, While Market Uncertainties Remain in 2H20, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# TrendForce's projection, published before the quarter ended (revenue marked 'E' in its table).
+source: trendforce-foundry-2q20-forecast
+period: 2020-Q2
+forecast: true
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 1.8903e+10, unit: USD}
+covers: 0.964
+rows:
+  - {from: tsmc, shares: 0.515, output: 1.0105e+10}
+  - {from: samsung, shares: 0.188, output: 3.678e+09}
+  - {from: globalfoundries, shares: 0.074, output: 1.452e+09}
+  - {from: umc, shares: 0.073, output: 1.44e+09}
+  - {from: smic, shares: 0.048, output: 9.41e+08}
+  - {from: tower, shares: 0.016, output: 3.1e+08}
+  - {from: psmc, shares: 0.015, output: 2.98e+08}
+  - {from: vis, shares: 0.014, output: 2.65e+08}
+  - {from: hua-hong, shares: 0.011, output: 2.2e+08}
+  - {from: db-hitek, shares: 0.01, output: 1.93e+08}

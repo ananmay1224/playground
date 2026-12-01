@@ -1,0 +1,20 @@
+# Consumer Electronics and AI Product Launches Lift 3Q25 Top-10 Foundry Revenue by 8.1%, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# Samsung counts its foundry business only (from 2Q23; earlier releases included System LSI).
+source: trendforce-foundry-3q25
+period: 2025-Q3
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 4.5086e+10, unit: USD}
+covers: 0.97
+rows:
+  - {from: tsmc, shares: 0.71, output: 3.3063e+10}
+  - {from: samsung, shares: 0.068, output: 3.184e+09}
+  - {from: smic, shares: 0.051, output: 2.382e+09}
+  - {from: umc, shares: 0.042, output: 1.975e+09}
+  - {from: globalfoundries, shares: 0.036, output: 1.688e+09}
+  - {from: hua-hong, shares: 0.026, output: 1.213e+09}
+  - {from: vis, shares: 0.009, output: 4.12e+08}
+  - {from: nexchip, shares: 0.009, output: 4.09e+08}
+  - {from: tower, shares: 0.009, output: 3.96e+08}
+  - {from: psmc, shares: 0.008, output: 3.63e+08}
