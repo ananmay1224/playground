@@ -1,0 +1,13 @@
+# NAND Flash Industry Revenue Grew 28.1% in 1Q24, Growth Expected to Continue into Q2, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-nand-1q24
+period: 2024-Q1
+shares: {basis: revenue, denominator: global NAND flash revenue}
+output: {unit: USD}
+market: {value: 1.47096e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.367, output: 5.4e+09}
+  - {from: sk-hynix, shares: 0.222, output: 3.272e+09, notes: "SK Group"}
+  - {from: kioxia, shares: 0.124, output: 1.822e+09}
+  - {from: micron, shares: 0.117, output: 1.72e+09}
+  - {from: western-digital, shares: 0.116, output: 1.705e+09}

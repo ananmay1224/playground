@@ -1,0 +1,101 @@
+# UN Comtrade, exports to World, as reported by each exporter. Written by tools/comtrade.py.
+# released: when that reporter first published this year (as_of uses it).
+source: comtrade-exports-2024
+hs: "854232"
+period: "2024"
+flow: export
+unit: USD
+rows:
+  - {country: "KR", value: 7.202e+10, released: 2025-04-09}
+  - {country: "CN", value: 6.872e+10, released: 2025-06-14}
+  - {country: "HK", value: 4.317e+10, released: 2025-04-14}
+  - {country: "SG", value: 2.157e+10, released: 2025-10-14}
+  - {country: "TW", value: 2.038e+10, released: 2025-10-09, notes: "reported as 'Other Asia, nes' (Comtrade 490)"}
+  - {country: "JP", value: 1.289e+10, released: 2025-02-04}
+  - {country: "MY", value: 6.007e+09, released: 2025-02-28}
+  - {country: "PH", value: 4.008e+09, released: 2025-04-09}
+  - {country: "US", value: 1.997e+09, released: 2025-02-08}
+  - {country: "DE", value: 8.991e+08, released: 2025-03-18}
+  - {country: "FR", value: 6.832e+08, released: 2025-06-20}
+  - {country: "TH", value: 3.841e+08, released: 2025-02-21}
+  - {country: "NL", value: 2.004e+08, released: 2025-03-10}
+  - {country: "BE", value: 1.87e+08, released: 2025-03-21}
+  - {country: "CZ", value: 1.352e+08, released: 2025-02-13}
+  - {country: "MX", value: 7.577e+07, released: 2025-04-15}
+  - {country: "GB", value: 5.968e+07, released: 2025-02-28}
+  - {country: "CA", value: 3.42e+07, released: 2025-02-27}
+  - {country: "PL", value: 3.325e+07, released: 2025-03-24}
+  - {country: "IE", value: 3.009e+07, released: 2025-03-21}
+  - {country: "IN", value: 2.69e+07, released: 2025-04-25}
+  - {country: "IT", value: 2.622e+07, released: 2025-03-21}
+  - {country: "BR", value: 2.608e+07, released: 2025-02-03}
+  - {country: "ES", value: 2.047e+07, released: 2025-03-30}
+  - {country: "FI", value: 1.849e+07, released: 2025-03-29}
+  - {country: "IL", value: 1.798e+07, released: 2025-02-21}
+  - {country: "ID", value: 1.752e+07, released: 2025-10-02}
+  - {country: "SE", value: 1.62e+07, released: 2025-03-25}
+  - {country: "HU", value: 1.384e+07, released: 2025-03-25}
+  - {country: "DK", value: 1.276e+07, released: 2025-03-12}
+  - {country: "AT", value: 1.242e+07, released: 2025-07-07}
+  - {country: "TN", value: 1.198e+07, released: 2025-12-19}
+  - {country: "CH", value: 1.153e+07, released: 2025-02-14}
+  - {country: "BG", value: 1.002e+07, released: 2025-05-17}
+  - {country: "SK", value: 1.002e+07, released: 2025-04-10}
+  - {country: "RO", value: 9.318e+06, released: 2025-04-29}
+  - {country: "AU", value: 9.043e+06, released: 2025-02-15}
+  - {country: "LV", value: 5.791e+06, released: 2025-03-11}
+  - {country: "CR", value: 5.592e+06, released: 2025-10-05}
+  - {country: "TR", value: 2.668e+06, released: 2025-02-16}
+  - {country: "NO", value: 1.658e+06, released: 2025-02-04}
+  - {country: "EE", value: 1.542e+06, released: 2025-03-20}
+  - {country: "GR", value: 1.243e+06, released: 2025-02-25}
+  - {country: "SI", value: 1.214e+06, released: 2025-04-30}
+  - {country: "UA", value: 1.146e+06, released: 2025-04-21}
+  - {country: "MK", value: 1.03e+06, released: 2025-02-26}
+  - {country: "PT", value: 1.017e+06, released: 2025-03-12}
+  - {country: "RS", value: 1.009e+06, released: 2025-07-30}
+  - {country: "ZA", value: 7.719e+05, released: 2025-02-19}
+  - {country: "LU", value: 7.335e+05, released: 2025-04-19}
+  - {country: "GT", value: 7.253e+05, released: 2025-05-21}
+  - {country: "LT", value: 2.086e+05, released: 2025-04-01}
+  - {country: "NG", value: 1.739e+05, released: 2025-06-29}
+  - {country: "HR", value: 1.732e+05, released: 2025-04-19}
+  - {country: "AM", value: 1.669e+05, released: 2025-02-19}
+  - {country: "MT", value: 6.698e+04, released: 2025-04-17}
+  - {country: "PE", value: 6.206e+04, released: 2025-08-05}
+  - {country: "LB", value: 5.622e+04, released: 2025-10-17}
+  - {country: "NZ", value: 5.294e+04, released: 2025-02-12}
+  - {country: "NI", value: 4.005e+04, released: 2025-10-10}
+  - {country: "MA", value: 3.876e+04, released: 2025-12-10}
+  - {country: "CL", value: 3.727e+04, released: 2025-04-24}
+  - {country: "DO", value: 2.55e+04, released: 2025-03-26}
+  - {country: "CO", value: 2.003e+04, released: 2025-10-01}
+  - {country: "AD", value: 1.053e+04, released: 2026-08-09}
+  - {country: "KG", value: 9467, released: 2025-04-25}
+  - {country: "SA", value: 8612, released: 2025-07-30}
+  - {country: "IS", value: 7897, released: 2025-02-13}
+  - {country: "SV", value: 7575, released: 2025-02-13}
+  - {country: "BA", value: 7433, released: 2025-04-15}
+  - {country: "LK", value: 5774, released: 2025-04-09}
+  - {country: "BN", value: 5137, released: 2025-10-06}
+  - {country: "AZ", value: 4910, released: 2025-02-24}
+  - {country: "BO", value: 4800, released: 2025-04-01}
+  - {country: "FJ", value: 4723, released: 2025-05-07}
+  - {country: "BF", value: 4367, released: 2025-03-06}
+  - {country: "HN", value: 3454, released: 2025-10-05}
+  - {country: "CI", value: 3407, released: 2025-10-05}
+  - {country: "PK", value: 2897, released: 2025-04-09}
+  - {country: "PY", value: 1750, released: 2025-02-11}
+  - {country: "KZ", value: 992.5, released: 2025-10-09}
+  - {country: "GE", value: 991.2, released: 2026-03-26}
+  - {country: "UZ", value: 780, released: 2025-03-06}
+  - {country: "EC", value: 540.6, released: 2025-04-08}
+  - {country: "AO", value: 117, released: 2025-09-30}
+  - {country: "CY", value: 99.58, released: 2025-05-13}
+  - {country: "MD", value: 67, released: 2025-03-18}
+  - {country: "NA", value: 45.12, released: 2025-05-15}
+  - {country: "ME", value: 41.29, released: 2025-04-02}
+  - {country: "UY", value: 28, released: 2025-11-05}
+  - {country: "BH", value: 24.31, released: 2025-12-16}
+  - {country: "LS", value: 19.33, released: 2025-10-13}
+  - {country: "TT", value: 9.037, released: 2025-04-02}

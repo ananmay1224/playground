@@ -1,0 +1,13 @@
+# Weak Consumer Electronics Demand Drives 4Q24 NAND Flash Revenue Down 6.2% QoQ, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-nand-4q24
+period: 2024-Q4
+shares: {basis: revenue, denominator: global NAND flash revenue}
+output: {unit: USD}
+market: {value: 1.65216e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.339, output: 5.6e+09}
+  - {from: sk-hynix, shares: 0.205, output: 3.3919e+09, notes: "SK Group"}
+  - {from: kioxia, shares: 0.161, output: 2.6576e+09}
+  - {from: micron, shares: 0.138, output: 2.275e+09}
+  - {from: western-digital, shares: 0.114, output: 1.876e+09}

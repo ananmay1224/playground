@@ -1,0 +1,14 @@
+# AI Server Storage Demand Surges; Top Five NAND Flash Suppliers Post 23.8% QoQ Revenue Growth in 4Q25, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# From the prior-quarter column of the next quarter's release; no release of its own was found.
+# This column gives shares only, no revenue.
+# Only the top five are listed; their shares are of the whole market.
+source: trendforce-nand-4q25
+period: 2025-Q3
+shares: {basis: revenue, denominator: global NAND flash revenue}
+rows:
+  - {from: samsung, shares: 0.323}
+  - {from: sk-hynix, shares: 0.19, notes: "SK Group"}
+  - {from: kioxia, shares: 0.153}
+  - {from: micron, shares: 0.13}
+  - {from: sandisk, shares: 0.124}

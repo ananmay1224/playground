@@ -1,0 +1,19 @@
+# Foundry Revenue Rises by 12% QoQ for 3Q21 Thanks to Peak Season, New Production Capacity, and Rising Prices, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-foundry-3q21
+period: 2021-Q3
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 2.7277e+10, unit: USD}
+covers: 0.97
+rows:
+  - {from: tsmc, shares: 0.531, output: 1.4884e+10}
+  - {from: samsung, shares: 0.171, output: 4.81e+09}
+  - {from: umc, shares: 0.073, output: 2.042e+09}
+  - {from: globalfoundries, shares: 0.061, output: 1.705e+09}
+  - {from: smic, shares: 0.05, output: 1.415e+09}
+  - {from: hua-hong, shares: 0.028, output: 7.99e+08}
+  - {from: psmc, shares: 0.019, output: 5.25e+08}
+  - {from: vis, shares: 0.015, output: 4.26e+08}
+  - {from: tower, shares: 0.014, output: 3.87e+08}
+  - {from: db-hitek, shares: 0.01, output: 2.83e+08}

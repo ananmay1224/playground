@@ -1,0 +1,53 @@
+# Who sells to whom. No volumes yet. Company-to-company volumes are rarely
+# public; 10-K supplier-concentration sections are the next place to look.
+#
+# Timing (see docs/model/edges.md):
+# - buffer_days is the buyer's inventory days from its 10-K: inventories / cost of
+#   sales x 365. It's the whole company's stock (raw materials, work in progress and
+#   finished goods), not just this input, so it's marked estimated. It says how long
+#   the buyer could keep shipping, which is what "felt" means here.
+# - lead_time_days and shipment_interval_days are our own rough figures, with no
+#   source. Finished wafers fly: they're light, fragile and expensive. Carrier and
+#   forwarder pages quote 1-4 days door to door for Taiwan to Malaysia air freight;
+#   we couldn't open a page we'd cite. Fabs finish lots every day, so shipments go
+#   at least weekly; 7 days is a placeholder for the order of magnitude.
+
+- from: tsmc
+  to: amd
+  material: leading-edge-logic-wafer
+  confidence: high
+  sources: [amd-10k-2024]
+  notes: "AMD is fabless. Its 10-K says it relies on TSMC for all CPU and GPU wafers at 7 nm and below. Wafers go from TSMC's Taiwan fabs to AMD's assembly and test partners in China and Malaysia."
+  transport: {mode: air}
+  lead_time_days: {value: 3, estimated: true}
+  shipment_interval_days: {value: 7, estimated: true}
+  buffer_days:
+    - {value: 160, period: "2024", source: amd-10k-2024, estimated: true, quote: "Inventories $5,734M; cost of sales $13,060M"}
+    - {value: 165, period: "2025", source: amd-10k-2025, estimated: true, quote: "Inventories $7,920M; cost of sales $17,487M"}
+
+# Intel buys from TSMC and makes its own wafers. The in-house supply is a
+# captive edge, so a shock at Intel's fabs and one at TSMC look the same to analyses.
+- from: intel
+  to: intel
+  material: leading-edge-logic-wafer
+  captive: true
+  confidence: high
+  sources: [intel-10k-2024]
+  notes: "Intel 4, Intel 3 and 18A wafers from Intel's own fabs (Oregon, Arizona, Ireland), sent to its assembly and test sites (mainly Malaysia and Vietnam), a longer flight than from Taiwan."
+  transport: {mode: air}
+  lead_time_days: {value: 5, estimated: true}
+  shipment_interval_days: {value: 7, estimated: true}
+  # Intel's 2024 cost of sales includes large one-off charges, which makes 2024's inventory days look lower.
+  buffer_days: &intel-buffer
+    - {value: 125, period: "2024", source: intel-10k-2024, estimated: true, quote: "Inventories $12,198M; cost of sales $35,756M"}
+    - {value: 123, period: "2025", source: intel-10k-2025, estimated: true, quote: "Inventories $11,618M; cost of sales $34,478M"}
+
+- from: tsmc
+  to: intel
+  material: leading-edge-logic-wafer
+  confidence: med
+  notes: Some recent laptop chips (e.g. Lunar Lake) use TSMC-made compute tiles. Citation to add.
+  transport: {mode: air}
+  lead_time_days: {value: 3, estimated: true}
+  shipment_interval_days: {value: 7, estimated: true}
+  buffer_days: *intel-buffer

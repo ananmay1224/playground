@@ -1,0 +1,15 @@
+# Global DRAM Revenue Holds Steady in 4Q19 as Shipment Growth Offsets Price Declines, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# Restated figures from the next quarter's release; they replace the first version from its publication date on.
+source: trendforce-dram-4q19
+period: 2019-Q3
+shares: {basis: revenue, denominator: global DRAM revenue}
+output: {unit: USD}
+market: {value: 1.5773e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.451, output: 7.119e+09}
+  - {from: sk-hynix, shares: 0.28, output: 4.411e+09}
+  - {from: micron, shares: 0.215, output: 3.399e+09}
+  - {from: nanya, shares: 0.03, output: 4.75e+08}
+  - {from: winbond, shares: 0.01, output: 1.56e+08}
+  - {from: psmc, shares: 0.005, output: 7.8e+07}

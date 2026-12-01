@@ -1,0 +1,15 @@
+# NAND Flash Revenue for 2Q21 Rises by 10.8% QoQ Due to Strong Notebook Demand and Procurements for Data Centers, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# From 3Q20 Kioxia's revenue includes the SSD business it bought from Lite-On.
+source: trendforce-nand-2q21
+period: 2021-Q2
+shares: {basis: revenue, denominator: global NAND flash revenue}
+output: {unit: USD}
+market: {value: 1.64195e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.34, output: 5.59e+09}
+  - {from: kioxia, shares: 0.183, output: 3.011e+09}
+  - {from: western-digital, shares: 0.147, output: 2.419e+09}
+  - {from: sk-hynix, shares: 0.123, output: 2.0248e+09}
+  - {from: micron, shares: 0.11, output: 1.812e+09}
+  - {from: intel, shares: 0.067, output: 1.098e+09}

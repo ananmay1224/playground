@@ -1,0 +1,14 @@
+# DRAM Revenue Took a Turn for the Worse in 4Q18; Suppliers Declining in Profitability, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-dram-4q18
+period: 2018-Q4
+shares: {basis: revenue, denominator: global DRAM revenue}
+output: {unit: USD}
+market: {value: 2.2885e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.413, output: 9.452e+09}
+  - {from: sk-hynix, shares: 0.312, output: 7.144e+09}
+  - {from: micron, shares: 0.235, output: 5.373e+09}
+  - {from: nanya, shares: 0.024, output: 5.5e+08}
+  - {from: winbond, shares: 0.007, output: 1.57e+08}
+  - {from: psmc, shares: 0.004, output: 9.3e+07}

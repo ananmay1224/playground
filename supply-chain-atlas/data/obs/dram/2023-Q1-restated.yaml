@@ -1,0 +1,16 @@
+# Q2 DRAM Industry Revenue Rebounds with a 20.4% Quarterly Increase, Q3 Operating Profit Margin Expected to Turn from Loss to Gains, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# Restated figures from the next quarter's release; they replace the first version from its publication date on.
+# From 1Q23 TrendForce uses calendar quarters for every supplier (Micron's fiscal quarters were used before).
+source: trendforce-dram-2q23
+period: 2023-Q1
+shares: {basis: revenue, denominator: global DRAM revenue}
+output: {unit: USD}
+market: {value: 9.491e+09, unit: USD}
+rows:
+  - {from: samsung, shares: 0.439, output: 4.17e+09}
+  - {from: sk-hynix, shares: 0.244, output: 2.312e+09}
+  - {from: micron, shares: 0.269, output: 2.55e+09}
+  - {from: nanya, shares: 0.022, output: 2.11e+08}
+  - {from: winbond, shares: 0.01, output: 9.5e+07}
+  - {from: psmc, shares: 0.002, output: 2e+07}

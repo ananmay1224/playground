@@ -1,0 +1,16 @@
+# Countries the atlas refers to, by ISO 3166-1 alpha-2 code. Facts about a
+# country (trade shares, mineral output, risk signals) attach here as they're added.
+# Facilities, companies and sector-level sites must use a country listed here.
+# Quote any code YAML reads as a boolean: "NO" (Norway), "ON".
+
+- {id: CN, name: China}
+- {id: CR, name: Costa Rica}
+- {id: IE, name: Ireland}
+- {id: IL, name: Israel}
+- {id: JP, name: Japan}
+- {id: KR, name: South Korea}
+- {id: MY, name: Malaysia}
+- {id: SG, name: Singapore}
+- {id: TW, name: Taiwan}
+- {id: US, name: United States}
+- {id: VN, name: Vietnam}

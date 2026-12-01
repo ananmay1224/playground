@@ -1,0 +1,14 @@
+# 3Q19 NAND Flash Revenue Grows 10% amidst Resurging Pre-Peak Season Demand for Shipment, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-nand-3q19
+period: 2019-Q3
+shares: {basis: revenue, denominator: global NAND flash revenue}
+output: {unit: USD}
+market: {value: 1.18891e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.335, output: 3.9872e+09}
+  - {from: kioxia, shares: 0.187, output: 2.2267e+09}
+  - {from: western-digital, shares: 0.137, output: 1.632e+09}
+  - {from: micron, shares: 0.129, output: 1.53e+09}
+  - {from: intel, shares: 0.109, output: 1.29e+09}
+  - {from: sk-hynix, shares: 0.096, output: 1.1457e+09}

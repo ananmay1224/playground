@@ -1,0 +1,14 @@
+# Server DRAM and HBM Boost 3Q24 DRAM Industry Revenue by 13.6% QoQ, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-dram-3q24
+period: 2024-Q3
+shares: {basis: revenue, denominator: global DRAM revenue}
+output: {unit: USD}
+market: {value: 2.6017e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.411, output: 1.07e+10}
+  - {from: sk-hynix, shares: 0.344, output: 8.945e+09}
+  - {from: micron, shares: 0.222, output: 5.775e+09}
+  - {from: nanya, shares: 0.01, output: 2.52e+08}
+  - {from: winbond, shares: 0.006, output: 1.54e+08}
+  - {from: psmc, shares: 0.001, output: 1.8e+07}

@@ -1,0 +1,20 @@
+# Top 10 Foundries Report Nearly 20% QoQ Revenue Decline in 1Q23, Continued Slide Expected in Q2, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# From the prior-quarter column of the next quarter's release; no release of its own was found.
+source: trendforce-foundry-1q23
+period: 2022-Q4
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 3.353e+10, unit: USD}
+covers: 0.98
+rows:
+  - {from: tsmc, shares: 0.585, output: 1.9962e+10}
+  - {from: samsung, shares: 0.158, output: 5.391e+09}
+  - {from: umc, shares: 0.063, output: 2.165e+09}
+  - {from: globalfoundries, shares: 0.062, output: 2.101e+09}
+  - {from: smic, shares: 0.047, output: 1.621e+09}
+  - {from: hua-hong, shares: 0.026, output: 8.82e+08}
+  - {from: psmc, shares: 0.012, output: 4.08e+08}
+  - {from: tower, shares: 0.012, output: 4.03e+08}
+  - {from: vis, shares: 0.009, output: 3.05e+08}
+  - {from: db-hitek, shares: 0.009, output: 2.92e+08}

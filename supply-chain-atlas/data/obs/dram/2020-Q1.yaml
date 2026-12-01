@@ -1,0 +1,14 @@
+# As DRAM Market Enters Period of Price Hikes, Revenue Drops by 4.6% QoQ in 1Q20 Due to COVID-19’s Impact on Shipment, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-dram-1q20
+period: 2020-Q1
+shares: {basis: revenue, denominator: global DRAM revenue}
+output: {unit: USD}
+market: {value: 1.4821e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.441, output: 6.537e+09}
+  - {from: sk-hynix, shares: 0.293, output: 4.341e+09}
+  - {from: micron, shares: 0.208, output: 3.083e+09}
+  - {from: nanya, shares: 0.032, output: 4.79e+08}
+  - {from: winbond, shares: 0.009, output: 1.39e+08}
+  - {from: psmc, shares: 0.004, output: 6.1e+07}

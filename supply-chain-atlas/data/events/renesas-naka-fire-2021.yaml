@@ -1,0 +1,41 @@
+# A fire stopped Renesas's main 300mm fab for about three months. It mattered for cars,
+# not laptops, and Renesas isn't in the atlas, so the right answer here is "no
+# material exposure", with the plant listed as out of model.
+id: renesas-naka-fire-2021
+name: Renesas Naka fab fire
+label: factory fire
+start: 2021-03-19
+end: 2021-06-24
+status: settled
+sources: [renesas-naka-fire-2021, renesas-naka-update10-2021]
+
+footprints:
+  - kind: area
+    area:
+      lat: 36.40
+      lon: 140.53
+      radius_km: 2
+      notes: City-level coordinates for Hitachinaka, Ibaraki. A fire stays inside one building.
+    capacity_loss:
+      low: 1.0
+      high: 1.0
+      tier: 0
+      source: renesas-naka-fire-2021
+      quote: "The production at N3 Building (300mm line) has temporarily halted."
+    duration_days:
+      low: 97
+      high: 97
+      tier: 0
+      source: renesas-naka-update10-2021
+      quote: "the production level of the N3 Building has returned to 100% of the pre-fire level as of the evening of June 24"
+      notes: 19 March to 24 June 2021.
+
+claims:
+  - text: The 200mm line and wafer testing kept running.
+    tier: 0
+    source: renesas-naka-fire-2021
+    quote: "The production at N2 Building (200mm line) and the WT Building (wafter testing) is operating as usual"
+
+out_of_model:
+  - name: Renesas Naka Factory, N3 Building (300mm line)
+    why: Renesas and its microcontrollers aren't in the atlas. The laptop bill of materials doesn't list them yet.

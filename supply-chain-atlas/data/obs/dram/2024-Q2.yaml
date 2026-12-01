@@ -1,0 +1,14 @@
+# DRAM Industry Revenue Surges 24.8% in 2Q24, Upward Revision of Contract Price Increase for Q3, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-dram-2q24
+period: 2024-Q2
+shares: {basis: revenue, denominator: global DRAM revenue}
+output: {unit: USD}
+market: {value: 2.2901e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.429, output: 9.82e+09}
+  - {from: sk-hynix, shares: 0.345, output: 7.911e+09}
+  - {from: micron, shares: 0.196, output: 4.5e+09}
+  - {from: nanya, shares: 0.013, output: 3.07e+08}
+  - {from: winbond, shares: 0.007, output: 1.68e+08}
+  - {from: psmc, shares: 0.001, output: 2.4e+07}

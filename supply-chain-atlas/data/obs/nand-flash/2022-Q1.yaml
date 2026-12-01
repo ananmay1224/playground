@@ -1,0 +1,13 @@
+# Rising Contract Pricing Offsets Falling Demand, Total 2Q22 NAND Flash Revenue Increases 1.1% QoQ, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# From the prior-quarter column of the next quarter's release; no release of its own was found.
+# This column gives shares only, no revenue.
+source: trendforce-nand-2q22
+period: 2022-Q1
+shares: {basis: revenue, denominator: global NAND flash revenue}
+rows:
+  - {from: samsung, shares: 0.353}
+  - {from: sk-hynix, shares: 0.18, notes: "SK Group"}
+  - {from: kioxia, shares: 0.189}
+  - {from: western-digital, shares: 0.125}
+  - {from: micron, shares: 0.109}

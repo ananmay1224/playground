@@ -1,0 +1,44 @@
+# Production sites: one company making this material, at one plant where we know it.
+# A site with `company` and no `facility` holds the company's total (its market share
+# lives here) and anything not yet placed at a plant. A plant site's `share_of_company`
+# splits that total across plants; the map shows those splits as estimates.
+# Numbers come from release files in data/obs/<material>/, whose rows attach here.
+# valid_from / valid_to mark when a company made the material under this id.
+
+# ---------------------------------------------------------------- Company level
+- {company: samsung, confidence: high}
+- {company: sk-hynix, confidence: high}
+- {company: micron, confidence: high}
+- {company: nanya, confidence: high}
+- {company: winbond, confidence: high}
+- company: psmc
+  confidence: high
+  notes: >
+    Its own-brand DRAM only; DRAM it makes for others counts as foundry revenue.
+- company: cxmt
+  confidence: high
+  notes: "TrendForce names it from 1Q26; from 1Q25 it was inside Others."
+
+# ---------------------------------------------------------------- Plants
+- {facility: samsung-pyeongtaek, confidence: high}
+- {facility: samsung-hwaseong, confidence: high}
+- {facility: sk-hynix-icheon, confidence: high}
+- {facility: sk-hynix-cheongju, confidence: med, notes: M15X fab ramping DRAM and HBM from 2025-26.}
+- facility: sk-hynix-wuxi
+  confidence: high
+  share_of_company: [{value: 0.375, basis: volume, denominator: SK hynix DRAM production (China), period: 2025, source: trendforce-china-2025, estimated: true}, {value: 0.325, basis: capacity, denominator: SK hynix DRAM capacity (China), period: 2026, source: trendforce-skhynix-2026-08, estimated: true}]
+  notes: >
+    Sources give China (35-40% of 2025 output, 30-35% of 2026 capacity); Wuxi is SK
+    hynix's only DRAM fab in China. Stored as range midpoints.
+- {facility: micron-taichung, confidence: high}
+- {facility: micron-taoyuan, confidence: high}
+- facility: micron-hiroshima
+  confidence: high
+  share_of_company: {value: 0.35, basis: volume, denominator: Micron DRAM production, period: 2023, source: taipeitimes-micron-2023-09, estimated: true}
+  notes: >
+    Source says over 65% is made in Taiwan and that Taiwan and Japan are the only DRAM
+    sites, so Japan is under 35%.
+- facility: nanya-new-taipei
+  confidence: med
+  share_of_company: {value: 1.0, basis: volume, denominator: Nanya DRAM production, estimated: true}
+  notes: Nanya's only production site.

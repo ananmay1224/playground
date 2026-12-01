@@ -1,0 +1,14 @@
+# NAND Flash Revenue Rises 6.5% QoQ in 2Q20 Due to Pandemic-Induced Demand Growth for Cloud Services, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-nand-2q20
+period: 2020-Q2
+shares: {basis: revenue, denominator: global NAND flash revenue}
+output: {unit: USD}
+market: {value: 1.44629e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.314, output: 4.5419e+09}
+  - {from: kioxia, shares: 0.172, output: 2.488e+09}
+  - {from: western-digital, shares: 0.155, output: 2.238e+09}
+  - {from: sk-hynix, shares: 0.117, output: 1.6944e+09}
+  - {from: micron, shares: 0.115, output: 1.665e+09}
+  - {from: intel, shares: 0.115, output: 1.659e+09}

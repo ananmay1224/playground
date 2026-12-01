@@ -1,0 +1,13 @@
+# Global NAND Flash Revenue Reports a QoQ Decline of 25% in 4Q22 as ASP Drops Further, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-nand-4q22
+period: 2022-Q4
+shares: {basis: revenue, denominator: global NAND flash revenue}
+output: {unit: USD}
+market: {value: 1.02873e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.338, output: 3.48e+09}
+  - {from: kioxia, shares: 0.191, output: 1.968e+09}
+  - {from: sk-hynix, shares: 0.171, output: 1.7557e+09, notes: "SK Group"}
+  - {from: western-digital, shares: 0.161, output: 1.657e+09}
+  - {from: micron, shares: 0.107, output: 1.103e+09}

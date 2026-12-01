@@ -1,0 +1,14 @@
+# Global DRAM Revenue Fell by More Than 30% for 4Q22 as Suppliers Made Large Price Concessions to Drive Shipments, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-dram-4q22
+period: 2022-Q4
+shares: {basis: revenue, denominator: global DRAM revenue}
+output: {unit: USD}
+market: {value: 1.2281e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.451, output: 5.54e+09}
+  - {from: sk-hynix, shares: 0.277, output: 3.398e+09}
+  - {from: micron, shares: 0.23, output: 2.829e+09}
+  - {from: nanya, shares: 0.021, output: 2.54e+08}
+  - {from: winbond, shares: 0.008, output: 1.04e+08}
+  - {from: psmc, shares: 0.002, output: 2.3e+07}

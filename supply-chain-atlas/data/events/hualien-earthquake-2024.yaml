@@ -1,0 +1,53 @@
+# The M7.4 Hualien earthquake hit all of Taiwan's west-coast fabs. Most output came
+# back within hours. This is the "short and sharp" shape of a natural disaster.
+id: hualien-earthquake-2024
+name: Hualien earthquake (M7.4)
+label: earthquake
+start: 2024-04-03
+end: 2024-04-05
+status: settled
+sources: [usgs-us7000m9g4, register-tsmc-quake-2024, supplychaindive-taiwan-quake-2024]
+
+footprints:
+  - kind: area
+    area:
+      lat: 23.8356
+      lon: 121.5976
+      radius_km: 170
+      source: usgs-us7000m9g4
+      notes: >
+        Centre is the USGS epicentre. The radius is a judgment call: it covers the
+        science parks The Register reports at intensity 4 or 5 (Hsinchu, Longtan,
+        Zhunan, Taichung, Tainan). Tainan is about 158 km away.
+    notes: No loss figure covers every plant in the area. Micron gave none.
+
+  - kind: entities
+    entities: [tsmc-fab18-tainan, tsmc-fab15-taichung, tsmc-fab20-hsinchu]
+    capacity_loss:
+      low: 0.0
+      high: 0.3
+      tier: 0
+      source: register-tsmc-quake-2024
+      quote: "overall tool recovery of our fabs reached more than 70 percent within ten hours of the earthquake"
+      notes: The loss after the first ten hours. The pause in the first hours isn't counted (#19).
+    duration_days:
+      low: 0.4
+      high: 3
+      tier: 0
+      source: supplychaindive-taiwan-quake-2024
+      quote: "equipment in Taiwan fabs have largely been fully recovered"
+      notes: From ten hours (the 70% figure) to TSMC's Friday 5 April statement.
+
+claims:
+  - text: TSMC said no critical tools, including its EUV lithography tools, were damaged.
+    tier: 0
+    source: supplychaindive-taiwan-quake-2024
+    quote: "no critical equipment, including extreme ultraviolet lithography tools, were damaged"
+  - text: Some TSMC lines closer to the quake needed more time before returning to full automation.
+    tier: 0
+    source: supplychaindive-taiwan-quake-2024
+    quote: "Certain production lines in areas which experienced greater seismic impact are expected to require more time"
+  - text: Micron was still assessing its Taiwan fabs and gave no figure.
+    tier: 0
+    source: supplychaindive-taiwan-quake-2024
+    quote: "is currently evaluating any impact to operations"

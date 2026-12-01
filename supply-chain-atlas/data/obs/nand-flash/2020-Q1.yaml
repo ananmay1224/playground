@@ -1,0 +1,14 @@
+# NAND Flash Revenue Undergoes 8.3% QoQ Growth in 1Q20 in Light of Surging Demand from Data Centers, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-nand-1q20
+period: 2020-Q1
+shares: {basis: revenue, denominator: global NAND flash revenue}
+output: {unit: USD}
+market: {value: 1.35818e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.333, output: 4.501e+09}
+  - {from: kioxia, shares: 0.19, output: 2.5667e+09}
+  - {from: western-digital, shares: 0.153, output: 2.061e+09}
+  - {from: micron, shares: 0.112, output: 1.514e+09}
+  - {from: sk-hynix, shares: 0.107, output: 1.447e+09}
+  - {from: intel, shares: 0.099, output: 1.338e+09}

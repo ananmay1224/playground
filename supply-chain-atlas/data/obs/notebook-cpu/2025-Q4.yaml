@@ -1,0 +1,9 @@
+# Mercury Research Q4 2025 x86 CPU shares, as reported by The Register.
+# x86 only: Apple and other Arm laptop chips fall outside this denominator, and the
+# article doesn't say whether shares are by units or revenue.
+source: register-mercury-q4-2025
+period: 2025-Q4
+shares: {basis: unstated, denominator: x86 mobile PC CPUs (Mercury Research)}
+rows:
+  - {from: intel, shares: 0.74}
+  - {from: amd, shares: 0.26}

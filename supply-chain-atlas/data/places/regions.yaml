@@ -1,0 +1,7 @@
+# Regions: `type: group` is a set of countries (EU, ASEAN); `type: area` is a part
+# of a country with a boundary (Hualien, Hsinchu) that facilities can sit in.
+# Where boundaries come from is still open (#33).
+#
+# - {id: eu, name: European Union, type: group, countries: [...]}
+
+[]

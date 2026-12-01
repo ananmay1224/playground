@@ -1,0 +1,15 @@
+# Combined Revenue of Top Five NAND Flash Brands Rises 77% QoQ in 2Q26; Micron Moves Up to Third Place, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# Only the top five are listed; their shares are of the whole market.
+source: trendforce-nand-2q26
+period: 2026-Q2
+shares: {basis: revenue, denominator: global NAND flash revenue}
+output: {unit: USD}
+total: {value: 6.88702e+10, unit: USD}
+covers: 0.876
+rows:
+  - {from: samsung, shares: 0.293, output: 2.30593e+10}
+  - {from: sk-hynix, shares: 0.182, output: 1.42729e+10, notes: "SK Group"}
+  - {from: micron, shares: 0.151, output: 1.185e+10}
+  - {from: kioxia, shares: 0.136, output: 1.0723e+10}
+  - {from: sandisk, shares: 0.114, output: 8.965e+09}

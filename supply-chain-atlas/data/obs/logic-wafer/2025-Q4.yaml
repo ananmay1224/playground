@@ -1,0 +1,20 @@
+# AI Demand Drives 4Q25 Global Top 10 Foundries Revenue Up 2.6% QoQ; Samsung Gains Share and Tower Moves Up in Rankings, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# Samsung counts its foundry business only (from 2Q23; earlier releases included System LSI).
+source: trendforce-foundry-4q25
+period: 2025-Q4
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 4.6252e+10, unit: USD}
+covers: 0.97
+rows:
+  - {from: tsmc, shares: 0.704, output: 3.3723e+10}
+  - {from: samsung, shares: 0.071, output: 3.399e+09}
+  - {from: smic, shares: 0.052, output: 2.489e+09}
+  - {from: umc, shares: 0.042, output: 1.993e+09}
+  - {from: globalfoundries, shares: 0.038, output: 1.83e+09}
+  - {from: hua-hong, shares: 0.025, output: 1.215e+09}
+  - {from: tower, shares: 0.009, output: 4.4e+08}
+  - {from: vis, shares: 0.008, output: 4.06e+08}
+  - {from: nexchip, shares: 0.008, output: 3.88e+08}
+  - {from: psmc, shares: 0.008, output: 3.7e+08}

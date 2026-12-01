@@ -1,0 +1,19 @@
+# Global Top 10 Foundries’ Total Revenue Grew by 6% QoQ for 3Q22, but Foundry Industry’s Revenue Performance Will Enter Correction Period in 4Q22, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-foundry-3q22
+period: 2022-Q3
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 3.5205e+10, unit: USD}
+covers: 0.97
+rows:
+  - {from: tsmc, shares: 0.561, output: 2.0163e+10}
+  - {from: samsung, shares: 0.155, output: 5.584e+09}
+  - {from: umc, shares: 0.069, output: 2.479e+09}
+  - {from: globalfoundries, shares: 0.058, output: 2.074e+09}
+  - {from: smic, shares: 0.053, output: 1.907e+09}
+  - {from: hua-hong, shares: 0.033, output: 1.2e+09}
+  - {from: psmc, shares: 0.016, output: 5.61e+08}
+  - {from: vis, shares: 0.012, output: 4.38e+08}
+  - {from: tower, shares: 0.012, output: 4.27e+08}
+  - {from: nexchip, shares: 0.01, output: 3.71e+08}

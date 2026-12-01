@@ -1,0 +1,20 @@
+# Global Foundry Revenue Approaches US$53.49 Billion in 2Q26 as SMIC Narrows Market Share Gap with Samsung, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# Samsung counts its foundry business only (from 2Q23; earlier releases included System LSI).
+source: trendforce-foundry-2q26
+period: 2026-Q2
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 5.3488e+10, unit: USD}
+covers: 0.965
+rows:
+  - {from: tsmc, shares: 0.725, output: 4.0198e+10}
+  - {from: samsung, shares: 0.059, output: 3.26e+09}
+  - {from: smic, shares: 0.054, output: 3.006e+09}
+  - {from: umc, shares: 0.039, output: 2.175e+09}
+  - {from: globalfoundries, shares: 0.032, output: 1.786e+09}
+  - {from: hua-hong, shares: 0.023, output: 1.274e+09}
+  - {from: tower, shares: 0.008, output: 4.6e+08}
+  - {from: vis, shares: 0.008, output: 4.51e+08}
+  - {from: nexchip, shares: 0.008, output: 4.47e+08}
+  - {from: psmc, shares: 0.008, output: 4.32e+08}

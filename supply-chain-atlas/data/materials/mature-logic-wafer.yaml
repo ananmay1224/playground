@@ -1,0 +1,5 @@
+id: mature-logic-wafer
+name: Mature-node logic wafer (above 7 nm)
+category: semiconductor
+parent: logic-wafer
+notes: "SSD controllers, display drivers, power-management chips and the like."

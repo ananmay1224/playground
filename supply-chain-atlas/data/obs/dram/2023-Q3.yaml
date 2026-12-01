@@ -1,0 +1,15 @@
+# DRAM Industry Sees Nearly 30% Revenue Growth in 4Q23 Due to Rising Prices and Volume, Says TrendForce
+# Transcribed from the ranking table image in the release.
+# From the prior-quarter column of the next quarter's release; no release of its own was found.
+source: trendforce-dram-4q23
+period: 2023-Q3
+shares: {basis: revenue, denominator: global DRAM revenue}
+output: {unit: USD}
+market: {value: 1.348e+10, unit: USD}
+rows:
+  - {from: samsung, shares: 0.389, output: 5.25e+09}
+  - {from: sk-hynix, shares: 0.343, output: 4.626e+09}
+  - {from: micron, shares: 0.228, output: 3.075e+09}
+  - {from: nanya, shares: 0.018, output: 2.44e+08}
+  - {from: winbond, shares: 0.008, output: 1.12e+08}
+  - {from: psmc, shares: 0.001, output: 1.9e+07}

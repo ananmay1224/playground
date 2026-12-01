@@ -1,0 +1,19 @@
+# Foundry Revenue for 2Q21 Reaches Historical High Once Again with 6% QoQ Growth Thanks to Increased ASP and Persistent Demand, Says TrendForce
+# Transcribed from the ranking table image in the release.
+source: trendforce-foundry-2q21
+period: 2021-Q2
+shares: {basis: revenue, denominator: global foundry revenue}
+output: {unit: USD}
+total: {value: 2.4407e+10, unit: USD}
+covers: 0.97
+rows:
+  - {from: tsmc, shares: 0.529, output: 1.33e+10}
+  - {from: samsung, shares: 0.173, output: 4.334e+09}
+  - {from: umc, shares: 0.072, output: 1.819e+09}
+  - {from: globalfoundries, shares: 0.061, output: 1.522e+09}
+  - {from: smic, shares: 0.053, output: 1.344e+09}
+  - {from: hua-hong, shares: 0.026, output: 6.58e+08}
+  - {from: psmc, shares: 0.018, output: 4.59e+08}
+  - {from: vis, shares: 0.014, output: 3.63e+08}
+  - {from: tower, shares: 0.014, output: 3.62e+08}
+  - {from: db-hitek, shares: 0.01, output: 2.45e+08}

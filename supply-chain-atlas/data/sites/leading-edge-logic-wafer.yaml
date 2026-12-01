@@ -1,0 +1,25 @@
+# Production sites: one company making this material, at one plant where we know it.
+# A site with `company` and no `facility` holds the company's total (its market share
+# lives here) and anything not yet placed at a plant. A plant site's `share_of_company`
+# splits that total across plants; the map shows those splits as estimates.
+# Numbers come from release files in data/obs/<material>/, whose rows attach here.
+# valid_from / valid_to mark when a company made the material under this id.
+
+# Shares are only known for the parent, logic-wafer.
+
+# ---------------------------------------------------------------- Company level
+- {company: tsmc, confidence: high}
+- {company: samsung, confidence: high}
+- {company: intel, confidence: high, notes: Mostly for its own chips.}
+- {company: smic, confidence: med, notes: "7 nm-class only, at small volume."}
+
+# ---------------------------------------------------------------- Plants
+- {facility: tsmc-fab18-tainan, confidence: high}
+- {facility: tsmc-fab15-taichung, confidence: high}
+- {facility: tsmc-fab20-hsinchu, confidence: med}
+- {facility: tsmc-arizona, confidence: high}
+- {facility: samsung-hwaseong, confidence: high}
+- {facility: intel-oregon, confidence: med}
+- {facility: intel-fab34-ireland, confidence: high}
+- {facility: intel-fab52-arizona, confidence: high}
+- {facility: smic-shanghai, confidence: med}

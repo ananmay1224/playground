@@ -1,0 +1,33 @@
+# Production sites: one company making this material, at one plant where we know it.
+# A site with `company` and no `facility` holds the company's total (its market share
+# lives here) and anything not yet placed at a plant. A plant site's `share_of_company`
+# splits that total across plants; the map shows those splits as estimates.
+# Numbers come from release files in data/obs/<material>/, whose rows attach here.
+# valid_from / valid_to mark when a company made the material under this id.
+
+# ---------------------------------------------------------------- Company level
+- {company: intel, confidence: high}
+- {company: amd, confidence: high}
+
+# ---------------------------------------------------------------- Plants
+# Assembly and test sites. How each company's output splits across them isn't
+# public, so the split stays unknown.
+- facility: intel-chengdu
+  confidence: high
+  sources: [intel-10k-2024]
+- facility: intel-malaysia
+  confidence: high
+  sources: [intel-10k-2024]
+- facility: intel-vietnam
+  confidence: high
+  sources: [intel-10k-2024]
+- facility: intel-costa-rica
+  confidence: med
+  sources: [intel-10k-2024]
+  notes: Not clear how much of this site's work is laptop CPUs.
+- facility: amd-atmp-penang
+  confidence: high
+  sources: [amd-10k-2024]
+- facility: amd-atmp-suzhou
+  confidence: high
+  sources: [amd-10k-2024]
