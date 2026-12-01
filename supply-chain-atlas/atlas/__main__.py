@@ -10,6 +10,9 @@
   trade <material>             top exporting countries of the material's HS code (UN Comtrade)
   export                       regenerate web/data.js for index.html
   events                       list shock events in data/events/ and check them
+  assemble <material> [--depth N] [--min-share X] [--country CC] [--region R]
+           [--include utility|depends_on] [--json]
+                               build one supply chain from the store, with a coverage report
   impact <event> [--max-tier N] [--json]
                                what an event hits, how much, and for how long
   ... --as-of YYYY-MM-DD       view the data as it was known on that date
@@ -222,6 +225,28 @@ def cmd_impact(ds, args):
     return 0
 
 
+def cmd_assemble(ds, args):
+    import json
+    from .assemble import assemble, report, to_dict
+    atlas = Atlas(ds, args.as_of)
+    for rid in args.region:
+        if getattr(ds.nodes.get(rid), "kind", None) != "region":
+            print("unknown region '{}' (see data/places/regions.yaml)".format(rid))
+            return 1
+    for cc in args.country:
+        if getattr(ds.nodes.get(cc.upper()), "kind", None) != "country":
+            print("unknown country '{}' (see data/places/countries.yaml)".format(cc))
+            return 1
+    try:
+        chain = assemble(atlas, args.material, depth=args.depth, min_share=args.min_share,
+                         countries=args.country, regions=args.region, include=args.include)
+    except ValueError as e:
+        print(e)
+        return 1
+    print(json.dumps(to_dict(chain), indent=1) if args.json else report(atlas, chain))
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="atlas")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -239,13 +264,22 @@ def main(argv=None):
     tr = sub.add_parser("trade")
     tr.add_argument("material")
     tr.add_argument("--top", type=int, default=10)
+    a = sub.add_parser("assemble")
+    a.add_argument("material")
+    a.add_argument("--depth", type=int, help="recipe steps to walk up from the material")
+    a.add_argument("--min-share", type=float, help="drop inputs below this cost share (0-1)")
+    a.add_argument("--country", action="append", default=[], help="keep sites in this country (repeatable)")
+    a.add_argument("--region", action="append", default=[], help="keep sites in this region (repeatable)")
+    a.add_argument("--include", action="append", default=[], choices=["utility", "depends_on"],
+                   help="add what's left out by default (repeatable)")
+    a.add_argument("--json", action="store_true")
     sub.add_parser("events")
     im = sub.add_parser("impact")
     im.add_argument("event")
     im.add_argument("--max-tier", type=int, default=3, choices=[0, 1, 2, 3],
                     help="hide evidence above this tier (0 reported .. 3 reasoned)")
     im.add_argument("--json", action="store_true")
-    for s in (t, r, c, tr, im):
+    for s in (t, r, c, tr, im, a):
         s.add_argument("--as-of")
     args = p.parse_args(argv)
 
@@ -257,7 +291,8 @@ def main(argv=None):
         print("unknown material '{}'".format(args.material))
         return 1
     return {"validate": cmd_validate, "due": cmd_due, "tree": cmd_tree, "risk": cmd_risk, "country": cmd_country,
-            "export": cmd_export, "events": cmd_events, "impact": cmd_impact, "trade": cmd_trade}[args.cmd](ds, args)
+            "export": cmd_export, "events": cmd_events, "impact": cmd_impact, "trade": cmd_trade,
+            "assemble": cmd_assemble}[args.cmd](ds, args)
 
 
 if __name__ == "__main__":

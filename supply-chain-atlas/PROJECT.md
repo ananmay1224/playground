@@ -89,7 +89,13 @@ depend on laptops. Design, decisions and migration:
 1. **Done (2026-11-30):** the store. `data/` moved to the new layout, `produces` edges
    became stored production sites, facilities got `operators[]`, and events, impact,
    trade, feeds, the CLI and the page export all run on it with unchanged results.
-2. `atlas assemble <material>` with a coverage report, then bread (#30).
+2. **Done (2026-12-01):** `atlas assemble <material>`: walks the recipe up from a
+   material, keeps the sites (optionally in a country or region), supply links,
+   coupled by-product sites and a one-line "other demand" per material, and reports
+   what's known and missing for each material. Checks for `alt_choice`,
+   `by_product_of` and supply links came with it.
+3. Bread: the first chain with no laptop data in it (#30). Then running `impact`,
+   `risk` and the page on an assembled chain (#37).
 
 We're going deep on one vertical first to test the data model. The data model and the
 reasoning behind it are in [docs/](docs/README.md), with one doc per part (nodes, edges,
@@ -111,6 +117,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m atlas impact hualien-earthquake-2024   # what it hits, how much, how long
 .venv/bin/python -m atlas impact ukraine-neon-2022 --max-tier 0 --as-of 2022-03-15
 .venv/bin/python -m atlas trade dram                # top exporters of the material's HS code
+.venv/bin/python -m atlas assemble ssd --country TW  # one chain from the store, with what's known and missing
 .venv/bin/python tools/comtrade.py 2025              # fetch a new year of trade data (prints the source entry to add)
 .venv/bin/python -m unittest discover tests
 ```

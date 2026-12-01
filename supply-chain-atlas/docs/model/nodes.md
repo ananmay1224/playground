@@ -113,6 +113,7 @@ facility it belongs to.
 - A site needs a `company`, a `facility` or a `country`, and its material must match
   its file. A plant site can't also give a `country`. If it names a `company`, that
   company must be one of the facility's operators.
+- A site's `alt_choice` must be an input of its material that has an `alt_group`.
 - Countries on companies, facilities, sites and region groups must be in
   `places/countries.yaml`. A facility's `area` must be an `area` region.
 - A region's `type` is `group` or `area`. A group needs `countries[]`, an area a

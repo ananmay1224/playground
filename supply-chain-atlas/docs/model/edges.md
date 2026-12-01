@@ -136,6 +136,13 @@ without the list.
   negative, and `shipment_interval_days` must be above 0.
 - `supplies`: if both ends belong to the same company, the edge needs `captive: true`.
   `captive: true` across two companies is an error.
+- `supplies`: the material must be one the buyer uses: an `input_of` a material it
+  makes (at that plant, for a facility end), or the target of a `depends_on` from one
+  of them or one of its sites. A buyer with no sites isn't checked. This catches a
+  supply link entered against the wrong company or material.
+- `by_product_of`: the two sites must make different materials, and share a plant or
+  (when both are placed) a country. A by-product follows its main product's output
+  only where they're made together.
 - `input_of` can't form a cycle.
 - Duplicate edge ids are errors. Two edges with the same ends and material need an
   explicit `id`.

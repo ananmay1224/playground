@@ -14,7 +14,7 @@ doc per part of the model. Read the ones that cover what you're changing.
 | [model/analyses.md](model/analyses.md) | producers, parent fallback, HHI, exposure | `graph.py` `Atlas` queries |
 | [model/sites.md](model/sites.md) | the map layer: sites, plant splits, links, country ranges | `graph.py` sites section, `export.py` |
 | [model/events.md](model/events.md) | shock events, footprints, evidence tiers, and computed impact | `events.py`, `impact.py`, `data/events/` |
-| [model/assembly.md](model/assembly.md) | why the store is split into materials, companies, sites and places, and how chains will be assembled on request (**storage built, assembly not yet**) | `load.py`, `graph.py` |
+| [model/assembly.md](model/assembly.md) | why the store is split into materials, companies, sites and places, and how chains are assembled on request, with a coverage report | `load.py`, `graph.py`, `assemble.py` |
 | [model/trade.md](model/trade.md) | the country trade layer: exports by HS code, tier-2 shares, re-export hubs, Taiwan | `trade.py`, `tools/comtrade.py`, `data/trade/` |
 
 Not built yet. Write the doc in the same change that adds the code:

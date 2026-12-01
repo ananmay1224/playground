@@ -86,6 +86,14 @@ class TestDocsMatchCode(unittest.TestCase):
             names |= {cls.__name__} | {f.name for f in fields(cls)}
         self.check(names, "model/trade.md")
 
+    def test_assembly(self):
+        from atlas import assemble
+        names = set(assemble.INCLUDES) | {"INCLUDES", "PARTIAL", "assemble", "report", "to_dict",
+                                          "site_place"}
+        for cls in (assemble.Chain, assemble.ChainMaterial):
+            names |= {cls.__name__} | {f.name for f in fields(cls)}
+        self.check(names, "model/assembly.md")
+
 
 if __name__ == "__main__":
     unittest.main()

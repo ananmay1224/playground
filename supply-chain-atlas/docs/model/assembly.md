@@ -1,7 +1,8 @@
 # Entity model and chain assembly
 
 **Status:** design agreed on 2026-11-30. The store is built: `data/` uses the layout
-below, and every analysis runs on it. `atlas assemble` isn't built yet (#30).
+below, and every analysis runs on it. `atlas assemble` and its coverage report were
+built on 2026-12-01. Bread data isn't in yet (#30).
 [Built so far](#built-so-far) lists what is and isn't done.
 
 ## What it is
@@ -48,36 +49,73 @@ data of their own (quantities, lead times, sources, validity) are edges.
 
 ## Assembly
 
-`atlas assemble <material>` builds one chain. It's planned to take these options:
+`atlas assemble <material>` builds one chain (`atlas/assemble.py`). Built on
+2026-12-01.
+
+```sh
+python -m atlas assemble laptop
+python -m atlas assemble ssd --country TW --as-of 2024-01-01
+python -m atlas assemble bread --region eu --include utility --json
+```
 
 | option | effect |
 |---|---|
-| `--as-of` | as today: only what was known by then |
-| `--depth` | how many recipe steps to walk up |
-| `--min-share` | drop inputs below this share of the parent's cost or quantity (needs `qty_per_unit` or `cost_share`) |
-| `--country` / `--region` | keep only sites in these places, e.g. UK bread |
-| `--include` | add `utility`, `depends_on` or `by_product_of` targets, which are left out by default |
-| `--max-tier` | as for events: drop facts above this evidence tier |
+| `--as-of` | as everywhere: only what existed and was known by then |
+| `--depth` | how many recipe steps to walk up from the root |
+| `--min-share` | drop inputs whose latest `cost_share` is below this fraction (0–1). Inputs with no cost share are kept |
+| `--country` / `--region` | keep only sites in these places (repeatable). A `group` region adds its countries; an `area` keeps plants whose facility sits in it |
+| `--include` | add what's left out by default (`INCLUDES`): `utility` materials, `depends_on` edges |
+| `--json` | the whole chain as JSON instead of the report |
 
 It works in four steps:
 
-1. **Walk the recipe.** Start at the root and follow `input_of` upstream, keeping a
-   visited set so loops (steel from scrap steel, yeast grown from yeast) stop. Where
-   there's an `alt_group`, keep every option and mark which ones sites actually use.
-2. **Collect sites.** Every production site making a material in the chain, filtered
-   by place, plus the supply links between them.
-3. **Follow coupling.** If a by-product is in the chain, follow `by_product_of` to the
-   main product's site and include that site as coupled. Don't expand its recipe.
-4. **Apply the mask.** Facts about other uses of a material collapse into one
-   "other demand" line built from `demand_split` (e.g. "EVs ~X%, superalloys ~Y%").
-   Companies, facilities and countries come in only through the sites that reference
-   them.
+1. **Walk the recipe.** Start at the root and follow `input_of` upstream, breadth
+   first, so each material gets its shortest `depth` from the root. A material
+   already in the chain isn't walked again, so loops stop. Where inputs share an
+   `alt_group`, every option is kept, and each lists the `users`: sites whose
+   `alt_choice` picks it. Inputs left out (utility, depth, min share) are recorded
+   in `cut` with the reason.
+2. **Collect sites.** Every visible production site of a chain material, filtered
+   by place, plus every `supplies` edge with at least one end among those sites.
+   The other end may be outside the filter: imports into "UK bread" matter, so the
+   link is kept and its far end listed in `outside`.
+3. **Follow coupling.** A `by_product_of` edge from a chain site brings in the main
+   product's site as `coupled`, with its latest `ratio`. Its recipe isn't walked.
+4. **Apply the mask.** For each chain material, the materials outside the chain it
+   also goes into, and its latest `demand_split`, become one `other_demand` line.
+   Companies, plants and countries come in only through the chain's sites.
 
-The output is the subgraph, plus a **coverage report** for each material in it: does
-it have a recipe, any sites, shares that add up, locations, quantities? Gaps are listed
-as gaps. Names that can't be matched go in an `out_of_model` list, as events do. The
-existing analyses (`tree`, `risk`, `export`, `impact`) then run on the assembled chain
-instead of the whole graph.
+`assemble(atlas, root, ...)` returns a `Chain`:
+
+| field | meaning |
+|---|---|
+| `root`, `as_of`, `place` | what was asked for |
+| `materials` | id → `ChainMaterial`: `id`, `depth`, `used_by[]` (chain materials it goes into), `inputs[]` (kept), `alt_group`, `users[]`, `cut[]` |
+| `sites` | site ids kept |
+| `coupled` | main-product sites of chain by-products |
+| `links` | `supplies` edges touching the chain, with the chain sites at each end |
+| `dependencies` | `depends_on` edges from chain materials or sites (only with `--include depends_on`) |
+| `other_demand` | material → `{uses, split}` |
+| `coverage` | material → counts and `gaps` (below) |
+| `left_out` | how many inputs, sites and dependencies the defaults and filters dropped |
+| `unplaced` | with a place filter: sites with no known location, per material |
+
+`to_dict(chain)` gives the JSON form and `report(atlas, chain)` the text form.
+`site_place(atlas, site)` is where a site produces: its plant's country and area,
+or a sector-level site's country.
+
+**Coverage.** Each material's entry counts its inputs and how many have a
+`qty_per_unit` or `cost_share`, its sites and how many are located, and the world
+market shares known for it (`coverage`, HHI, period, and `via` when they're only
+known for a parent material). Its `gaps` say what's missing:
+
+- `no inputs recorded`: nothing goes into it yet (and nothing was cut)
+- `no input quantities`: inputs, but none quantified
+- `no producers` (`in this place` with a filter), or `no producer locations`
+- `N producers with no known location`: with a place filter, company-level sites
+  of companies with no plant for the material, which could be in the place
+- `no market shares`, or `shares cover N% of the market` when under `PARTIAL` (90%)
+- `other uses have no demand split`
 
 ## Decisions
 
@@ -120,6 +158,22 @@ instead of the whole graph.
 - **Two kinds of region.** Groups of countries (EU, ASEAN) and areas smaller than a
   country with a boundary (Hualien, Hsinchu), so events can point at either.
   Routes, ports and straits stay with places and routes (#12).
+- **Coupling is followed by default.** The first draft put `by_product_of` behind
+  `--include`. But the main product's site decides how much of the by-product
+  exists, so leaving it out would hide the chain's real constraint. Only its recipe
+  is skipped.
+- **`--min-share` reads `cost_share` only.** A `qty_per_unit` can't be compared with
+  a threshold without prices. Inputs with no cost share are kept: an unquantified
+  input is a gap, not a small one.
+- **A place filter never drops what might be there.** A company total with no plant
+  for the material has no known location, so it's reported as a gap ("could be
+  here"), not as "no producers here". A company with plants is placed through them.
+- **No `--max-tier` or `out_of_model`.** Both were planned by analogy with events.
+  Stored facts don't carry evidence tiers (they're all reported or located), and
+  assembly takes ids, so an unknown one is an error, not an unmatched name.
+- **Coverage shares are world shares.** With a place filter, HHI and coverage still
+  describe the whole market. Concentration within one country isn't a supply risk
+  measure.
 - **Units are explicit and never guessed.** Each `qty_per_unit` has a unit. Assembly
   won't multiply through an `input_of` with no quantity. It reports the gap.
 - **Validity dates on every new relationship.** Region membership (Brexit), recipes
@@ -159,15 +213,23 @@ after. Two things did change: companies with no known share now list alphabetica
 (they used to follow their order in the old `companies.yaml`), and the page's facility
 records gained `operators`.
 
+Built on 2026-12-01:
+
+- `atlas assemble` and its coverage report (above).
+- Checks: a site's `alt_choice` must be an `alt_group` input of its material;
+  `by_product_of` sites must be different materials and share a plant or country;
+  a `supplies` material must be an `input_of` something the buyer makes, or something
+  the buyer makes must `depends_on` it.
+
 Not built yet:
 
-- `atlas assemble` and its coverage report, then bread (#30).
+- Bread data (#30).
+- Running `impact`, `risk` and the page export on an assembled chain instead of the
+  whole store (#37).
 - A sector-level site's output as the country total minus the named sites (#30).
   Today it's one producer with whatever share it's given.
-- Planned checks: `by_product_of` sites must share a facility or country; a `supplies`
-  material must be an `input_of` (or `depends_on` target of) the buyer's material;
-  `qty_per_unit` needs a unit; `input_of` cycles allowed only through recycled inputs
-  like scrap (#30).
+- `input_of` cycles allowed only through recycled inputs like scrap. Today any cycle
+  is an error (#30). (`qty_per_unit` already needs a unit: every `Quantity` does.)
 - A `licence` on every source (#35).
 - The web page still says "product". `export.py` renames keys for it in one place
   (see [sites](sites.md)) (#36).
@@ -191,8 +253,10 @@ Done on 2026-11-30.
 
 ## Open questions
 
-- **Assembly.** `atlas assemble`, its coverage report, sector-level remainders, the
-  remaining checks, then bread. (#30)
+- **Bread.** Bread data, sector-level remainders, and cycles through recycled
+  inputs. (#30)
+- **Analyses on a chain.** `impact`, `risk` and the page export still run on the
+  whole store. (#37)
 - **Source licences.** Each source should say what it may be used for, before bulk
   datasets are added. (#35)
 - **The page's vocabulary.** The page still says "product" and doesn't show operators

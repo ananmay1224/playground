@@ -29,7 +29,7 @@ import yaml
 
 from .periods import period_end, period_start, quarter_of, next_quarter, within
 from .model import (CADENCES, CONFIDENCE, DEPENDENCY_KINDS, EDGE_TYPES, ENVELOPE, NODE_KINDS,
-                    REGION_TYPES, SHARE_BASES, Company, Country, Edge, Facility, Feed, Material,
+                    REGION_TYPES, SHARE_BASES, SUPPLY_ENDS, Company, Country, Edge, Facility, Feed, Material,
                     Node, Operator, Quantity, Region, Share, Site, Source, Transport)
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
@@ -360,6 +360,13 @@ def _site_name(ds, s):
     return "{} @ {}".format(m.name if m else s.material, place)
 
 
+def _site_place(ds: Dataset, s: Site) -> Optional[str]:
+    """The country a site produces in, if known."""
+    if s.facility:
+        return getattr(ds.nodes.get(s.facility), "country", None) or None
+    return s.country
+
+
 def operator_at(f: Facility, at: Optional[str] = None) -> Optional[str]:
     """The facility's primary operator at `at`: the first listed whose window
     contains it. Without `at`, the first current one (no valid_to)."""
@@ -595,6 +602,10 @@ def check(ds: Dataset):
                 err("{}: '{}' doesn't operate '{}'".format(w, s.company, s.facility))
         if s.confidence not in CONFIDENCE:
             err("{}: confidence must be one of {}".format(w, CONFIDENCE))
+        if s.alt_choice and not any(e.type == "input_of" and e.dst == s.material and
+                                    e.src == s.alt_choice and e.alt_group for e in ds.edges):
+            err("{}: alt_choice '{}' isn't an alt_group input of '{}'".format(
+                w, s.alt_choice, s.material))
         for sid in s.sources:
             if sid not in ds.sources:
                 err("{}: unknown source '{}'".format(w, sid))
@@ -623,6 +634,31 @@ def check(ds: Dataset):
             elif kind(e.src) == "site" and ds.nodes[e.src].material != e.material:
                 err("{}: site '{}' makes '{}', not '{}'".format(
                     e.id, e.src, ds.nodes[e.src].material, e.material))
+        if e.type == "by_product_of" and kind(e.src) == kind(e.dst) == "site":
+            a, b = ds.nodes[e.src], ds.nodes[e.dst]
+            if a.material == b.material:
+                err("{}: a by-product must be a different material from the main product".format(e.id))
+            pa, pb = _site_place(ds, a), _site_place(ds, b)
+            if not (a.facility and a.facility == b.facility) and pa and pb and pa != pb:
+                err("{}: '{}' ({}) and '{}' ({}) share neither a plant nor a country".format(
+                    e.id, a.id, pa, b.id, pb))
+        if e.type == "supplies" and kind(e.material) == "material" and kind(e.dst) in SUPPLY_ENDS:
+            if kind(e.dst) == "site":
+                buyer_sites = [ds.nodes[e.dst]]
+            else:
+                buyer = company_of(ds, e.dst)
+                buyer_sites = [st for st in ds.of_kind("site") if company_of(ds, st.id) == buyer
+                               and (kind(e.dst) != "facility" or st.facility == e.dst)]
+            made = {st.material for st in buyer_sites}
+            # The buyer uses it if it's in the recipe of something the buyer makes, or
+            # something the buyer makes (or one of its sites) depends on it.
+            users = made | {st.id for st in buyer_sites}
+            used = any((x.type == "input_of" and x.src == e.material and x.dst in made) or
+                       (x.type == "depends_on" and x.dst == e.material and x.src in users)
+                       for x in ds.edges)
+            if made and not used:
+                err("{}: '{}' isn't an input of anything '{}' makes ({})".format(
+                    e.id, e.material, e.dst, ", ".join(sorted(made))))
         if e.type == "depends_on" and e.dependency not in DEPENDENCY_KINDS:
             err("{}: dependency must be one of {}".format(e.id, DEPENDENCY_KINDS))
         if e.confidence not in CONFIDENCE:
