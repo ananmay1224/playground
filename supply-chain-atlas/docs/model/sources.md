@@ -46,5 +46,13 @@ have known it.
 
 - The repo's secret scanner once flagged SK hynix URLs (`...-sk-hynix-...`) as API
   keys. The rule is fixed, but watch for it with SK Group links.
-- SEC EDGAR fetches work with curl if you send a User-Agent. The 10-K "Properties"
-  and risk-factor sections name countries for fabs and assembly, rarely cities.
+- SEC EDGAR: use `tools/sec.py` (`filings`, `facts`, `grep`, `add`) rather than reading
+  a filing. The 10-K "Properties" and risk-factor sections name countries for fabs and
+  assembly, rarely cities, so `sec.py grep` for the country names finds them.
+- Fetch scripts add their own entries here (`tools/_sources.py`), and never overwrite
+  an existing id.
+
+## Open questions
+
+- **SEC filing text needs a contact User-Agent.** `data.sec.gov` works without one,
+  `www.sec.gov/Archives` answers 403, so `sec.py grep` needs `ATLAS_USER_AGENT`. (#43)

@@ -1,0 +1,102 @@
+# UN Comtrade, exports to World, as reported by each exporter. Written by tools/comtrade.py.
+# released: when that reporter first published this year (as_of uses it).
+source: comtrade-exports-2020
+hs: "170390"
+period: "2020"
+flow: export
+unit: USD
+rows:
+  - {country: "DE", value: 7.892e+07, released: 2021-05-22}
+  - {country: "RU", value: 7.601e+07, released: 2021-11-03}
+  - {country: "PL", value: 4.521e+07, released: 2021-04-01}
+  - {country: "EG", value: 4.006e+07, released: 2021-03-20}
+  - {country: "NL", value: 1.726e+07, released: 2021-03-10}
+  - {country: "US", value: 1.049e+07, released: 2021-02-15}
+  - {country: "BY", value: 8.561e+06, released: 2021-08-01}
+  - {country: "TW", value: 7.384e+06, released: 2021-05-28, notes: "reported as 'Other Asia, nes' (Comtrade 490)"}
+  - {country: "BE", value: 7.053e+06, released: 2021-03-20}
+  - {country: "SE", value: 6.327e+06, released: 2021-05-19}
+  - {country: "MA", value: 5.914e+06, released: 2021-11-02}
+  - {country: "RS", value: 5.443e+06, released: 2021-03-09}
+  - {country: "BZ", value: 5.391e+06, released: 2021-02-15}
+  - {country: "GB", value: 5.085e+06, released: 2021-03-02}
+  - {country: "SK", value: 5.013e+06, released: 2021-04-06}
+  - {country: "HR", value: 3.942e+06, released: 2021-03-19}
+  - {country: "LT", value: 3.545e+06, released: 2021-02-15}
+  - {country: "FR", value: 3.242e+06, released: 2021-05-26}
+  - {country: "ID", value: 3.222e+06, released: 2021-07-02}
+  - {country: "LV", value: 2.837e+06, released: 2021-03-01}
+  - {country: "IN", value: 1.855e+06, released: 2021-05-05}
+  - {country: "HU", value: 1.845e+06, released: 2021-03-13}
+  - {country: "RO", value: 1.841e+06, released: 2021-04-10}
+  - {country: "DK", value: 1.808e+06, released: 2021-02-14}
+  - {country: "TH", value: 1.784e+06, released: 2021-07-02}
+  - {country: "CH", value: 1.686e+06, released: 2021-02-04}
+  - {country: "TN", value: 1.667e+06, released: 2022-11-08}
+  - {country: "MD", value: 1.654e+06, released: 2021-03-27}
+  - {country: "MY", value: 1.642e+06, released: 2021-07-02}
+  - {country: "ES", value: 1.596e+06, released: 2022-03-29}
+  - {country: "UA", value: 1.558e+06, released: 2021-05-01}
+  - {country: "AT", value: 1.52e+06, released: 2021-06-29}
+  - {country: "BG", value: 8.322e+05, released: 2021-10-30}
+  - {country: "ZA", value: 7.992e+05, released: 2021-02-16}
+  - {country: "SA", value: 7.41e+05, released: 2021-11-02}
+  - {country: "CZ", value: 6.356e+05, released: 2021-04-16}
+  - {country: "CA", value: 5.773e+05, released: 2021-03-12}
+  - {country: "NZ", value: 2.648e+05, released: 2021-02-04}
+  - {country: "ZM", value: 2.265e+05, released: 2021-02-05}
+  - {country: "AE", value: 2.001e+05, released: 2021-11-04}
+  - {country: "TR", value: 1.997e+05, released: 2021-08-31}
+  - {country: "KZ", value: 1.579e+05, released: 2021-11-22}
+  - {country: "IE", value: 1.338e+05, released: 2021-02-18}
+  - {country: "VN", value: 9.946e+04, released: 2021-07-01}
+  - {country: "TT", value: 9.53e+04, released: 2022-06-08}
+  - {country: "KE", value: 8.007e+04, released: 2021-02-18}
+  - {country: "IT", value: 7.352e+04, released: 2021-03-23}
+  - {country: "AU", value: 6.468e+04, released: 2021-04-30}
+  - {country: "SG", value: 5.33e+04, released: 2021-07-01}
+  - {country: "LK", value: 5.148e+04, released: 2021-05-19}
+  - {country: "HK", value: 4.931e+04, released: 2021-02-15}
+  - {country: "KG", value: 3.902e+04, released: 2021-05-26}
+  - {country: "PE", value: 3.766e+04, released: 2021-11-01}
+  - {country: "PS", value: 3.551e+04, released: 2021-12-01}
+  - {country: "BH", value: 3.259e+04, released: 2022-10-06}
+  - {country: "DO", value: 2.822e+04, released: 2021-11-01}
+  - {country: "GR", value: 2.745e+04, released: 2021-03-09}
+  - {country: "LB", value: 2.496e+04, released: 2021-06-30}
+  - {country: "JO", value: 2.394e+04, released: 2021-06-30}
+  - {country: "CN", value: 2.071e+04, released: 2021-04-17}
+  - {country: "LU", value: 2.017e+04, released: 2021-03-10}
+  - {country: "JP", value: 1.954e+04, released: 2022-04-27}
+  - {country: "CO", value: 1.949e+04, released: 2021-08-04}
+  - {country: "CL", value: 1.68e+04, released: 2022-03-29}
+  - {country: "SI", value: 1.62e+04, released: 2021-05-26}
+  - {country: "KW", value: 1.216e+04, released: 2021-10-25}
+  - {country: "AZ", value: 1.017e+04, released: 2021-03-12}
+  - {country: "MK", value: 8561, released: 2021-02-16}
+  - {country: "UG", value: 8192, released: 2021-03-23}
+  - {country: "IR", value: 7807, released: 2023-10-11}
+  - {country: "GT", value: 7246, released: 2021-03-03}
+  - {country: "PT", value: 7047, released: 2021-02-16}
+  - {country: "IL", value: 7000, released: 2021-02-05}
+  - {country: "JM", value: 4245, released: 2021-12-10}
+  - {country: "BR", value: 3992, released: 2021-06-08}
+  - {country: "PK", value: 3421, released: 2021-03-16}
+  - {country: "NA", value: 2607, released: 2021-02-15}
+  - {country: "SN", value: 2018, released: 2021-03-05}
+  - {country: "CI", value: 1634, released: 2022-10-12}
+  - {country: "MM", value: 1446, released: 2021-03-31}
+  - {country: "OM", value: 993.5, released: 2022-07-04}
+  - {country: "BB", value: 850, released: 2021-03-10}
+  - {country: "NO", value: 605.1, released: 2021-04-30}
+  - {country: "KR", value: 452, released: 2021-05-26}
+  - {country: "FI", value: 403.2, released: 2021-03-03}
+  - {country: "AO", value: 300.7, released: 2022-10-06}
+  - {country: "SZ", value: 150.6, released: 2021-11-01}
+  - {country: "AG", value: 118.5, released: 2023-10-09}
+  - {country: "MZ", value: 77.4, released: 2022-03-29}
+  - {country: "GY", value: 28.78, released: 2021-03-16}
+  - {country: "MW", value: 18.01, released: 2022-03-29}
+  - {country: "NI", value: 10, released: 2021-10-31}
+  - {country: "BW", value: 9.923, released: 2021-03-12}
+  - {country: "EE", value: 2.57, released: 2021-03-09}

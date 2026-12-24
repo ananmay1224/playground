@@ -1,0 +1,17 @@
+# Maize: one sector-level site per country (FAOSTAT).
+# Output and shares are in data/obs/maize/.
+
+- {country: "AR", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "BR", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "CA", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "CN", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "FR", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "ID", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "IN", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "MX", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "NG", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "RO", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "RU", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "UA", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "US", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "ZA", sources: [faostat-qcl-2025-12], confidence: high}

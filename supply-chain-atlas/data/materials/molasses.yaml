@@ -1,0 +1,5 @@
+id: molasses
+name: Molasses
+category: crop
+hs_codes: ["170310", "170390"]  # cane molasses, and other (beet) molasses
+notes: A by-product of sugar from beet or cane, and the feedstock yeast is grown on. No producers yet.

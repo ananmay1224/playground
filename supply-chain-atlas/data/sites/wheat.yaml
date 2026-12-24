@@ -1,0 +1,17 @@
+# Wheat is grown by millions of farms: one sector-level site per country (FAOSTAT).
+# Output and shares are in data/obs/wheat/.
+
+- {country: "AR", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "AU", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "CA", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "CN", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "DE", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "FR", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "IN", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "IR", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "KZ", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "PK", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "RU", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "TR", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "UA", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "US", sources: [faostat-qcl-2025-12], confidence: high}

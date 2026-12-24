@@ -1,0 +1,283 @@
+# UN Comtrade, exports by partner. Written by tools/comtrade.py partners.
+# Exporters queried until they cover 95% of world exports in 2022.yaml (16 of them, 95%).
+# mirror: from the importer's report, for exporters that don't report (valued CIF).
+# released: when the reporting country first published this year (as_of uses it).
+source: comtrade-partners-2022
+hs: "100119"
+period: "2022"
+scope: partners
+flow: export
+unit: USD
+rows:
+  - {country: "RU", partner: "EG", value: 2.113e+09, weight: 4.627e+09, mirror: true, released: 2023-03-24}
+  - {country: "RU", partner: "SA", value: 8.591e+08, weight: 1.769e+09, mirror: true, released: 2024-12-15}
+  - {country: "CA", partner: "MA", value: 3.595e+08, weight: 6.78e+08, released: 2023-02-19}
+  - {country: "CA", partner: "IT", value: 3.527e+08, weight: 7.282e+08, released: 2023-02-19}
+  - {country: "CA", partner: "DZ", value: 3.073e+08, weight: 5.711e+08, released: 2023-02-19}
+  - {country: "CA", partner: "US", value: 2.828e+08, weight: 5.864e+08, released: 2023-02-19}
+  - {country: "RU", partner: "PK", value: 2.424e+08, weight: 5.528e+08, mirror: true, released: 2023-10-11}
+  - {country: "CZ", partner: "DE", value: 1.997e+08, weight: 5.887e+08, released: 2023-02-17}
+  - {country: "FR", partner: "IT", value: 1.954e+08, weight: 4.128e+08, released: 2023-05-03}
+  - {country: "GR", partner: "IT", value: 1.463e+08, weight: 2.851e+08, released: 2023-02-15}
+  - {country: "CA", partner: "JP", value: 1.184e+08, weight: 2.099e+08, released: 2023-02-19}
+  - {country: "IT", partner: "DZ", value: 1.04e+08, weight: 1.562e+08, released: 2023-04-01}
+  - {country: "RU", partner: "SN", value: 9.043e+07, weight: 1.953e+08, mirror: true, released: 2023-10-08}
+  - {country: "IT", partner: "TN", value: 8.136e+07, weight: 1.366e+08, released: 2023-04-01}
+  - {country: "PL", partner: "DE", value: 7.794e+07, weight: 2.071e+08, released: 2023-02-18}
+  - {country: "SK", partner: "HU", value: 7.538e+07, weight: 2.435e+08, released: 2023-04-01}
+  - {country: "CA", partner: "TN", value: 7.439e+07, weight: 1.636e+08, released: 2023-02-19}
+  - {country: "RU", partner: "NG", value: 6.914e+07, mirror: true, released: 2023-10-08}
+  - {country: "US", partner: "IT", value: 6.653e+07, weight: 1.578e+08, released: 2023-03-09}
+  - {country: "ES", partner: "TN", value: 6.605e+07, weight: 1.18e+08, released: 2023-02-28}
+  - {country: "RU", partner: "CD", value: 6.435e+07, weight: 1.655e+08, mirror: true, released: 2023-12-06}
+  - {country: "FR", partner: "ES", value: 6.213e+07, weight: 1.328e+08, released: 2023-05-03}
+  - {country: "CZ", partner: "AT", value: 5.567e+07, weight: 1.693e+08, released: 2023-02-17}
+  - {country: "AU", partner: "IT", value: 5.177e+07, weight: 1.113e+08, released: 2023-02-17}
+  - {country: "GR", partner: "TN", value: 4.804e+07, weight: 9.124e+07, released: 2023-02-15}
+  - {country: "KZ", partner: "IT", value: 4.541e+07, weight: 1.023e+08, released: 2023-05-29}
+  - {country: "FR", partner: "BE", value: 4.516e+07, weight: 1.145e+08, released: 2023-05-03}
+  - {country: "US", partner: "DZ", value: 4.43e+07, weight: 8.535e+07, released: 2023-03-09}
+  - {country: "PL", partner: "ES", value: 4.334e+07, weight: 1.067e+08, released: 2023-02-18}
+  - {country: "SK", partner: "DE", value: 3.854e+07, weight: 8.994e+07, released: 2023-04-01}
+  - {country: "CA", partner: "ES", value: 3.838e+07, weight: 8.668e+07, released: 2023-02-19}
+  - {country: "SK", partner: "AT", value: 3.796e+07, weight: 1.036e+08, released: 2023-04-01}
+  - {country: "FR", partner: "NL", value: 3.594e+07, weight: 1.097e+08, released: 2023-05-03}
+  - {country: "FR", partner: "DE", value: 3.524e+07, weight: 9.382e+07, released: 2023-05-03}
+  - {country: "RU", partner: "AE", value: 3.431e+07, weight: 9.451e+07, mirror: true, released: 2023-09-19}
+  - {country: "CA", partner: "PE", value: 3.381e+07, weight: 6.355e+07, released: 2023-02-19}
+  - {country: "AU", partner: "DZ", value: 3.219e+07, weight: 5.215e+07, released: 2023-02-17}
+  - {country: "FR", partner: "TN", value: 3.155e+07, weight: 5.836e+07, released: 2023-05-03}
+  - {country: "SK", partner: "PL", value: 3.057e+07, weight: 9.213e+07, released: 2023-04-01}
+  - {country: "SK", partner: "IT", value: 2.747e+07, weight: 6.591e+07, released: 2023-04-01}
+  - {country: "ES", partner: "LY", value: 2.604e+07, weight: 4.11e+07, released: 2023-02-28}
+  - {country: "CA", partner: "KW", value: 2.466e+07, weight: 4.95e+07, released: 2023-02-19}
+  - {country: "CA", partner: "NG", value: 2.309e+07, weight: 3.645e+07, released: 2023-02-19}
+  - {country: "TR", partner: "IT", value: 2.278e+07, weight: 4.1e+07, released: 2023-02-07}
+  - {country: "RU", partner: "LB", value: 2.271e+07, weight: 5.185e+07, mirror: true, released: 2023-06-22}
+  - {country: "FR", partner: "LU", value: 2.209e+07, weight: 5.233e+07, released: 2023-05-03}
+  - {country: "DK", partner: "DE", value: 2.208e+07, weight: 7.148e+07, released: 2023-02-22}
+  - {country: "PL", partner: "IL", value: 2.157e+07, weight: 6.212e+07, released: 2023-02-18}
+  - {country: "RU", partner: "IT", value: 2.156e+07, weight: 4.029e+07, mirror: true, released: 2023-04-01}
+  - {country: "FR", partner: "GB", value: 2.141e+07, weight: 4.01e+07, released: 2023-05-03}
+  - {country: "KZ", partner: "RU", value: 2.119e+07, weight: 3.846e+07, released: 2023-05-29}
+  - {country: "AT", partner: "DE", value: 2.093e+07, weight: 4.051e+07, released: 2023-05-09}
+  - {country: "RO", partner: "AE", value: 2.092e+07, weight: 6.277e+07, released: 2023-04-15}
+  - {country: "ES", partner: "MA", value: 2.059e+07, weight: 3.611e+07, released: 2023-02-28}
+  - {country: "PL", partner: "TZ", value: 1.703e+07, weight: 4.872e+07, released: 2023-02-18}
+  - {country: "RU", partner: "TR", value: 1.687e+07, weight: 3.841e+07, mirror: true, released: 2023-02-07}
+  - {country: "BE", partner: "NL", value: 1.664e+07, weight: 4.449e+07, released: 2023-04-06}
+  - {country: "CA", partner: "AE", value: 1.626e+07, weight: 3.355e+07, released: 2023-02-19}
+  - {country: "PL", partner: "NL", value: 1.619e+07, weight: 4.532e+07, released: 2023-02-18}
+  - {country: "ES", partner: "PT", value: 1.615e+07, weight: 3.765e+07, released: 2023-02-28}
+  - {country: "CA", partner: "PT", value: 1.582e+07, weight: 3e+07, released: 2023-02-19}
+  - {country: "CZ", partner: "PL", value: 1.572e+07, weight: 5.112e+07, released: 2023-02-17}
+  - {country: "RU", partner: "AO", value: 1.426e+07, mirror: true, released: 2023-06-02}
+  - {country: "US", partner: "BE", value: 1.42e+07, weight: 2.5e+07, released: 2023-03-09}
+  - {country: "RU", partner: "JO", value: 1.369e+07, weight: 2.998e+07, mirror: true, released: 2023-03-22}
+  - {country: "PL", partner: "PT", value: 1.364e+07, weight: 3.314e+07, released: 2023-02-18}
+  - {country: "RO", partner: "DZ", value: 1.334e+07, weight: 3.149e+07, released: 2023-04-15}
+  - {country: "FR", partner: "PT", value: 1.304e+07, weight: 2.505e+07, released: 2023-05-03}
+  - {country: "CA", partner: "LY", value: 1.24e+07, weight: 3e+07, released: 2023-02-19}
+  - {country: "PL", partner: "DK", value: 1.159e+07, weight: 3.02e+07, released: 2023-02-18}
+  - {country: "CA", partner: "CL", value: 1.133e+07, weight: 2.145e+07, released: 2023-02-19}
+  - {country: "PL", partner: "BE", value: 1.128e+07, weight: 3.015e+07, released: 2023-02-18}
+  - {country: "CA", partner: "ID", value: 1.078e+07, weight: 2.09e+07, released: 2023-02-19}
+  - {country: "RO", partner: "TN", value: 1.059e+07, weight: 2.75e+07, released: 2023-04-15}
+  - {country: "CA", partner: "CR", value: 1.057e+07, weight: 2.04e+07, released: 2023-02-19}
+  - {country: "US", partner: "MA", value: 1.029e+07, weight: 1.93e+07, released: 2023-03-09}
+  - {country: "CA", partner: "VE", value: 1.018e+07, weight: 1.884e+07, released: 2023-02-19}
+  - {country: "US", partner: "NG", value: 1.002e+07, weight: 2.263e+07, released: 2023-03-09}
+  - {country: "RU", partner: "KZ", value: 9.82e+06, weight: 7.063e+07, mirror: true, released: 2023-05-29}
+  - {country: "PL", partner: "FI", value: 9.238e+06, weight: 2.226e+07, released: 2023-02-18}
+  - {country: "ES", partner: "IT", value: 8.983e+06, released: 2023-02-28}
+  - {country: "SK", partner: "CZ", value: 8.885e+06, weight: 2.518e+07, released: 2023-04-01}
+  - {country: "CA", partner: "CO", value: 8.478e+06, weight: 1.276e+07, released: 2023-02-19}
+  - {country: "FR", partner: "MR", value: 8.269e+06, weight: 1.638e+07, released: 2023-05-03}
+  - {country: "ES", partner: "GB", value: 8.218e+06, weight: 1.458e+07, released: 2023-02-28}
+  - {country: "KZ", partner: "LV", value: 7.925e+06, weight: 1.664e+07, released: 2023-05-29}
+  - {country: "KZ", partner: "PL", value: 7.847e+06, weight: 1.349e+07, released: 2023-05-29}
+  - {country: "TR", partner: "LY", value: 7.827e+06, weight: 1.25e+07, released: 2023-02-07}
+  - {country: "RO", partner: "IT", value: 7.612e+06, weight: 2.038e+07, released: 2023-04-15}
+  - {country: "PL", partner: "CM", value: 7.583e+06, weight: 2.173e+07, released: 2023-02-18}
+  - {country: "BE", partner: "IT", value: 7.549e+06, weight: 3.835e+06, released: 2023-04-06}
+  - {country: "KZ", partner: "TR", value: 6.08e+06, weight: 1.316e+07, released: 2023-05-29}
+  - {country: "RO", partner: "DE", value: 5.139e+06, weight: 1.597e+07, released: 2023-04-15}
+  - {country: "FR", partner: "LV", value: 4.889e+06, weight: 9.2e+06, released: 2023-05-03}
+  - {country: "DK", partner: "ES", value: 4.772e+06, weight: 1.513e+07, released: 2023-02-22}
+  - {country: "AT", partner: "IT", value: 4.63e+06, weight: 7.98e+06, released: 2023-05-09}
+  - {country: "CA", partner: "EC", value: 4.6e+06, weight: 8.001e+06, released: 2023-02-19}
+  - {country: "GR", partner: "NL", value: 4.455e+06, weight: 8.1e+06, released: 2023-02-15}
+  - {country: "CA", partner: "BE", value: 4.396e+06, weight: 9.236e+06, released: 2023-02-19}
+  - {country: "CA", partner: "GT", value: 4.128e+06, weight: 7.2e+06, released: 2023-02-19}
+  - {country: "PL", partner: "GN", value: 4.075e+06, weight: 1.147e+07, released: 2023-02-18}
+  - {country: "ES", partner: "FR", value: 3.92e+06, weight: 6.126e+06, released: 2023-02-28}
+  - {country: "AU", partner: "BD", value: 3.587e+06, weight: 1.024e+07, released: 2023-02-17}
+  - {country: "AU", partner: "JP", value: 3.488e+06, weight: 6.667e+06, released: 2023-02-17}
+  - {country: "CZ", partner: "IT", value: 3.449e+06, weight: 9.27e+06, released: 2023-02-17}
+  - {country: "PL", partner: "IT", value: 3.364e+06, weight: 9e+06, released: 2023-02-18}
+  - {country: "FR", partner: "CM", value: 3.355e+06, weight: 6.001e+06, released: 2023-05-03}
+  - {country: "RU", partner: "ES", value: 3.345e+06, weight: 6.605e+06, mirror: true, released: 2023-02-28}
+  - {country: "DK", partner: "NL", value: 3.219e+06, weight: 1.292e+07, released: 2023-02-22}
+  - {country: "IT", partner: "DE", value: 3.092e+06, weight: 4.603e+06, released: 2023-04-01}
+  - {country: "RO", partner: "AT", value: 2.914e+06, weight: 8.182e+06, released: 2023-04-15}
+  - {country: "BE", partner: "FR", value: 2.756e+06, weight: 6.988e+06, released: 2023-04-06}
+  - {country: "SK", partner: "CH", value: 2.721e+06, weight: 5.689e+06, released: 2023-04-01}
+  - {country: "ES", partner: "LU", value: 2.672e+06, weight: 4.65e+06, released: 2023-02-28}
+  - {country: "US", partner: "VE", value: 2.636e+06, weight: 1.255e+07, released: 2023-03-09}
+  - {country: "CA", partner: "MR", value: 2.507e+06, weight: 4.951e+06, released: 2023-02-19}
+  - {country: "ES", partner: "BE", value: 2.482e+06, weight: 4.324e+06, released: 2023-02-28}
+  - {country: "DK", partner: "IS", value: 2.429e+06, weight: 8.54e+06, released: 2023-02-22}
+  - {country: "CA", partner: "CM", value: 2.386e+06, weight: 3.5e+06, released: 2023-02-19}
+  - {country: "FR", partner: "CI", value: 2.364e+06, weight: 4.5e+06, released: 2023-05-03}
+  - {country: "US", partner: "SV", value: 2.344e+06, weight: 3.5e+06, released: 2023-03-09}
+  - {country: "IT", partner: "FR", value: 2.249e+06, weight: 3.578e+06, released: 2023-04-01}
+  - {country: "US", partner: "GT", value: 2.213e+06, weight: 3.548e+06, released: 2023-03-09}
+  - {country: "CA", partner: "EG", value: 2.123e+06, weight: 4.73e+06, released: 2023-02-19}
+  - {country: "FR", partner: "DK", value: 2.109e+06, weight: 3.278e+06, released: 2023-05-03}
+  - {country: "US", partner: "MY", value: 2.016e+06, weight: 5.545e+06, released: 2023-03-09}
+  - {country: "FR", partner: "SE", value: 2.01e+06, weight: 3.322e+06, released: 2023-05-03}
+  - {country: "DK", partner: "SE", value: 1.948e+06, weight: 5.756e+06, released: 2023-02-22}
+  - {country: "IT", partner: "AL", value: 1.769e+06, weight: 2.891e+06, released: 2023-04-01}
+  - {country: "BE", partner: "DE", value: 1.746e+06, weight: 2.687e+06, released: 2023-04-06}
+  - {country: "RU", partner: "LV", value: 1.732e+06, weight: 3.11e+06, mirror: true, released: 2023-04-19}
+  - {country: "RU", partner: "KG", value: 1.678e+06, weight: 6.884e+06, mirror: true, released: 2023-03-23}
+  - {country: "FR", partner: "GR", value: 1.635e+06, weight: 3.05e+06, released: 2023-05-03}
+  - {country: "ES", partner: "NL", value: 1.538e+06, weight: 4e+06, released: 2023-02-28}
+  - {country: "CZ", partner: "SK", value: 1.507e+06, weight: 3.939e+06, released: 2023-02-17}
+  - {country: "KZ", partner: "TJ", value: 1.487e+06, weight: 5.301e+06, released: 2023-05-29}
+  - {country: "RU", partner: "ZW", value: 1.315e+06, weight: 2.25e+06, mirror: true, released: 2023-08-01}
+  - {country: "FR", partner: "CH", value: 1.299e+06, weight: 2.554e+06, released: 2023-05-03}
+  - {country: "RO", partner: "TR", value: 1.28e+06, weight: 2.72e+06, released: 2023-04-15}
+  - {country: "IT", partner: "DK", value: 1.242e+06, weight: 1.428e+06, released: 2023-04-01}
+  - {country: "ES", partner: "GR", value: 1.235e+06, weight: 2.408e+06, released: 2023-02-28}
+  - {country: "FR", partner: "NO", value: 1.225e+06, weight: 2.204e+06, released: 2023-05-03}
+  - {country: "AT", partner: "CH", value: 1.203e+06, weight: 1.872e+06, released: 2023-05-09}
+  - {country: "FR", partner: "ML", value: 1.19e+06, weight: 2.2e+06, released: 2023-05-03}
+  - {country: "US", partner: "MX", value: 1.149e+06, weight: 3.732e+06, released: 2023-03-09}
+  - {country: "RO", partner: "HU", value: 1.121e+06, weight: 2.829e+06, released: 2023-04-15}
+  - {country: "KZ", partner: "AZ", value: 1.11e+06, weight: 2.24e+06, released: 2023-05-29}
+  - {country: "PL", partner: "CZ", value: 1.048e+06, weight: 2.625e+06, released: 2023-02-18}
+  - {country: "AU", partner: "CN", value: 1.009e+06, weight: 3.012e+06, released: 2023-02-17}
+  - {country: "AT", partner: "PL", value: 9.726e+05, weight: 1.807e+06, released: 2023-05-09}
+  - {country: "RO", partner: "BG", value: 9.638e+05, weight: 2.644e+06, released: 2023-04-15}
+  - {country: "CA", partner: "GB", value: 9.379e+05, weight: 2.171e+06, released: 2023-02-19}
+  - {country: "SK", partner: "RO", value: 8.969e+05, weight: 2.563e+06, released: 2023-04-01}
+  - {country: "GR", partner: "CY", value: 8.776e+05, weight: 1.479e+06, released: 2023-02-15}
+  - {country: "SK", partner: "BE", value: 8.41e+05, weight: 1.591e+06, released: 2023-04-01}
+  - {country: "CA", partner: "KR", value: 8.163e+05, weight: 1.764e+06, released: 2023-02-19}
+  - {country: "US", partner: "KR", value: 7.674e+05, weight: 2.181e+06, released: 2023-03-09}
+  - {country: "AT", partner: "HU", value: 7.292e+05, weight: 1.331e+06, released: 2023-05-09}
+  - {country: "SK", partner: "BG", value: 7.259e+05, weight: 1.838e+06, released: 2023-04-01}
+  - {country: "BE", partner: "AT", value: 7.223e+05, weight: 3.702e+05, released: 2023-04-06}
+  - {country: "GR", partner: "TR", value: 7.002e+05, weight: 1.425e+06, released: 2023-02-15}
+  - {country: "BE", partner: "ES", value: 6.542e+05, weight: 9.164e+05, released: 2023-04-06}
+  - {country: "CZ", partner: "HU", value: 5.605e+05, weight: 1.699e+06, released: 2023-02-17}
+  - {country: "IT", partner: "CH", value: 5.027e+05, weight: 6.514e+05, released: 2023-04-01}
+  - {country: "DK", partner: "GB", value: 4.643e+05, weight: 1.65e+06, released: 2023-02-22}
+  - {country: "US", partner: "CA", value: 4.64e+05, weight: 1.702e+06, released: 2023-03-09}
+  - {country: "ES", partner: "DE", value: 4.515e+05, weight: 5.814e+05, released: 2023-02-28}
+  - {country: "KZ", partner: "BE", value: 4.449e+05, weight: 4.2e+05, released: 2023-05-29}
+  - {country: "RO", partner: "NL", value: 3.431e+05, weight: 9.918e+05, released: 2023-04-15}
+  - {country: "PL", partner: "LT", value: 3.347e+05, weight: 9.556e+05, released: 2023-02-18}
+  - {country: "AU", partner: "TW", value: 2.85e+05, weight: 5.289e+05, released: 2023-02-17}
+  - {country: "US", partner: "TH", value: 2.837e+05, weight: 4.89e+05, released: 2023-03-09}
+  - {country: "AT", partner: "NL", value: 2.703e+05, weight: 4.668e+05, released: 2023-05-09}
+  - {country: "AU", partner: "VN", value: 2.581e+05, weight: 4.5e+05, released: 2023-02-17}
+  - {country: "RO", partner: "GR", value: 2.513e+05, weight: 9.325e+05, released: 2023-04-15}
+  - {country: "CZ", partner: "NL", value: 2.487e+05, weight: 5.472e+05, released: 2023-02-17}
+  - {country: "TR", partner: "SY", value: 2.42e+05, weight: 4e+05, released: 2023-02-07}
+  - {country: "BE", partner: "CH", value: 2.035e+05, weight: 3.315e+05, released: 2023-04-06}
+  - {country: "BE", partner: "PL", value: 1.938e+05, weight: 3.547e+05, released: 2023-04-06}
+  - {country: "BE", partner: "FI", value: 1.828e+05, weight: 2.705e+05, released: 2023-04-06}
+  - {country: "IT", partner: "BE", value: 1.808e+05, weight: 2.541e+05, released: 2023-04-01}
+  - {country: "AU", partner: "PH", value: 1.794e+05, weight: 5.076e+05, released: 2023-02-17}
+  - {country: "US", partner: "PH", value: 1.772e+05, weight: 6.31e+05, released: 2023-03-09}
+  - {country: "SK", partner: "SI", value: 1.756e+05, weight: 4.615e+05, released: 2023-04-01}
+  - {country: "US", partner: "BR", value: 1.735e+05, weight: 5.22e+05, released: 2023-03-09}
+  - {country: "US", partner: "HT", value: 1.702e+05, weight: 6e+05, released: 2023-03-09}
+  - {country: "IT", partner: "AT", value: 1.472e+05, weight: 2.012e+05, released: 2023-04-01}
+  - {country: "IT", partner: "MT", value: 1.258e+05, weight: 2.909e+05, released: 2023-04-01}
+  - {country: "RU", partner: "GE", value: 1.132e+05, weight: 4.312e+05, mirror: true, released: 2023-01-30}
+  - {country: "AT", partner: "LU", value: 1.024e+05, weight: 1.568e+05, released: 2023-05-09}
+  - {country: "GR", partner: "AL", value: 9.948e+04, weight: 2.477e+05, released: 2023-02-15}
+  - {country: "KZ", partner: "UZ", value: 9.755e+04, weight: 7.635e+05, released: 2023-05-29}
+  - {country: "US", partner: "JP", value: 6.46e+04, weight: 1.44e+05, released: 2023-03-09}
+  - {country: "IT", partner: "GB", value: 5.49e+04, weight: 7.77e+04, released: 2023-04-01}
+  - {country: "RU", partner: "AM", value: 5.365e+04, weight: 2.708e+05, mirror: true, released: 2023-03-01}
+  - {country: "BE", partner: "SE", value: 4.167e+04, weight: 2.174e+04, released: 2023-04-06}
+  - {country: "PL", partner: "AT", value: 4.076e+04, weight: 9.9e+04, released: 2023-02-18}
+  - {country: "RO", partner: "SK", value: 3.861e+04, weight: 1.455e+05, released: 2023-04-15}
+  - {country: "IT", partner: "ES", value: 3.821e+04, weight: 5.523e+04, released: 2023-04-01}
+  - {country: "PL", partner: "LV", value: 3.044e+04, weight: 7.822e+04, released: 2023-02-18}
+  - {country: "AT", partner: "CZ", value: 2.946e+04, weight: 1.204e+04, released: 2023-05-09}
+  - {country: "RO", partner: "CY", value: 2.722e+04, weight: 1.029e+05, released: 2023-04-15}
+  - {country: "IT", partner: "AR", value: 2.581e+04, weight: 2.7e+04, released: 2023-04-01}
+  - {country: "IT", partner: "US", value: 2.394e+04, weight: 7028, released: 2023-04-01}
+  - {country: "RU", partner: "AZ", value: 1.884e+04, weight: 7.65e+04, mirror: true, released: 2023-03-28}
+  - {country: "GR", partner: "RS", value: 1.857e+04, weight: 2.448e+04, released: 2023-02-15}
+  - {country: "GR", partner: "BG", value: 1.758e+04, weight: 1.917e+04, released: 2023-02-15}
+  - {country: "GR", partner: "ES", value: 1.663e+04, weight: 2.82e+04, released: 2023-02-15}
+  - {country: "AT", partner: "SI", value: 1.527e+04, weight: 5826, released: 2023-05-09}
+  - {country: "FR", partner: "EE", value: 1.269e+04, weight: 2.606e+04, released: 2023-05-03}
+  - {country: "IT", partner: "PT", value: 1.179e+04, weight: 4000, released: 2023-04-01}
+  - {country: "CA", partner: "TR", value: 1.165e+04, weight: 2.5e+04, released: 2023-02-19}
+  - {country: "US", partner: "GY", value: 9500, weight: 3.3e+04, released: 2023-03-09}
+  - {country: "IT", partner: "NL", value: 9133, weight: 1.116e+04, released: 2023-04-01}
+  - {country: "RO", partner: "ES", value: 7795, weight: 1.592e+04, released: 2023-04-15}
+  - {country: "BE", partner: "LU", value: 7060, weight: 1.254e+04, released: 2023-04-06}
+  - {country: "IT", partner: "IE", value: 4228, weight: 5500, released: 2023-04-01}
+  - {country: "IT", partner: "RO", value: 3847, weight: 4050, released: 2023-04-01}
+  - {country: "FR", partner: "CZ", value: 3729, weight: 1.255e+04, released: 2023-05-03}
+  - {country: "RO", partner: "CZ", value: 3713, weight: 1.353e+04, released: 2023-04-15}
+  - {country: "IT", partner: "CR", value: 2932, weight: 475, released: 2023-04-01}
+  - {country: "FR", partner: "IE", value: 2107, weight: 6325, released: 2023-05-03}
+  - {country: "AT", partner: "BG", value: 2014, weight: 750, released: 2023-05-09}
+  - {country: "AU", partner: "ID", value: 1838, weight: 2000, released: 2023-02-17}
+  - {country: "AU", partner: "SG", value: 1529, weight: 1080, released: 2023-02-17}
+  - {country: "IT", partner: "AE", value: 1465, weight: 321, released: 2023-04-01}
+  - {country: "FR", partner: "QA", value: 1342, weight: 1000, released: 2023-05-03}
+  - {country: "ES", partner: "TR", value: 1242, weight: 1618, released: 2023-02-28}
+  - {country: "IT", partner: "VN", value: 1215, weight: 747, released: 2023-04-01}
+  - {country: "AU", partner: "MY", value: 1133, weight: 800, released: 2023-02-17}
+  - {country: "CZ", partner: "HR", value: 1088, weight: 1300, released: 2023-02-17}
+  - {country: "RO", partner: "FR", value: 983.5, weight: 3843, released: 2023-04-15}
+  - {country: "GR", partner: "ZA", value: 821.4, weight: 684, released: 2023-02-15}
+  - {country: "IT", partner: "GR", value: 751.9, weight: 307, released: 2023-04-01}
+  - {country: "GR", partner: "DE", value: 557.1, weight: 286, released: 2023-02-15}
+  - {country: "DK", partner: "FO", value: 500.8, weight: 290, released: 2023-02-22}
+  - {country: "FR", partner: "FI", value: 493.4, weight: 1507, released: 2023-05-03}
+  - {country: "ES", partner: "IE", value: 461, weight: 70.49, released: 2023-02-28}
+  - {country: "ES", partner: "SE", value: 419.8, weight: 80.58, released: 2023-02-28}
+  - {country: "ES", partner: "RO", value: 367.7, weight: 240, released: 2023-02-28}
+  - {country: "FR", partner: "AT", value: 354.7, weight: 1252, released: 2023-05-03}
+  - {country: "BE", partner: "US", value: 349.4, weight: 500, released: 2023-04-06}
+  - {country: "IT", partner: "SI", value: 345.4, weight: 100, released: 2023-04-01}
+  - {country: "FR", partner: "SI", value: 261.5, weight: 480, released: 2023-05-03}
+  - {country: "RU", partner: "FR", value: 246.7, weight: 24, mirror: true, released: 2023-05-03}
+  - {country: "BE", partner: "UA", value: 243.7, weight: 84, released: 2023-04-06}
+  - {country: "ES", partner: "AT", value: 219.2, weight: 41.5, released: 2023-02-28}
+  - {country: "FR", partner: "PF", value: 204.4, weight: 50, released: 2023-05-03}
+  - {country: "AT", partner: "GB", value: 183.2, weight: 3, released: 2023-05-09}
+  - {country: "ES", partner: "GI", value: 181.5, weight: 54, released: 2023-02-28}
+  - {country: "FR", partner: "PL", value: 164.1, weight: 456, released: 2023-05-03}
+  - {country: "FR", partner: "HU", value: 149.3, weight: 542, released: 2023-05-03}
+  - {country: "DK", partner: "GL", value: 146, weight: 130, released: 2023-02-22}
+  - {country: "AT", partner: "UA", value: 106.4, weight: 57, released: 2023-05-09}
+  - {country: "FR", partner: "IL", value: 93.18, weight: 2, released: 2023-05-03}
+  - {country: "RO", partner: "BE", value: 73.8, weight: 268, released: 2023-04-15}
+  - {country: "ES", partner: "DK", value: 53.39, weight: 11.1, released: 2023-02-28}
+  - {country: "IT", partner: "HU", value: 50.55, weight: 24, released: 2023-04-01}
+  - {country: "AT", partner: "NZ", value: 44.23, weight: 3, released: 2023-05-09}
+  - {country: "CZ", partner: "BE", value: 40, weight: 10, released: 2023-02-17}
+  - {country: "BE", partner: "IE", value: 29.1, weight: 20.37, released: 2023-04-06}
+  - {country: "GR", partner: "BE", value: 24.22, weight: 10, released: 2023-02-15}
+  - {country: "RU", partner: "CH", value: 24.09, weight: 12, mirror: true, released: 2023-02-01}
+  - {country: "IT", partner: "LU", value: 16.85, weight: 16, released: 2023-04-01}
+  - {country: "GR", partner: "SE", value: 15.8, weight: 10, released: 2023-02-15}
+  - {country: "CZ", partner: "ES", value: 15, weight: 5, released: 2023-02-17}
+  - {country: "IT", partner: "FI", value: 10.53, weight: 3, released: 2023-04-01}
+  - {country: "AT", partner: "FR", value: 10.53, weight: 26, released: 2023-05-09}
+  - {country: "BE", partner: "SC", value: 7.306, weight: 1.7, released: 2023-04-06}
+  - {country: "RO", partner: "IE", value: 5.59, weight: 21, released: 2023-04-15}
+  - {country: "TR", partner: "ES", value: 4, weight: 10, released: 2023-02-07}
+  - {country: "CZ", partner: "HK", value: 3, weight: 8.936, released: 2023-02-17}

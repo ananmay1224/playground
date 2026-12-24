@@ -3,14 +3,51 @@
 # Facilities, companies and sector-level sites must use a country listed here.
 # Quote any code YAML reads as a boolean: "NO" (Norway), "ON".
 
+- {id: AR, name: Argentina}
+- {id: AU, name: Australia}
+- {id: BG, name: Bulgaria}
+- {id: BO, name: Bolivia}
+- {id: BR, name: Brazil}
+- {id: BY, name: Belarus}
+- {id: CA, name: Canada}
+- {id: CL, name: Chile}
 - {id: CN, name: China}
+- {id: CO, name: Colombia}
 - {id: CR, name: Costa Rica}
+- {id: DE, name: Germany}
+- {id: DZ, name: Algeria}
+- {id: EG, name: Egypt}
+- {id: ES, name: Spain}
+- {id: FR, name: France}
+- {id: GB, name: United Kingdom}
+- {id: ID, name: Indonesia}
 - {id: IE, name: Ireland}
 - {id: IL, name: Israel}
+- {id: IN, name: India}
+- {id: IR, name: Iran}
+- {id: IT, name: Italy}
 - {id: JP, name: Japan}
 - {id: KR, name: South Korea}
+- {id: KZ, name: Kazakhstan}
+- {id: MX, name: Mexico}
 - {id: MY, name: Malaysia}
+- {id: NG, name: Nigeria}
+- {id: NL, name: Netherlands}
+- {id: OM, name: Oman}
+- {id: PK, name: Pakistan}
+- {id: PL, name: Poland}
+- {id: PY, name: Paraguay}
+- {id: QA, name: Qatar}
+- {id: RO, name: Romania}
+- {id: RU, name: Russia}
+- {id: SA, name: Saudi Arabia}
 - {id: SG, name: Singapore}
+- {id: TR, name: Turkey}
+- {id: TT, name: Trinidad and Tobago}
 - {id: TW, name: Taiwan}
+- {id: UA, name: Ukraine}
 - {id: US, name: United States}
+- {id: UY, name: Uruguay}
+- {id: UZ, name: Uzbekistan}
 - {id: VN, name: Vietnam}
+- {id: ZA, name: South Africa}

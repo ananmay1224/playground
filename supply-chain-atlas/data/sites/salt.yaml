@@ -1,0 +1,26 @@
+# Salt: one sector-level site per country (USGS). Named salt companies and mines to add.
+# Output and shares are in data/obs/salt/.
+
+- {country: "AU", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "BG", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "BR", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "BY", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "CA", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "CL", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "CN", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "DE", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "EG", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "ES", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "FR", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "GB", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "IN", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "IR", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "IT", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "MX", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "NL", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "PK", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "PL", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "RU", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "SA", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "TR", sources: [usgs-mcs-2026-salt], confidence: high}
+- {country: "US", sources: [usgs-mcs-2026-salt], confidence: high}

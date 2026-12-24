@@ -25,3 +25,40 @@
 - {from: neon-gas, to: leading-edge-logic-wafer, confidence: high, notes: DUV lithography laser gas}
 - {from: neon-gas, to: mature-logic-wafer,       confidence: high, notes: DUV lithography laser gas}
 - {from: neon-gas, to: dram,                     confidence: high, notes: DUV lithography laser gas}
+
+# ---------------------------------------------------------------- Bread (#30)
+# Quantities are kg of input per kg of output. Wheat to flour to bread comes from
+# Kansas Wheat's bushel facts: 60 lb of wheat gives 42 lb of white flour, enough
+# for 70 one-pound loaves. Derived by us, so estimated.
+- from: wheat-flour
+  to: bread
+  essential: true
+  confidence: high
+  qty_per_unit: {value: 0.6, unit: kg/kg, source: kswheat-bushel, estimated: true, quote: "42 pounds of white flour ... 70 one-pound loaves of white bread"}
+- {from: bakers-yeast,      to: bread, alt_group: leavening, confidence: high}
+- {from: sourdough-starter, to: bread, alt_group: leavening, confidence: high}
+- {from: salt,              to: bread, essential: true, confidence: high}
+- {from: water,             to: bread, essential: true, confidence: high}
+- from: wheat
+  to: wheat-flour
+  essential: true
+  confidence: high
+  qty_per_unit: {value: 1.43, unit: kg/kg, source: kswheat-bushel, estimated: true, quote: "one bushel equals 60 pounds of wheat ... approximately 42 pounds of white flour"}
+- {from: wheat-flour, to: sourdough-starter, essential: true, confidence: high}
+- {from: water,       to: sourdough-starter, essential: true, confidence: high}
+- {from: molasses,    to: bakers-yeast, confidence: high, notes: "Growth medium. Some plants use other sugars, so not marked essential."}
+
+# ---------------------------------------------------------------- Eggs
+# Feed (mostly maize and soybean meal) and the hens' genetics. Laying hens
+# themselves aren't a node yet; breeding stock stands in for them.
+- {from: maize,                to: eggs, confidence: high, notes: "Main energy source in layer feed. Wheat or sorghum can replace it in some regions."}
+- {from: soybean-meal,         to: eggs, confidence: high, notes: Main protein source in layer feed.}
+- {from: layer-breeding-stock, to: eggs, essential: true, confidence: high}
+- {from: water,                to: eggs, essential: true, confidence: high}
+- {from: soybeans,             to: soybean-meal, essential: true, confidence: high}
+
+# ---------------------------------------------------------------- Nitrogen fertiliser
+# Shared by the wheat and maize chains.
+- {from: ammonia,     to: wheat, confidence: high, notes: "Nitrogen fertiliser. Crops grow without it, at much lower yields."}
+- {from: ammonia,     to: maize, confidence: high, notes: "Nitrogen fertiliser. Crops grow without it, at much lower yields."}
+- {from: natural-gas, to: ammonia, confidence: high, notes: "Main feedstock outside China, where most ammonia is made from coal, so not marked essential."}

@@ -1,0 +1,5 @@
+id: eggs
+name: Hen eggs
+category: food
+hs_codes: ["040721"]  # fresh hen eggs in shell, other than for hatching
+notes: Producers are sector-level sites per country (FAOSTAT).

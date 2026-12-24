@@ -1,0 +1,211 @@
+# DRAFT research, not loaded by the atlas. INFORM Risk Index scores (0-10, higher = more
+# exposed) for the countries that have plants in the atlas. Written from fetch.py output.
+# Taiwan is absent: INFORM covers only the 191 UN member states. See README.md.
+# `saved`: the API's FlagDataSaved date. `public_by`: a date the edition is verified public
+# (null = not yet verified; don't use for --as-of until it is).
+# `natural` is the natural-hazard part of Hazard & Exposure. `overall` also folds in
+# vulnerability and coping capacity, so it is NOT a hazard measure. Kept for reference.
+
+- edition: "2016"
+  workflow: 258
+  name: "INFORM 2016 v0.2.8"
+  saved: 2016-05-06
+  public_by: null
+  rows:
+    - {country: "CN", natural: 8.2, earthquake: 8.0, flood: 8.4, cyclone: 8.8, tsunami: 9.4, drought: 4.6, overall: 4.2}
+    - {country: "CR", natural: 6.5, earthquake: 9.6, flood: 3.4, cyclone: 0.6, tsunami: 9.4, drought: 0.7, overall: 3.3}
+    - {country: "IE", natural: 2.4, earthquake: 0.1, flood: 3.9, cyclone: 0.0, tsunami: 6.0, drought: 0.0, overall: 1.5}
+    - {country: "IL", natural: 3.3, earthquake: 6.4, flood: 2.1, cyclone: 0.0, tsunami: 4.3, drought: 2.0, overall: 2.4}
+    - {country: "JP", natural: 8.5, earthquake: 10.0, flood: 3.6, cyclone: 9.9, tsunami: 10.0, drought: 0.0, overall: 2.0}
+    - {country: "KR", natural: 5.9, earthquake: 2.0, flood: 4.8, cyclone: 9.3, tsunami: 7.8, drought: 0.3, overall: 1.7}
+    - {country: "MY", natural: 4.3, earthquake: 4.2, flood: 6.6, cyclone: 0.6, tsunami: 6.0, drought: 2.6, overall: 3.4}
+    - {country: "SG", natural: 0.1, earthquake: 0.1, flood: 0.1, cyclone: 0.0, tsunami: 0.0, drought: 0.0, overall: 0.4}
+    - {country: "US", natural: 7.5, earthquake: 7.9, flood: 6.1, cyclone: 8.3, tsunami: 9.2, drought: 3.6, overall: 3.2}
+    - {country: "VN", natural: 7.3, earthquake: 3.1, flood: 10.0, cyclone: 8.3, tsunami: 7.0, drought: 3.2, overall: 3.6}
+
+- edition: "2017"
+  workflow: 261
+  name: "INFORM 2017 v0.3.1"
+  saved: 2016-09-28
+  public_by: null
+  rows:
+    - {country: "CN", natural: 7.9, earthquake: 8.0, flood: 8.4, cyclone: 8.1, tsunami: 9.2, drought: 4.6, overall: 4.1}
+    - {country: "CR", natural: 6.3, earthquake: 9.6, flood: 3.5, cyclone: 2.0, tsunami: 8.7, drought: 0.8, overall: 2.9}
+    - {country: "IE", natural: 2.0, earthquake: 0.1, flood: 3.9, cyclone: 0.0, tsunami: 4.5, drought: 0.5, overall: 1.3}
+    - {country: "IL", natural: 4.3, earthquake: 6.6, flood: 2.4, cyclone: 0.0, tsunami: 5.2, drought: 5.3, overall: 2.8}
+    - {country: "JP", natural: 8.3, earthquake: 9.4, flood: 3.9, cyclone: 10.0, tsunami: 10.0, drought: 0.5, overall: 2.0}
+    - {country: "KR", natural: 5.2, earthquake: 0.1, flood: 4.7, cyclone: 8.5, tsunami: 7.5, drought: 0.3, overall: 1.6}
+    - {country: "MY", natural: 4.8, earthquake: 4.1, flood: 6.5, cyclone: 2.8, tsunami: 6.2, drought: 3.4, overall: 3.4}
+    - {country: "SG", natural: 0.1, earthquake: 0.1, flood: 0.1, cyclone: 0.0, tsunami: 0.0, drought: 0.0, overall: 0.4}
+    - {country: "US", natural: 6.9, earthquake: 7.9, flood: 6.3, cyclone: 7.6, tsunami: 7.3, drought: 4.7, overall: 3.1}
+    - {country: "VN", natural: 7.2, earthquake: 3.2, flood: 10.0, cyclone: 7.9, tsunami: 6.8, drought: 3.5, overall: 3.5}
+
+- edition: "2018"
+  workflow: 360
+  name: "INFORM 2018"
+  saved: 2017-08-28
+  public_by: null
+  rows:
+    - {country: "CN", natural: 7.9, earthquake: 8.0, flood: 8.4, cyclone: 8.1, tsunami: 9.2, drought: 4.6, overall: 4.1}
+    - {country: "CR", natural: 6.3, earthquake: 9.6, flood: 3.5, cyclone: 2.0, tsunami: 8.7, drought: 0.8, overall: 2.9}
+    - {country: "IE", natural: 2.0, earthquake: 0.1, flood: 3.9, cyclone: 0.0, tsunami: 4.5, drought: 0.5, overall: 1.3}
+    - {country: "IL", natural: 4.3, earthquake: 6.6, flood: 2.4, cyclone: 0.0, tsunami: 5.2, drought: 5.3, overall: 2.6}
+    - {country: "JP", natural: 8.3, earthquake: 9.4, flood: 3.9, cyclone: 10.0, tsunami: 10.0, drought: 0.5, overall: 1.9}
+    - {country: "KR", natural: 5.2, earthquake: 0.1, flood: 4.7, cyclone: 8.5, tsunami: 7.5, drought: 0.3, overall: 1.6}
+    - {country: "MY", natural: 4.8, earthquake: 4.1, flood: 6.5, cyclone: 2.8, tsunami: 6.2, drought: 3.3, overall: 3.2}
+    - {country: "SG", natural: 0.1, earthquake: 0.1, flood: 0.1, cyclone: 0.0, tsunami: 0.0, drought: 0.0, overall: 0.4}
+    - {country: "US", natural: 6.9, earthquake: 7.9, flood: 6.3, cyclone: 7.6, tsunami: 7.3, drought: 4.5, overall: 3.6}
+    - {country: "VN", natural: 7.2, earthquake: 3.2, flood: 10.0, cyclone: 7.9, tsunami: 6.8, drought: 3.5, overall: 3.5}
+
+- edition: "2019"
+  workflow: 370
+  name: "INFORM 2019"
+  saved: 2018-09-03
+  public_by: null
+  rows:
+    - {country: "CN", natural: 8.0, earthquake: 7.9, flood: 8.4, cyclone: 8.1, tsunami: 9.3, drought: 4.6, overall: 4.4}
+    - {country: "CR", natural: 6.3, earthquake: 9.6, flood: 3.3, cyclone: 1.9, tsunami: 8.7, drought: 0.8, overall: 2.9}
+    - {country: "IE", natural: 2.4, earthquake: 0.1, flood: 3.9, cyclone: 0.0, tsunami: 5.8, drought: 0.5, overall: 1.5}
+    - {country: "IL", natural: 4.5, earthquake: 6.6, flood: 2.3, cyclone: 0.0, tsunami: 6.2, drought: 5.3, overall: 2.6}
+    - {country: "JP", natural: 8.4, earthquake: 9.5, flood: 3.9, cyclone: 10.0, tsunami: 10.0, drought: 0.5, overall: 2.0}
+    - {country: "KR", natural: 5.2, earthquake: 0.1, flood: 4.7, cyclone: 8.5, tsunami: 7.6, drought: 0.3, overall: 1.6}
+    - {country: "MY", natural: 5.1, earthquake: 4.1, flood: 6.6, cyclone: 2.9, tsunami: 7.1, drought: 3.3, overall: 3.2}
+    - {country: "SG", natural: 0.1, earthquake: 0.1, flood: 0.1, cyclone: 0.0, tsunami: 0.0, drought: 0.0, overall: 0.4}
+    - {country: "US", natural: 7.0, earthquake: 7.9, flood: 6.4, cyclone: 7.6, tsunami: 7.9, drought: 4.5, overall: 3.4}
+    - {country: "VN", natural: 7.3, earthquake: 3.1, flood: 10.0, cyclone: 7.9, tsunami: 7.4, drought: 3.5, overall: 3.8}
+
+- edition: "2020"
+  workflow: 386
+  name: "INFORM GRI 2020"
+  saved: 2019-09-10
+  public_by: null
+  rows:
+    - {country: "CN", natural: 7.6, earthquake: 7.2, flood: 8.4, cyclone: 8.1, tsunami: 9.2, drought: 4.6, overall: 4.3}
+    - {country: "CR", natural: 6.1, earthquake: 9.6, flood: 3.3, cyclone: 1.9, tsunami: 8.7, drought: 1.0, overall: 3.0}
+    - {country: "IE", natural: 2.4, earthquake: 0.1, flood: 3.9, cyclone: 0.0, tsunami: 5.8, drought: 0.5, overall: 1.5}
+    - {country: "IL", natural: 4.6, earthquake: 7.3, flood: 2.3, cyclone: 0.0, tsunami: 6.2, drought: 5.3, overall: 2.7}
+    - {country: "JP", natural: 8.1, earthquake: 10.0, flood: 3.9, cyclone: 10.0, tsunami: 10.0, drought: 0.5, overall: 2.3}
+    - {country: "KR", natural: 5.9, earthquake: 7.3, flood: 4.7, cyclone: 8.5, tsunami: 7.6, drought: 0.3, overall: 2.1}
+    - {country: "MY", natural: 4.8, earthquake: 2.3, flood: 6.6, cyclone: 2.9, tsunami: 7.1, drought: 3.3, overall: 3.3}
+    - {country: "SG", natural: 0.9, earthquake: 0.1, flood: 0.1, cyclone: 0.0, tsunami: 0.0, drought: 0.0, overall: 0.5}
+    - {country: "US", natural: 6.7, earthquake: 7.9, flood: 6.4, cyclone: 7.6, tsunami: 7.9, drought: 4.5, overall: 3.4}
+    - {country: "VN", natural: 7.3, earthquake: 4.1, flood: 10.0, cyclone: 7.9, tsunami: 7.4, drought: 3.4, overall: 3.8}
+
+- edition: "2021"
+  workflow: 419
+  name: "INFORM Risk 2021"
+  saved: 2020-11-06
+  public_by: null
+  rows:
+    - {country: "CN", natural: 7.5, earthquake: 7.2, flood: 8.4, cyclone: 8.1, tsunami: 9.2, drought: 4.6, overall: 4.2}
+    - {country: "CR", natural: 6.0, earthquake: 9.6, flood: 3.3, cyclone: 1.9, tsunami: 8.7, drought: 1.0, overall: 3.2}
+    - {country: "IE", natural: 2.2, earthquake: 0.1, flood: 3.9, cyclone: 0.0, tsunami: 5.8, drought: 0.5, overall: 1.4}
+    - {country: "IL", natural: 4.6, earthquake: 7.3, flood: 2.3, cyclone: 0.0, tsunami: 6.2, drought: 5.3, overall: 2.8}
+    - {country: "JP", natural: 8.1, earthquake: 10.0, flood: 3.9, cyclone: 10.0, tsunami: 10.0, drought: 0.5, overall: 2.3}
+    - {country: "KR", natural: 5.9, earthquake: 7.3, flood: 4.7, cyclone: 8.5, tsunami: 7.6, drought: 0.3, overall: 2.1}
+    - {country: "MY", natural: 4.9, earthquake: 2.3, flood: 6.6, cyclone: 2.9, tsunami: 7.1, drought: 3.2, overall: 3.1}
+    - {country: "SG", natural: 0.9, earthquake: 0.1, flood: 0.1, cyclone: 0.0, tsunami: 0.0, drought: 0.0, overall: 0.5}
+    - {country: "US", natural: 6.6, earthquake: 7.9, flood: 6.4, cyclone: 7.6, tsunami: 7.9, drought: 4.4, overall: 3.4}
+    - {country: "VN", natural: 7.4, earthquake: 4.1, flood: 10.0, cyclone: 7.9, tsunami: 7.4, drought: 4.3, overall: 3.7}
+
+- edition: "2022"
+  workflow: 433
+  name: "INFORM Risk 2022"
+  saved: 2022-01-21
+  public_by: null
+  rows:
+    - {country: "CN", natural: 7.5, earthquake: 7.2, flood: 8.4, cyclone: 8.1, tsunami: 9.2, drought: 4.6, overall: 4.1}
+    - {country: "CR", natural: 6.0, earthquake: 9.6, flood: 3.3, cyclone: 1.9, tsunami: 8.7, drought: 1.0, overall: 3.2}
+    - {country: "IE", natural: 2.2, earthquake: 0.1, flood: 3.9, cyclone: 0.0, tsunami: 5.8, drought: 0.5, overall: 1.5}
+    - {country: "IL", natural: 4.7, earthquake: 7.3, flood: 2.3, cyclone: 0.0, tsunami: 6.2, drought: 5.3, overall: 2.4}
+    - {country: "JP", natural: 8.1, earthquake: 10.0, flood: 3.9, cyclone: 10.0, tsunami: 10.0, drought: 0.5, overall: 2.2}
+    - {country: "KR", natural: 5.9, earthquake: 7.3, flood: 4.7, cyclone: 8.5, tsunami: 7.6, drought: 0.3, overall: 1.9}
+    - {country: "MY", natural: 4.9, earthquake: 2.3, flood: 6.6, cyclone: 2.9, tsunami: 7.1, drought: 3.2, overall: 3.0}
+    - {country: "SG", natural: 0.9, earthquake: 0.1, flood: 0.1, cyclone: 0.0, tsunami: 0.0, drought: 0.0, overall: 0.5}
+    - {country: "US", natural: 6.6, earthquake: 7.9, flood: 6.4, cyclone: 7.6, tsunami: 7.9, drought: 4.4, overall: 3.4}
+    - {country: "VN", natural: 7.4, earthquake: 4.1, flood: 10.0, cyclone: 7.9, tsunami: 7.4, drought: 4.1, overall: 3.7}
+
+- edition: "2023"
+  workflow: 453
+  name: "INFORM Risk 2023"
+  saved: 2022-08-31
+  public_by: null
+  rows:
+    - {country: "CN", natural: 7.5, earthquake: 7.2, flood: 8.4, cyclone: 8.1, tsunami: 9.2, drought: 4.6, overall: 3.7}
+    - {country: "CR", natural: 6.1, earthquake: 9.6, flood: 3.3, cyclone: 1.9, tsunami: 8.7, drought: 1.0, overall: 3.5}
+    - {country: "IE", natural: 2.3, earthquake: 0.1, flood: 3.9, cyclone: 0.0, tsunami: 5.8, drought: 0.5, overall: 1.6}
+    - {country: "IL", natural: 4.6, earthquake: 7.3, flood: 2.3, cyclone: 0.0, tsunami: 6.2, drought: 5.3, overall: 2.8}
+    - {country: "JP", natural: 8.1, earthquake: 10.0, flood: 3.9, cyclone: 10.0, tsunami: 10.0, drought: 0.5, overall: 2.2}
+    - {country: "KR", natural: 5.9, earthquake: 7.3, flood: 4.7, cyclone: 8.5, tsunami: 7.6, drought: 0.3, overall: 1.9}
+    - {country: "MY", natural: 4.8, earthquake: 2.3, flood: 6.6, cyclone: 2.9, tsunami: 7.1, drought: 3.2, overall: 3.0}
+    - {country: "SG", natural: 0.9, earthquake: 0.1, flood: 0.1, cyclone: 0.0, tsunami: 0.0, drought: 0.0, overall: 0.5}
+    - {country: "US", natural: 6.6, earthquake: 7.9, flood: 6.4, cyclone: 7.6, tsunami: 7.9, drought: 4.4, overall: 3.2}
+    - {country: "VN", natural: 7.4, earthquake: 4.1, flood: 10.0, cyclone: 7.9, tsunami: 7.4, drought: 4.1, overall: 3.4}
+
+- edition: "2024"
+  workflow: 469
+  name: "INFORM Risk 2024"
+  saved: 2023-09-12
+  public_by: 2024-03-15   # INFORM Report 2024 (JRC136641), which presents this edition; it may have been public earlier
+  rows:
+    - {country: "CN", natural: 7.8, earthquake: 6.7, flood: 9.3, cyclone: 7.8, tsunami: 9.0, drought: 4.6, overall: 3.0}
+    - {country: "CR", natural: 5.3, earthquake: 9.1, flood: 2.4, cyclone: 1.3, tsunami: 8.3, drought: 1.0, overall: 3.2}
+    - {country: "IE", natural: 2.2, earthquake: 0.1, flood: 3.6, cyclone: 0.0, tsunami: 1.8, drought: 0.6, overall: 1.7}
+    - {country: "IL", natural: 3.5, earthquake: 6.9, flood: 0.3, cyclone: 0.0, tsunami: 2.7, drought: 5.3, overall: 1.8}
+    - {country: "JP", natural: 8.3, earthquake: 9.7, flood: 7.8, cyclone: 9.2, tsunami: 10.0, drought: 0.6, overall: 2.3}
+    - {country: "KR", natural: 6.0, earthquake: 6.9, flood: 7.1, cyclone: 8.3, tsunami: 5.7, drought: 0.3, overall: 1.9}
+    - {country: "MY", natural: 4.5, earthquake: 1.9, flood: 6.8, cyclone: 0.0, tsunami: 5.4, drought: 2.8, overall: 2.9}
+    - {country: "SG", natural: 1.1, earthquake: 0.1, flood: 0.0, cyclone: 0.0, tsunami: 0.0, drought: 0.0, overall: 0.7}
+    - {country: "US", natural: 6.9, earthquake: 7.7, flood: 7.5, cyclone: 7.7, tsunami: 7.2, drought: 3.6, overall: 3.2}
+    - {country: "VN", natural: 7.3, earthquake: 3.5, flood: 9.9, cyclone: 5.9, tsunami: 5.9, drought: 3.4, overall: 3.7}
+
+- edition: "2024-mid"
+  workflow: 480
+  name: "INFORM Risk Mid 2024"
+  saved: 2024-03-22
+  public_by: null
+  rows:
+    - {country: "CN", natural: 7.8, earthquake: 6.7, flood: 9.3, cyclone: 7.8, tsunami: 9.0, drought: 4.6, overall: 3.0}
+    - {country: "CR", natural: 5.3, earthquake: 9.1, flood: 2.4, cyclone: 1.3, tsunami: 8.3, drought: 1.0, overall: 3.4}
+    - {country: "IE", natural: 2.2, earthquake: 0.1, flood: 3.6, cyclone: 0.0, tsunami: 1.8, drought: 0.6, overall: 1.7}
+    - {country: "IL", natural: 3.5, earthquake: 6.9, flood: 0.3, cyclone: 0.0, tsunami: 2.7, drought: 5.3, overall: 2.7}
+    - {country: "JP", natural: 8.3, earthquake: 9.6, flood: 7.8, cyclone: 9.2, tsunami: 10.0, drought: 0.6, overall: 2.2}
+    - {country: "KR", natural: 6.0, earthquake: 6.9, flood: 7.1, cyclone: 8.3, tsunami: 5.7, drought: 0.3, overall: 1.9}
+    - {country: "MY", natural: 4.5, earthquake: 1.9, flood: 6.8, cyclone: 0.0, tsunami: 5.4, drought: 2.8, overall: 3.0}
+    - {country: "SG", natural: 1.1, earthquake: 0.1, flood: 0.0, cyclone: 0.0, tsunami: 0.0, drought: 0.0, overall: 0.7}
+    - {country: "US", natural: 6.9, earthquake: 7.7, flood: 7.5, cyclone: 7.7, tsunami: 7.2, drought: 3.6, overall: 3.2}
+    - {country: "VN", natural: 7.3, earthquake: 3.5, flood: 9.9, cyclone: 5.9, tsunami: 5.9, drought: 3.4, overall: 3.7}
+
+- edition: "2025"
+  workflow: 482
+  name: "INFORM Risk 2025 with UCDP"
+  saved: 2024-09-06
+  public_by: null
+  rows:
+    - {country: "CN", natural: 7.8, earthquake: 6.7, flood: 9.3, cyclone: 7.8, tsunami: 9.0, drought: 4.6, overall: 2.9}
+    - {country: "CR", natural: 5.3, earthquake: 9.1, flood: 2.4, cyclone: 1.3, tsunami: 8.3, drought: 1.0, overall: 3.2}
+    - {country: "IE", natural: 2.2, earthquake: 0.1, flood: 3.5, cyclone: 0.0, tsunami: 1.8, drought: 0.9, overall: 1.7}
+    - {country: "IL", natural: 3.5, earthquake: 6.9, flood: 0.3, cyclone: 0.0, tsunami: 2.7, drought: 5.3, overall: 3.4}
+    - {country: "JP", natural: 8.3, earthquake: 9.7, flood: 7.8, cyclone: 9.2, tsunami: 10.0, drought: 0.4, overall: 2.3}
+    - {country: "KR", natural: 6.0, earthquake: 6.9, flood: 7.1, cyclone: 8.3, tsunami: 5.7, drought: 0.3, overall: 2.0}
+    - {country: "MY", natural: 4.5, earthquake: 1.9, flood: 6.8, cyclone: 0.0, tsunami: 5.4, drought: 3.1, overall: 2.9}
+    - {country: "SG", natural: 1.2, earthquake: 0.1, flood: 0.0, cyclone: 0.0, tsunami: 0.0, drought: 0.0, overall: 0.7}
+    - {country: "US", natural: 7.0, earthquake: 7.7, flood: 7.5, cyclone: 7.7, tsunami: 7.2, drought: 4.2, overall: 3.0}
+    - {country: "VN", natural: 7.3, earthquake: 3.5, flood: 9.9, cyclone: 5.9, tsunami: 5.9, drought: 4.2, overall: 3.7}
+
+- edition: "2026"
+  workflow: 505
+  name: "INFORM Risk 2026"
+  saved: 2026-03-23
+  public_by: 2026-04-21   # DKKV announcement, dkkv.org/en/new-inform-risk-index-published-making-risks-comparable-worldwide
+  rows:
+    - {country: "CN", natural: 7.8, earthquake: 6.7, flood: 9.3, cyclone: 7.8, tsunami: 9.0, drought: 4.6, overall: 2.9}
+    - {country: "CR", natural: 5.4, earthquake: 9.1, flood: 2.4, cyclone: 1.4, tsunami: 8.3, drought: 1.0, overall: 3.7}
+    - {country: "IE", natural: 2.3, earthquake: 0.1, flood: 3.5, cyclone: 0.0, tsunami: 1.9, drought: 0.9, overall: 2.3}
+    - {country: "IL", natural: 3.6, earthquake: 6.9, flood: 0.3, cyclone: 0.0, tsunami: 2.7, drought: 5.3, overall: 3.2}
+    - {country: "JP", natural: 8.3, earthquake: 9.7, flood: 7.8, cyclone: 9.2, tsunami: 10.0, drought: 0.4, overall: 2.1}
+    - {country: "KR", natural: 6.0, earthquake: 6.9, flood: 7.1, cyclone: 8.3, tsunami: 5.6, drought: 0.3, overall: 2.0}
+    - {country: "MY", natural: 4.6, earthquake: 1.9, flood: 6.8, cyclone: 0.0, tsunami: 5.4, drought: 3.1, overall: 3.6}
+    - {country: "SG", natural: 1.1, earthquake: 0.1, flood: 0.0, cyclone: 0.0, tsunami: 0.0, drought: 0.0, overall: 0.7}
+    - {country: "US", natural: 7.0, earthquake: 7.7, flood: 7.5, cyclone: 7.7, tsunami: 7.2, drought: 4.2, overall: 3.2}
+    - {country: "VN", natural: 7.3, earthquake: 3.5, flood: 9.9, cyclone: 5.9, tsunami: 5.9, drought: 4.5, overall: 4.0}

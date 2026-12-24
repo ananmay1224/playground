@@ -1,0 +1,4 @@
+id: soybeans
+name: Soybeans
+category: crop
+hs_codes: ["120190"]  # soybeans, not for sowing

@@ -108,6 +108,36 @@ def _timing(e) -> dict:
             "shipment_interval_days": _newest(e.shipment_interval_days)}
 
 
+FLOWS_PER_YEAR = 15   # country flows per material and year on the map, biggest first
+
+
+def trade_flows(ds: Dataset, atlas: Atlas) -> dict:
+    """Country-to-country flows for the map: per material, the biggest flows of each
+    year with partner data, plus any flow with company links inside it. The page
+    picks the year for the quarter it shows. See docs/model/flows.md."""
+    from .flows import flows
+    from .trade import load_trade
+    partners, _ = load_trade(ds, scope="partners")
+    out = {}
+    for m in sorted(ds.of_kind("material"), key=lambda n: n.id):
+        years = sorted({r.period for hs in m.hs_codes for r in partners.get(hs, [])})
+        rows = []
+        for y in years:
+            res = flows(atlas, partners, m.id, until=y)
+            if res["period"] != y:
+                continue
+            keep = [f for i, f in enumerate(res["flows"]) if f.value > 0 and (i < FLOWS_PER_YEAR or f.parts)]
+            rows += [{"from": f.exporter, "to": f.importer, "period": f.period,
+                      "value": round(f.value), "weight": None if f.weight is None else round(f.weight),
+                      "mirror": f.mirror, "released": f.released, "sources": f.sources,
+                      "parts": f.parts, "unknown_parts": f.unknown_parts, "over": f.over,
+                      "remainder_value": None if f.remainder_value is None else round(f.remainder_value)}
+                     for f in keep]
+        if rows:
+            out[m.id] = rows
+    return out
+
+
 def build(ds: Dataset) -> dict:
     atlas = Atlas(ds)
     pids = sorted(n.id for n in ds.of_kind("material"))
@@ -165,7 +195,7 @@ def build(ds: Dataset) -> dict:
             "sites": latest["sites"],
             "site_links": latest["site_links"],
             "countries": latest["countries"],
-            "supplies": supplies, "sources": sources,
+            "supplies": supplies, "sources": sources, "flows": trade_flows(ds, atlas),
             "timeline": {"quarters": qs, "modes": modes}}
 
 

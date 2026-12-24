@@ -1,0 +1,24 @@
+# FAOSTAT crops and livestock production (QCL), 2024. Written by tools/faostat.py.
+# Countries in the top 12 in any year written, as sector-level sites. FAO prints tonnes; shares are
+# output / World total, so they're marked estimated. `flag` is FAO's: A official,
+# E estimated, I imputed, X from an international organisation.
+source: faostat-qcl-2025-12
+period: "2024"
+shares: {basis: volume, denominator: world maize production, estimated: true}
+output: {unit: t}
+market: {value: 1.21821e+09, unit: t}
+rows:
+  - {from: "maize@US", shares: 0.3100, output: 3.77633e+08, notes: "flag A"}
+  - {from: "maize@CN", shares: 0.2421, output: 2.9492e+08, notes: "flag A"}
+  - {from: "maize@BR", shares: 0.0944, output: 1.14953e+08, notes: "flag A"}
+  - {from: "maize@AR", shares: 0.0472, output: 5.74945e+07, notes: "flag A"}
+  - {from: "maize@IN", shares: 0.0330, output: 4.02306e+07, notes: "flag A"}
+  - {from: "maize@UA", shares: 0.0221, output: 2.68637e+07, notes: "flag A"}
+  - {from: "maize@MX", shares: 0.0200, output: 2.43265e+07, notes: "flag A"}
+  - {from: "maize@CA", shares: 0.0126, output: 1.53449e+07, notes: "flag A"}
+  - {from: "maize@ID", shares: 0.0124, output: 1.51389e+07, notes: "flag A"}
+  - {from: "maize@FR", shares: 0.0120, output: 1.46706e+07, notes: "flag A"}
+  - {from: "maize@RU", shares: 0.0115, output: 1.3954e+07, notes: "flag X"}
+  - {from: "maize@ZA", shares: 0.0105, output: 1.285e+07, notes: "flag A"}
+  - {from: "maize@NG", shares: 0.0092, output: 1.1164e+07, notes: "flag X"}
+  - {from: "maize@RO", shares: 0.0049, output: 5.97185e+06, notes: "flag A"}

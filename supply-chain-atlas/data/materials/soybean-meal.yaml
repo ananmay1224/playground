@@ -1,0 +1,7 @@
+id: soybean-meal
+name: Soybean meal
+category: feed
+hs_codes: ["230400"]
+notes: >
+  What's left of soybeans after the oil is pressed out, and the main protein in hen
+  feed. Crushing gives meal and oil together; no crush sites yet (#32).

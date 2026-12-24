@@ -1,0 +1,24 @@
+# FAOSTAT crops and livestock production (QCL), 2021. Written by tools/faostat.py.
+# Countries in the top 12 in any year written, as sector-level sites. FAO prints tonnes; shares are
+# output / World total, so they're marked estimated. `flag` is FAO's: A official,
+# E estimated, I imputed, X from an international organisation.
+source: faostat-qcl-2025-12
+period: "2021"
+shares: {basis: volume, denominator: world wheat production, estimated: true}
+output: {unit: t}
+market: {value: 7.83124e+08, unit: t}
+rows:
+  - {from: "wheat@CN", shares: 0.1749, output: 1.36946e+08, notes: "flag A"}
+  - {from: "wheat@IN", shares: 0.1399, output: 1.09586e+08, notes: "flag A"}
+  - {from: "wheat@RU", shares: 0.0971, output: 7.60609e+07, notes: "flag A"}
+  - {from: "wheat@US", shares: 0.0572, output: 4.48037e+07, notes: "flag A"}
+  - {from: "wheat@FR", shares: 0.0467, output: 3.65594e+07, notes: "flag A"}
+  - {from: "wheat@AU", shares: 0.0463, output: 3.62375e+07, notes: "flag A"}
+  - {from: "wheat@UA", shares: 0.0411, output: 3.21833e+07, notes: "flag A"}
+  - {from: "wheat@PK", shares: 0.0351, output: 2.74641e+07, notes: "flag A"}
+  - {from: "wheat@CA", shares: 0.0286, output: 2.24221e+07, notes: "flag A"}
+  - {from: "wheat@AR", shares: 0.0283, output: 2.21503e+07, notes: "flag A"}
+  - {from: "wheat@DE", shares: 0.0274, output: 2.14592e+07, notes: "flag A"}
+  - {from: "wheat@TR", shares: 0.0225, output: 1.765e+07, notes: "flag A"}
+  - {from: "wheat@KZ", shares: 0.0151, output: 1.18141e+07, notes: "flag A"}
+  - {from: "wheat@IR", shares: 0.0142, output: 1.1132e+07, notes: "flag A"}
