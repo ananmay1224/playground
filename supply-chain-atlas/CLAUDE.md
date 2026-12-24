@@ -23,6 +23,31 @@ doc follows. Read the docs for whatever you're about to change.
   `Atlas` method isn't documented, or a model doc isn't indexed. When you add a new
   area with its own classes, add a check for it there too.
 
+## Getting data: scripts first, reading last
+
+Context is the expensive part of data work. Run code that writes the YAML; read pages
+or images yourself only for what no script covers. Start with `tools/refresh.py`.
+
+| Source | Command |
+|---|---|
+| Everything due | `.venv/bin/python tools/refresh.py [--year 2025]` |
+| TrendForce rankings | `tools/trendforce.py` (due quarters), `tools/trendforce.py dram 3Q26`, `--url <release>` |
+| UN Comtrade trade | `tools/comtrade.py 2024 [hs...]`, `tools/comtrade.py partners 2024 <hs>` |
+| FAOSTAT crops | `tools/faostat.py 2020-2024 [material]` (downloads its own zip) |
+| USGS minerals | `tools/usgs_mcs.py 2026 [material]`, `--find <commodity>` to see what's there |
+| SEC 10-Ks | `tools/sec.py filings/facts/grep/add <ticker>` |
+| PDF text, image OCR | `tools/_extract.py` (`pdf_text`, `ocr_boxes`), on the Mac, no tokens |
+
+- Scripts print one line per file written. Don't `cat` what they wrote unless a check failed.
+- Every fetch goes through `tools/_fetch.py`: cached in `tools/.cache/`, paced, retried.
+  Use it in new scripts too, so re-runs and later sessions don't download again.
+- A script flags what it can't verify (`# CHECK:` lines, exit code 2) and prints a crop
+  of the doubtful row. Look at that crop, not the whole image or page.
+- When nothing covers a source: pull only the numbers you need with `curl … | python3`,
+  or send a narrow question to a `web-fetch` subagent so only the answer comes back.
+  Don't read whole pages or PDFs into context. Crop and shrink images with `sips` first.
+- If you capture the same kind of source by hand twice, write a script for it.
+
 ## Open questions go to GitHub issues
 
 An open question is a known gap, missing data, a bug you noticed but didn't fix, a

@@ -1,0 +1,67 @@
+# UN Comtrade, exports to World, as reported by each exporter. Written by tools/comtrade.py.
+# released: when that reporter first published this year (as_of uses it).
+source: comtrade-exports-2021
+hs: "271111"
+period: "2021"
+flow: export
+unit: USD
+rows:
+  - {country: "AU", value: 3.72e+10, released: 2022-03-30}
+  - {country: "US", value: 2.694e+10, released: 2022-03-30}
+  - {country: "MY", value: 8.831e+09, released: 2022-04-19}
+  - {country: "RU", value: 7.32e+09, released: 2022-08-30}
+  - {country: "NG", value: 4.934e+09, released: 2022-06-10}
+  - {country: "IR", value: 4.875e+09, released: 2023-10-11}
+  - {country: "ID", value: 4.61e+09, released: 2022-06-07}
+  - {country: "OM", value: 4.329e+09, released: 2022-07-04}
+  - {country: "EG", value: 3.903e+09, released: 2022-04-26}
+  - {country: "PG", value: 3.354e+09, released: 2023-10-10}
+  - {country: "AO", value: 3.15e+09, released: 2022-10-06}
+  - {country: "BN", value: 2.594e+09, released: 2022-10-08}
+  - {country: "PE", value: 1.703e+09, released: 2022-10-11}
+  - {country: "ES", value: 7e+08, released: 2022-04-30}
+  - {country: "SG", value: 6.841e+08, released: 2022-10-08}
+  - {country: "FR", value: 4.969e+08, released: 2022-05-27}
+  - {country: "TT", value: 4.922e+08, released: 2022-06-08}
+  - {country: "NL", value: 4.747e+08, released: 2022-03-29}
+  - {country: "SA", value: 4.567e+08, released: 2022-09-27}
+  - {country: "CM", value: 4.566e+08, released: 2023-10-03}
+  - {country: "IT", value: 1.491e+08, released: 2022-04-10}
+  - {country: "KR", value: 1.438e+08, released: 2022-10-07}
+  - {country: "FI", value: 9.849e+07, released: 2022-03-26}
+  - {country: "NO", value: 7.597e+07, released: 2022-06-04}
+  - {country: "JM", value: 7.106e+07, released: 2022-12-31}
+  - {country: "TH", value: 4.743e+07, released: 2022-10-06}
+  - {country: "BR", value: 3.565e+07, released: 2022-05-15}
+  - {country: "SE", value: 2.827e+07, released: 2022-03-30}
+  - {country: "BE", value: 2.77e+07, released: 2022-03-30}
+  - {country: "DO", value: 2.212e+07, released: 2022-05-10}
+  - {country: "EE", value: 1.413e+07, released: 2022-03-29}
+  - {country: "MZ", value: 1.328e+07, released: 2022-10-12}
+  - {country: "LV", value: 9.952e+06, released: 2022-03-30}
+  - {country: "LT", value: 7.963e+06, released: 2022-03-30}
+  - {country: "CN", value: 7.338e+06, released: 2022-05-20}
+  - {country: "ZA", value: 6.062e+06, released: 2022-10-11}
+  - {country: "DE", value: 3.84e+06, released: 2022-03-29}
+  - {country: "HR", value: 1.684e+06, released: 2022-03-31}
+  - {country: "TZ", value: 1.631e+06, released: 2022-01-29}
+  - {country: "CA", value: 6.009e+05, released: 2022-02-17}
+  - {country: "IN", value: 5.448e+05, released: 2022-03-26}
+  - {country: "KZ", value: 3.945e+05, released: 2023-05-29}
+  - {country: "NZ", value: 3.786e+05, released: 2022-03-26}
+  - {country: "RS", value: 1.883e+05, released: 2022-03-30}
+  - {country: "BG", value: 1.561e+05, released: 2022-10-06}
+  - {country: "NA", value: 1.205e+05, released: 2023-06-07}
+  - {country: "AE", value: 9.966e+04, released: 2022-07-26}
+  - {country: "BW", value: 6.588e+04, released: 2022-08-03}
+  - {country: "RW", value: 4.497e+04, released: 2022-08-10}
+  - {country: "GB", value: 3.438e+04, released: 2022-03-30}
+  - {country: "BA", value: 2.716e+04, released: 2022-06-04}
+  - {country: "CH", value: 1.967e+04, released: 2022-03-30}
+  - {country: "PS", value: 1.067e+04, released: 2022-12-14}
+  - {country: "VN", value: 3482, released: 2022-11-25}
+  - {country: "CI", value: 497.1, released: 2023-10-03}
+  - {country: "TL", value: 230, released: 2023-10-08}
+  - {country: "PH", value: 227, released: 2022-03-26}
+  - {country: "LU", value: 204.9, released: 2022-03-26}
+  - {country: "RO", value: 203.4, released: 2022-04-10}

@@ -1,0 +1,83 @@
+# UN Comtrade, exports to World, as reported by each exporter. Written by tools/comtrade.py.
+# released: when that reporter first published this year (as_of uses it).
+source: comtrade-exports-2023
+hs: "281410"
+period: "2023"
+flow: export
+unit: USD
+rows:
+  - {country: "TT", value: 1.489e+09, released: 2025-02-05}
+  - {country: "SA", value: 1.247e+09, released: 2024-10-17}
+  - {country: "CA", value: 7.83e+08, released: 2024-02-14}
+  - {country: "ID", value: 7.826e+08, released: 2024-10-19}
+  - {country: "US", value: 3.56e+08, released: 2024-02-11}
+  - {country: "NL", value: 2.71e+08, released: 2024-03-07}
+  - {country: "EG", value: 2.629e+08, released: 2024-03-21}
+  - {country: "DE", value: 2.617e+08, released: 2024-02-21}
+  - {country: "IR", value: 2.513e+08, released: 2026-09-24}
+  - {country: "MY", value: 1.903e+08, released: 2024-02-05}
+  - {country: "OM", value: 1.629e+08, released: 2024-09-13}
+  - {country: "CN", value: 1.14e+08, released: 2024-04-07}
+  - {country: "AU", value: 1.116e+08, released: 2024-02-07}
+  - {country: "FR", value: 7.343e+07, released: 2024-05-21}
+  - {country: "BE", value: 6.608e+07, released: 2024-03-19}
+  - {country: "BR", value: 3.869e+07, released: 2024-01-11}
+  - {country: "BG", value: 3.205e+07, released: 2024-02-26}
+  - {country: "ES", value: 2.816e+07, released: 2024-05-02}
+  - {country: "GB", value: 2.81e+07, released: 2024-03-06}
+  - {country: "PT", value: 2.127e+07, released: 2024-02-14}
+  - {country: "CZ", value: 1.882e+07, released: 2024-02-12}
+  - {country: "KR", value: 1.817e+07, released: 2025-01-11}
+  - {country: "SK", value: 1.081e+07, released: 2024-03-15}
+  - {country: "CO", value: 1.026e+07, released: 2024-06-11}
+  - {country: "TR", value: 9.136e+06, released: 2024-02-06}
+  - {country: "PL", value: 8.095e+06, released: 2025-03-22}
+  - {country: "ZA", value: 4.467e+06, released: 2024-02-06}
+  - {country: "CH", value: 3.972e+06, released: 2024-02-02}
+  - {country: "TW", value: 2.295e+06, released: 2024-10-16, notes: "reported as 'Other Asia, nes' (Comtrade 490)"}
+  - {country: "HU", value: 2.245e+06, released: 2024-04-22}
+  - {country: "KZ", value: 2.226e+06, released: 2024-05-09}
+  - {country: "LT", value: 1.868e+06, released: 2024-02-14}
+  - {country: "TH", value: 1.713e+06, released: 2024-09-25}
+  - {country: "SE", value: 1.467e+06, released: 2024-03-06}
+  - {country: "IN", value: 1.324e+06, released: 2024-05-30}
+  - {country: "HK", value: 1.129e+06, released: 2024-05-22}
+  - {country: "HR", value: 1.094e+06, released: 2024-03-21}
+  - {country: "DK", value: 9.99e+05, released: 2024-02-13}
+  - {country: "AE", value: 9.494e+05, released: 2024-09-11}
+  - {country: "CL", value: 8.98e+05, released: 2024-02-05}
+  - {country: "JP", value: 8.867e+05, released: 2024-04-19}
+  - {country: "GT", value: 8.344e+05, released: 2024-03-19}
+  - {country: "UZ", value: 8.306e+05, released: 2024-07-25}
+  - {country: "SG", value: 6.033e+05, released: 2024-07-10}
+  - {country: "PK", value: 5.346e+05, released: 2024-06-04}
+  - {country: "VN", value: 5.312e+05, released: 2025-04-15}
+  - {country: "LK", value: 2.981e+05, released: 2024-04-22}
+  - {country: "KE", value: 2.283e+05, released: 2024-05-29}
+  - {country: "IE", value: 1.827e+05, released: 2024-04-12}
+  - {country: "SI", value: 1.579e+05, released: 2024-04-20}
+  - {country: "IT", value: 7.415e+04, released: 2024-04-30}
+  - {country: "GE", value: 7.369e+04, released: 2026-09-28}
+  - {country: "RS", value: 6.711e+04, released: 2024-03-11}
+  - {country: "SV", value: 6.592e+04, released: 2024-08-10}
+  - {country: "DO", value: 5.118e+04, released: 2024-09-30}
+  - {country: "LV", value: 4.487e+04, released: 2024-03-19}
+  - {country: "RO", value: 3.677e+04, released: 2024-04-10}
+  - {country: "PE", value: 2.937e+04, released: 2024-10-18}
+  - {country: "GH", value: 2.727e+04, released: 2024-04-16}
+  - {country: "MR", value: 2.611e+04, released: 2024-10-16}
+  - {country: "CM", value: 2.413e+04, released: 2025-07-14}
+  - {country: "TZ", value: 1.326e+04, released: 2024-04-02}
+  - {country: "MK", value: 1.302e+04, released: 2024-03-27}
+  - {country: "GR", value: 1.01e+04, released: 2024-02-09}
+  - {country: "SN", value: 4914, released: 2024-10-24}
+  - {country: "UG", value: 3264, released: 2024-11-05}
+  - {country: "BJ", value: 1849, released: 2024-03-08}
+  - {country: "CI", value: 1258, released: 2024-10-01}
+  - {country: "FI", value: 1186, released: 2024-03-02}
+  - {country: "NZ", value: 773.8, released: 2024-02-16}
+  - {country: "UA", value: 347.6, released: 2024-03-01}
+  - {country: "RW", value: 146, released: 2026-10-13}
+  - {country: "LU", value: 49.49, released: 2024-04-16}
+  - {country: "DM", value: 40.37, released: 2024-10-01}
+  - {country: "EC", value: 16.5, released: 2024-10-24}

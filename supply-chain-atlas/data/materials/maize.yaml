@@ -1,0 +1,4 @@
+id: maize
+name: Maize (corn)
+category: crop
+hs_codes: ["100590"]  # maize, not for sowing

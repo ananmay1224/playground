@@ -1,0 +1,8 @@
+id: ammonia
+name: Ammonia (fixed nitrogen)
+category: material
+hs_codes: ["281410"]  # anhydrous ammonia
+notes: >
+  The base of nearly all nitrogen fertiliser (urea, ammonium nitrate). Shared by the
+  wheat and maize chains. Made mostly from natural gas, which is why the 2022 gas
+  price spike hit fertiliser.

@@ -1,0 +1,16 @@
+# Soybeans: one sector-level site per country (FAOSTAT).
+# Output and shares are in data/obs/soybeans/.
+
+- {country: "AR", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "BO", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "BR", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "CA", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "CN", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "IN", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "NG", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "PY", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "RU", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "UA", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "US", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "UY", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "ZA", sources: [faostat-qcl-2025-12], confidence: high}

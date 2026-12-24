@@ -1,0 +1,17 @@
+# Hen eggs: one sector-level site per country (FAOSTAT).
+# Output and shares are in data/obs/eggs/.
+
+- {country: "AR", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "BR", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "CN", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "CO", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "DE", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "ID", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "IN", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "JP", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "MX", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "MY", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "PK", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "RU", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "TR", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "US", sources: [faostat-qcl-2025-12], confidence: high}

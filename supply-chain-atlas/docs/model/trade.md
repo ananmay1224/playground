@@ -10,6 +10,7 @@ Shares are computed in `atlas/trade.py` and never stored.
 
 ```sh
 .venv/bin/python tools/comtrade.py 2020-2024          # fetch every code in data/materials/
+.venv/bin/python tools/comtrade.py partners 2022-2024 100199   # who exports to whom (see flows.md)
 .venv/bin/python -m atlas trade dram                  # top exporters of DRAM's HS code
 .venv/bin/python -m atlas country UA --as-of 2022-03-01
 ```
@@ -41,6 +42,7 @@ rows:
 | `period` | the year, same as the filename |
 | `source` | source id. One per year: `comtrade-exports-<year>` |
 | `flow` | one of `TRADE_FLOWS`: only `export` so far |
+| `scope` | one of `TRADE_SCOPES`: `world` (default, `<year>.yaml`: each reporter's exports to the world) or `partners` (`<year>-partners.yaml`: who exports to whom, read by [flows](flows.md)) |
 | `unit` | `USD` (Comtrade's primary value, FOB for exports) |
 | `description` | what the code covers, in Comtrade's words |
 | `rows` | `TradeRow`s, every reporter with a non-zero value |
@@ -54,13 +56,16 @@ rows:
 | `country` | ISO alpha-2, quoted (`"NO"` unquoted is YAML for false) |
 | `reporter` | Comtrade's numeric code, only for reporters with no ISO country |
 | `released` | when that reporter first published this year in Comtrade |
+| `partner` | `partners` files only: the importing country. `country` is then the exporter |
+| `weight` | `partners` files only: net weight in kg, when the reporter gave one. Missing means unknown, never 0 |
+| `mirror` | `partners` files only: the row comes from the importer's report, for an exporter that doesn't report (Russia since 2022). Valued CIF, so a few percent higher than the exporter's FOB figure would be |
 | `notes` | free text |
 
 ### Functions
 
 | function | does |
 |---|---|
-| `load_trade(ds)` | read and check every file: `({hs: [releases, oldest first]}, errors)` |
+| `load_trade(ds, scope="world")` | read and check every file of that scope: `({hs: [releases, oldest first]}, errors)`. Callers that want world totals get only those, so partner rows never leak into export shares |
 | `check_release(rel, ds, ...)` | the checks below, for one release |
 | `visible(rel, ds, as_of)` | the rows known on `as_of` |
 | `latest(trade, hs, ds, as_of, countries)` | the newest year usable for those countries |
@@ -134,13 +139,20 @@ rejects:
   `TRADE_FLOWS`, a file with no rows
 - a row with both or neither of `country` and `reporter`, a country that isn't ISO
   alpha-2 or is listed twice, a negative value, a `released` that isn't a date
+- a `scope` outside `TRADE_SCOPES`, or a file name that doesn't match it
+  (`<year>.yaml` for `world`, `<year>-partners.yaml` for `partners`)
+- in a `partners` file: a row without both `country` and `partner`, a partner that
+  isn't ISO alpha-2, a country exporting to itself, a negative weight, or the same
+  pair twice. In a `world` file: any `partner`, `weight` or `mirror`
 
 ## Open questions
 
 - **Taiwan and other non-reporters.** Fill Taiwan from its own customs statistics or
-  BACI's mirror data. (#27)
-- **Sanctions and trade flows.** Bilateral flows (who exports to whom) for the
-  `flows` footprint. (#17)
+  BACI's mirror data. Russia hasn't reported since 2021, so 2022-2024 wheat, ammonia
+  and gas world exports leave out one of the largest exporters. Partner files already
+  fill Russia from its importers' reports (`mirror`); world files don't yet. (#27)
+- **Sanctions and trade flows.** Partner files exist now (see [flows](flows.md)); the
+  `flows` event footprint that reads them doesn't. (#17)
 - **Area footprints.** An earthquake's circle doesn't map to a country share yet:
   only `countries` footprints use this layer. (#28)
 - **Mineral production.** USGS mine output would cover raw materials that trade

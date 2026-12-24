@@ -2,7 +2,8 @@
 
 **Status:** design agreed on 2026-11-30. The store is built: `data/` uses the layout
 below, and every analysis runs on it. `atlas assemble` and its coverage report were
-built on 2026-12-01. Bread data isn't in yet (#30).
+built on 2026-12-01. Bread and eggs, the first chains with no laptop data, came in
+the same day.
 [Built so far](#built-so-far) lists what is and isn't done.
 
 ## What it is
@@ -221,9 +222,22 @@ Built on 2026-12-01:
   a `supplies` material must be an `input_of` something the buyer makes, or something
   the buyer makes must `depends_on` it.
 
+- Bread and eggs (2026-12-01). Bread: flour, wheat, baker's yeast or sourdough starter
+  (`alt_group: leavening`), salt, water, molasses. Eggs: maize, soybean meal, soybeans,
+  laying hen breeding stock, water. Both reach ammonia (nitrogen fertiliser) and
+  natural gas, so `assemble bread` lists maize as ammonia's other demand and `assemble
+  eggs` lists wheat. Wheat, maize, soybeans and eggs are sector-level sites per
+  country from FAOSTAT (`tools/faostat.py`, 2020-2024). Salt and ammonia are
+  sector-level sites from USGS Mineral Commodity Summaries 2026 (2024-2025). Yeast
+  makers and the two layer breeders are company-level sites with no shares or plants
+  yet. Wheat to flour to bread has `qty_per_unit` from Kansas Wheat's bushel facts.
+  `tests/test_assemble.py` checks that the food chains share only ammonia and natural
+  gas with each other, and nothing with laptops.
+
 Not built yet:
 
-- Bread data (#30).
+- Bread and eggs gaps: bread bakers and flour mills, yeast shares and plants, the
+  split between the two layer breeders, and named ammonia and salt producers (#30).
 - Running `impact`, `risk` and the page export on an assembled chain instead of the
   whole store (#37).
 - A sector-level site's output as the country total minus the named sites (#30).
@@ -253,14 +267,14 @@ Done on 2026-11-30.
 
 ## Open questions
 
-- **Bread.** Bread data, sector-level remainders, and cycles through recycled
-  inputs. (#30)
+- **Bread and eggs.** Producers for bread and flour, yeast and layer breeder shares,
+  sector-level remainders, and cycles through recycled inputs. (#30)
 - **Analyses on a chain.** `impact`, `risk` and the page export still run on the
   whole store. (#37)
 - **Source licences.** Each source should say what it may be used for, before bulk
   datasets are added. (#35)
-- **The page's vocabulary.** The page still says "product" and doesn't show operators
-  or sector-level sites. (#36)
+- **The page's vocabulary.** The page still says "product" and doesn't show operators.
+  Sector-level sites are shown (see [sites](sites.md)). (#36)
 - **Recipe quantities.** No `input_of` has a `qty_per_unit` or `cost_share` yet, so
   `--min-share` and quantity chaining can't work. Teardowns for laptops, baking ratios
   for bread. (#31)
