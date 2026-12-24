@@ -1,0 +1,7 @@
+id: natural-gas
+name: Natural gas
+category: energy
+hs_codes: ["271111", "271121"]  # liquefied (LNG), and gaseous
+notes: >
+  Feedstock as well as fuel for ammonia, so it's an input here, not a utility. No
+  producers yet; the trade layer gives exporters.

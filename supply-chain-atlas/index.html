@@ -21,6 +21,7 @@
   --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
   --other: #a3a3a3;
   --land: #ececec;
+  --trade: #5d7a96;
   --high: #dc3c3d; --moderate: #fbb315; --low: #0aac23;
 }
 @media (prefers-color-scheme: dark) {
@@ -31,7 +32,7 @@
     --accent: #338ced; --wash: rgba(51,140,237,0.14);
     --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
     --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
-    --other: #6b6b6b; --land: #2a2a2a;
+    --other: #6b6b6b; --land: #2a2a2a; --trade: #8fb0cf;
   }
 }
 :root[data-theme="dark"] {
@@ -41,7 +42,7 @@
   --accent: #338ced; --wash: rgba(51,140,237,0.14);
   --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
   --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
-  --other: #6b6b6b; --land: #2a2a2a;
+  --other: #6b6b6b; --land: #2a2a2a; --trade: #8fb0cf;
 }
 
 * { box-sizing: border-box; }
@@ -197,6 +198,13 @@ ul.sources li { margin-bottom: 4px; }
 .link.on .line { stroke-width: 4; opacity: 1; }
 .link.on .head { opacity: 1; }
 .link.faded { opacity: .12; }
+.trade { cursor: default; }
+.trade .hit { fill: none; stroke: transparent; stroke-width: 14; }
+.trade .line { fill: none; stroke: var(--trade); opacity: .55; stroke-linecap: round; }
+.trade .head { fill: var(--trade); opacity: .7; }
+.trade.partial .line { stroke-dasharray: 10 4; }
+.trade:hover .line { opacity: .9; }
+.chips .label { color: var(--ink-2); font-size: 12px; align-self: center; margin-right: 2px; }
 .link .ship { pointer-events: none; fill: var(--ink); stroke-width: 2; }
 .link .ship.est { fill-opacity: .55; }
 .site.faded { opacity: .25; }
@@ -253,6 +261,12 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
   <section class="card" id="map-card">
     <div class="map-head">
       <div class="chips" id="map-filter"></div>
+      <div class="chips" id="trade-mode" role="group" aria-label="Trade between countries">
+        <span class="label">Trade between countries</span>
+        <button class="chip" type="button" data-mode="off">Off</button>
+        <button class="chip" type="button" data-mode="total" title="Each arrow is the whole customs total">Total</button>
+        <button class="chip" type="button" data-mode="remainder" title="Each arrow leaves out the company links drawn inside it, where their volumes are known">Remainder</button>
+      </div>
       <div class="chips">
         <button class="chip" type="button" id="view-asia">East Asia</button>
         <button class="chip" type="button" id="view-world">World</button>
@@ -355,7 +369,10 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
   }
   // Boxes use short names; the panel shows the full one.
   const shortName = (pid) => P[pid].name.replace(/\s*\(.*\)$/, "");
-  const coName = (c) => C[c].name.replace(/ (Electronics|Technology)$/, "");
+  // A producer's name. A country total (a sector-level site such as wheat@FR) has no
+  // company, so its "company" is its own site id, and it's named by its country.
+  const fullName = (c) => C[c] ? C[c].name : /@[A-Z]{2}$/.test(c) ? countryName(c.slice(-2)) : c;
+  const coName = (c) => fullName(c).replace(/ (Electronics|Technology)$/, "");
   function usedIn(pid) {
     return Object.keys(P).filter((q) => P[q].inputs.includes(pid)).sort();
   }
@@ -579,7 +596,7 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
       seg.addEventListener("pointermove", (e) => {
         e.stopPropagation();
         showCard(e, {
-          kicker: p.name.replace(/\s*\(.*\)$/, ""), key: color(r.company), title: C[r.company].name,
+          kicker: p.name.replace(/\s*\(.*\)$/, ""), key: color(r.company), title: fullName(r.company),
           big: [pct1(r.share.value), "market share"],
           rows: [["Measured by", basisText(r.share.basis)], ["Out of", r.share.denominator], ["Period", r.share.period]],
           tags: [r.share.estimated && { text: "Estimate", tone: "dashed" },
@@ -648,7 +665,7 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
         const co = el("div", { class: "co" });
         const sw = el("span", { class: "sw" }); sw.style.background = color(r.company);
         co.appendChild(sw);
-        co.appendChild(document.createTextNode(C[r.company].name));
+        co.appendChild(document.createTextNode(fullName(r.company)));
         if (r.captive) co.appendChild(el("span", { class: "tag" }, "in-house"));
         if (r.share && r.share.estimated) co.appendChild(el("span", { class: "tag" }, "estimate"));
         td.appendChild(co);
@@ -668,8 +685,8 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
       const ul = el("ul", { class: "sources" });
       for (const s of sup) {
         ul.appendChild(el("li", {}, s.captive
-          ? `${C[s.from].name} makes its own (in-house)`
-          : `${C[s.from].name} → ${C[s.to].name}` + (s.confidence !== "high" ? ` (${s.confidence} confidence)` : "")));
+          ? `${fullName(s.from)} makes its own (in-house)`
+          : `${fullName(s.from)} → ${fullName(s.to)}` + (s.confidence !== "high" ? ` (${s.confidence} confidence)` : "")));
       }
       panel.appendChild(ul);
     }
@@ -723,7 +740,7 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
       }
     }
     const rows = Object.values(best).sort((a, b) =>
-      (b.share ? b.share.value : -1) - (a.share ? a.share.value : -1) || C[a.company].name.localeCompare(C[b.company].name));
+      (b.share ? b.share.value : -1) - (a.share ? a.share.value : -1) || fullName(a.company).localeCompare(fullName(b.company)));
     $("exp-title").textContent = "Companies that " + P[state.root].name + " depends on";
     const box = $("exposure");
     box.replaceChildren();
@@ -732,7 +749,7 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
       const row = el("div", { class: "exp-row", tabindex: 0 });
       const co = el("div", { class: "co" });
       const sw = el("span", { class: "sw" }); sw.style.background = color(r.company);
-      co.appendChild(sw); co.appendChild(document.createTextNode(C[r.company].name));
+      co.appendChild(sw); co.appendChild(document.createTextNode(fullName(r.company)));
       row.appendChild(co);
       const track = el("div", { class: "track" });
       if (r.share) {
@@ -757,7 +774,12 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
 
   // ------------------------------------------------------------ map
   const M = { ready: false, t: null, proj: null, zoom: null, size: [0, 0] };
-  const siteLabel = (st) => st.facility ? A.facilities[st.facility].name : coName(st.company) + " (plants unknown)";
+  const siteLabel = (st) => st.facility ? A.facilities[st.facility].name
+    : st.sector ? countryName(st.country) + " (country total)" : coName(st.company) + " (plants unknown)";
+  // Where a site sits on the map: its plant, or for a country total the centre of its
+  // country (M.centre, built with the map). Null if neither is known.
+  const loc = (st) => st.lat != null ? st
+    : (st.sector && st.country && M.centre && M.centre.get(st.country)) || null;
   const radius = (st) => st.share == null ? 5 : 4 + 22 * Math.sqrt(st.share);
 
   function chainSites() {
@@ -777,6 +799,12 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
 
   // Draws the map once it has a real size, and again whenever that size changes
   // (a hidden tab, a preview pane or a window resize would otherwise leave it blank).
+  // The outlines' own names where they differ from the browser's (Intl says "Türkiye").
+  const OUTLINE_NAME = { US: "United States of America", TR: "Turkey", TT: "Trinidad and Tobago",
+    CD: "Dem. Rep. Congo", CG: "Congo", CF: "Central African Rep.", SS: "S. Sudan", DO: "Dominican Rep.",
+    BA: "Bosnia and Herz.", GQ: "Eq. Guinea", CI: "Côte d'Ivoire", MK: "Macedonia", SZ: "eSwatini",
+    MM: "Myanmar", CZ: "Czechia", SB: "Solomon Is.", EH: "W. Sahara", PS: "Palestine" };
+
   function initMap() {
     if (!window.d3 || !window.topojson) {
       mapStatus("The map library didn't load. It comes from cdnjs.cloudflare.com and cdn.jsdelivr.net; " +
@@ -792,13 +820,30 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
     const codes = new Set(Object.keys(A.countries || {}));
     for (const views of Object.values(TL.modes)) for (const v of views) for (const c in v.countries) codes.add(c);
     for (const f of Object.values(A.facilities)) if (f.country) codes.add(f.country);
+    for (const rows of Object.values(A.flows || {})) for (const r of rows) { codes.add(r.from); codes.add(r.to); }
+    // Outline names are short forms ("Dem. Rep. Congo"); compare loosely, then by alias.
+    const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/&/g, "and").replace(/\b(the|of|republic|rep)\b/g, "").replace(/[^a-z]/g, "");
+    const byNorm = new Map(M.land.features.map((f) => [norm(f.properties.name), f]));
     for (const code of codes) {
-      let feat = M.land.features.find((f) => f.properties.name === countryName(code));
+      // The outlines' own names where they differ from the browser's (Intl says "Türkiye").
+      const outline = OUTLINE_NAME[code] || countryName(code);
+      let feat = M.land.features.find((f) => f.properties.name === outline) || byNorm.get(norm(outline));
       if (!feat) {
         const pts = Object.values(A.facilities).filter((f) => f.country === code && f.lat != null);
         feat = M.land.features.find((f) => pts.some((q) => d3.geoContains(f, [q.lon, q.lat])));
       }
       if (feat && !M.codeOf.has(feat)) M.codeOf.set(feat, code);
+    }
+    // Country centres for country-total dots. Use the largest piece of the outline,
+    // so France isn't pulled toward French Guiana or the US toward Alaska.
+    M.centre = new Map();
+    for (const [feat, code] of M.codeOf) {
+      const g = feat.geometry;
+      const parts = g.type === "MultiPolygon" ? g.coordinates.map((c) => ({ type: "Polygon", coordinates: c })) : [g];
+      const main = parts.reduce((a, b) => (d3.geoArea(b) > d3.geoArea(a) ? b : a));
+      const [lon, lat] = d3.geoCentroid(main);
+      M.centre.set(code, { lon, lat });
     }
     const svg = $("map");
     const fit = () => {
@@ -822,6 +867,7 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
     const base = root.append("g").attr("class", "base");
     base.selectAll("path").data(M.land.features).join("path").attr("class", "country").attr("d", d3.geoPath(M.proj))
       .on("pointermove", (e, d) => countryTip(e, d));
+    root.append("g").attr("id", "map-trade");
     root.append("g").attr("id", "map-links");
     root.append("g").attr("id", "map-sites");
     M.zoom = d3.zoom().scaleExtent([1, 60]).on("zoom", (e) => {
@@ -848,7 +894,8 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
   }
 
   function screen(st) {
-    const p = M.proj([st.lon, st.lat]);
+    const l = loc(st);
+    const p = M.proj([l.lon, l.lat]);
     return M.t ? M.t.apply(p) : p;
   }
 
@@ -1043,9 +1090,85 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
     for (const n of sites) n.classList.toggle("faded", !!any && !touched.has(n.dataset.id));
   }
 
+  // When nothing is hovered, keep the clicked dot's links lit (if that dot is on the map).
+  function restFocus() {
+    const pinned = state.site && $("map-sites").querySelector('.site[data-id="' + CSS.escape(state.site) + '"]');
+    focusOn(pinned ? state.site : null, null);
+  }
+
+  // ------------------------------------------------------------ trade between countries
+  // Country flows come from customs statistics (docs/model/flows.md). Company supply
+  // links inside a flow are its named parts; "remainder" sizes the arrow without them
+  // where their volumes are known, "total" shows the whole customs figure.
+  state.trade = "remainder";
+  try { const s = localStorage.getItem("atlas.trade"); if (s === "off" || s === "total" || s === "remainder") state.trade = s; } catch (_) {}
+  const qEnd = (q) => q.slice(0, 4) + "-" + ["03-31", "06-30", "09-30", "12-31"][+q.slice(-1) - 1];
+  function currentFlows() {
+    const q = curQ(), out = [];
+    if (!q || !A.flows) return out;
+    for (const pid of layout(state.root).nodes) {
+      if (state.filter && pid !== state.filter) continue;
+      const rows = (A.flows[pid] || []).filter((r) => state.mode === "known"
+        ? (r.released || "9999") <= qEnd(q) && r.sources.every((s) => (A.sources[s] || {}).published <= qEnd(q))
+        : r.period <= q.slice(0, 4));
+      const year = rows.reduce((y, r) => (r.period > y ? r.period : y), "");
+      for (const r of rows) if (r.period === year) out.push(Object.assign({ product: pid }, r));
+    }
+    return out;
+  }
+  const money = (v) => v >= 1e9 ? "$" + (v / 1e9).toFixed(1) + "B" : v >= 1e6 ? "$" + Math.round(v / 1e6) + "M" : "$" + Math.round(v / 1e3) + "k";
+  const mass = (kg) => kg >= 1e9 ? (kg / 1e9).toFixed(1) + " Mt" : kg >= 1e6 ? Math.round(kg / 1e6) + " kt" : Math.round(kg / 1e3) + " t";
+  const tradeSize = (r) => state.trade === "remainder" && r.remainder_value != null ? r.remainder_value : r.value;
+
+  function drawTrade() {
+    const g = $("map-trade");
+    if (!g) return;
+    g.replaceChildren();
+    if (state.trade === "off") return 0;
+    const rows = currentFlows().filter((r) => r.value > 0 && M.centre.has(r.from) && M.centre.has(r.to));
+    const max = Math.max(1, ...rows.map(tradeSize));
+    const pt = (code) => { const c = M.centre.get(code), p = M.proj([c.lon, c.lat]), s = M.t ? M.t.apply(p) : p;
+      return { x: s[0], y: s[1] }; };
+    rows.sort((a, b) => tradeSize(b) - tradeSize(a));
+    for (const r of rows) {
+      const g2 = arc(pt(r.from), pt(r.to));
+      if (g2.short) continue;
+      const w = 1 + 9 * Math.sqrt(tradeSize(r) / max);
+      const carved = state.trade === "remainder" && r.parts.length && r.remainder_value != null;
+      const node = sv("g", { class: "trade" + (carved ? " partial" : ""), role: "img",
+        "aria-label": shortName(r.product) + " trade: " + countryName(r.from) + " to " + countryName(r.to) });
+      node.appendChild(sv("path", { class: "hit", d: g2.d }));
+      node.appendChild(sv("path", { class: "line", d: g2.d, "stroke-width": w }));
+      node.appendChild(sv("path", { class: "head", d: g2.head }));
+      node.addEventListener("pointermove", (e) => tradeTip(e, r));
+      node.addEventListener("pointerleave", hideTip);
+      g.appendChild(node);
+    }
+    return rows.length;
+  }
+
+  function tradeTip(e, r) {
+    const links = r.parts.map((id) => { const s = A.supplies[id] || {};
+      return coName(s.from || "?") + " → " + coName(s.to || "?"); });
+    const rem = r.remainder_value == null
+      ? (r.parts.length ? "unknown: " + r.unknown_parts + " company link" + (r.unknown_parts > 1 ? "s have" : " has") + " no volume" : null)
+      : money(r.remainder_value) + (r.over ? " (company links add up to more than the customs total)" : "");
+    showCard(e, {
+      kicker: shortName(r.product) + " · trade between countries", key: "var(--trade)",
+      title: countryName(r.from) + " → " + countryName(r.to),
+      big: [money(r.value), r.period + " customs total" + (r.weight ? " · " + mass(r.weight) : "")],
+      rows: [["Reported by", r.mirror ? countryName(r.to) + "'s imports (" + countryName(r.from) + " doesn't report)" : countryName(r.from) + "'s exports"],
+             ["Company links inside", links.length ? links.join(", ") : "none known"],
+             ["Without them", r.parts.length ? rem : null]],
+      tags: [{ text: "Customs statistics", tone: "muted" }, r.mirror && { text: "Mirror data", tone: "dashed" }],
+      foot: state.trade === "remainder" ? "Arrow size: what's left after known company links" : "Arrow size: the whole customs total",
+    });
+  }
+
   function drawSites() {
     if (!M.ready) return;
-    const placed = mapSites().filter((st) => st.lat != null);
+    const nTrade = drawTrade();
+    const placed = mapSites().filter((st) => loc(st));
     const pos = placeSites(placed);
     const at = {};
     pos.forEach((q) => (at[q.st.id] = q));
@@ -1071,9 +1194,9 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
       node.appendChild(sv("path", { class: "head", d: g.head, fill: c }));
       if (shipmentDots(node, line, (A.supplies[l.edge] || {}).timing, c)) moving++;
       node.addEventListener("pointermove", (e) => { linkTip(e, l); focusOn(null, node); });
-      node.addEventListener("pointerleave", () => { hideTip(); focusOn(null, null); });
+      node.addEventListener("pointerleave", () => { hideTip(); restFocus(); });
       node.addEventListener("focus", () => focusOn(null, node));
-      node.addEventListener("blur", () => focusOn(null, null));
+      node.addEventListener("blur", restFocus);
       node.addEventListener("click", () => selectSite(l.from));
       links.appendChild(node);
     }
@@ -1093,6 +1216,9 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
       const node = sv("g", { class: "site" + (dim ? " dim" : "") + (stale ? " stale" : "") + (state.site === st.id ? " sel" : ""),
         "data-id": st.id, tabindex: 0, role: "button", "aria-label": shortName(st.product) + " at " + siteLabel(st) });
       node.appendChild(sv("circle", { class: "hit", cx: q.x, cy: q.y, r: Math.max(r + 2, 12) }));
+      // A dashed ring marks a country total shown at the country's centre, not a plant.
+      if (st.sector) node.appendChild(sv("circle", { class: "ring", cx: q.x, cy: q.y, r: r + 3.5, fill: "none",
+        stroke: color(st.company), "stroke-width": 1.25, "stroke-dasharray": "2.5 2" }));
       node.appendChild(sv("circle", known
         ? { class: "mark", cx: q.x, cy: q.y, r, fill: color(st.company), stroke: "var(--surface)", "stroke-width": 2 }
         : { class: "mark", cx: q.x, cy: q.y, r, fill: "var(--surface)", stroke: color(st.company), "stroke-width": 2 }));
@@ -1104,31 +1230,40 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
         const cs = row && row.share;
         showCard(e, {
           kicker: shortName(st.product), key: color(st.company), title: siteLabel(st),
-          sub: [f && [f.city, countryName(f.country)].filter(Boolean).join(", "), coName(st.company)].filter(Boolean).join(" · "),
+          sub: st.sector ? "Every producer in the country, shown at its centre"
+            : [f && [f.city, countryName(f.country)].filter(Boolean).join(", "), coName(st.company)].filter(Boolean).join(" · "),
           big: known ? [pct1(st.share), "of world production (est.)"] : ["?", "share of world production unknown"],
-          rows: [["Country", f && f.country ? countryName(f.country) : "unknown"],
-                 ["Company share", cs ? pct1(cs.value) + " (" + (cs.period || "n/a") + (ageText(cs.period) ? ", " + ageText(cs.period) : "") + ")" : "unknown"],
-                 ["This plant", st.fraction && st.facility ? pct(st.fraction.value) + " of " + coName(st.company) + "'s output" : "split unknown"],
-                 ["Supply links", ins || outs ? ins + " in · " + outs + " out" : "none known"]],
-          tags: [known && { text: "Estimate", tone: "dashed" }, st.via && { text: "Share is for " + shortName(st.via), tone: "muted" }],
+          rows: [["Country", f && f.country ? countryName(f.country) : st.country ? countryName(st.country) : "unknown"],
+                 [st.sector ? "Country share" : "Company share", cs ? pct1(cs.value) + " (" + (cs.period || "n/a") + (ageText(cs.period) ? ", " + ageText(cs.period) : "") + ")" : "unknown"],
+                 !st.sector && ["This plant", st.fraction && st.facility ? pct(st.fraction.value) + " of " + coName(st.company) + "'s output" : "split unknown"],
+                 ["Supply links", ins || outs ? ins + " in · " + outs + " out" : "none known"]].filter(Boolean),
+          tags: [known && { text: "Estimate", tone: "dashed" }, st.sector && { text: "Country total", tone: "muted" },
+                 st.via && { text: "Share is for " + shortName(st.via), tone: "muted" }],
           foot: "Click for details and sources",
         });
         focusOn(st.id, null);
       });
-      node.addEventListener("pointerleave", () => { hideTip(); focusOn(null, null); });
-      node.addEventListener("click", () => selectSite(st.id));
-      node.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectSite(st.id); } });
+      node.addEventListener("pointerleave", () => { hideTip(); restFocus(); });
+      // Clicking a dot pins its links; clicking it again unpins.
+      const toggle = () => selectSite(state.site === st.id ? null : st.id);
+      node.addEventListener("click", toggle);
+      node.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
       g.appendChild(node);
     }
+    restFocus();
     runShips();
     const nLinks = A.site_links.length;
-    $("map-hint").textContent = "Each dot is one product at one plant. Size is its estimated share of world " +
+    $("map-hint").textContent = "Each dot is one product at one plant, or a whole country's output (dashed ring, " +
+      "at the country's centre) where many small producers make it, like wheat. Size is its estimated share of world " +
       "production; hollow means share unknown. Arrows are known supply links, colored by the supplier; " +
       "dashed means the link is known between companies, not specific plants. " +
       (moving ? "Small moving dots are shipments: slower dots mean longer transit, more dots mean more frequent " +
         "shipments, and faint ones are estimates. " : "") +
       (REDUCED_MOTION ? "Shipment animation is off because your system asks for reduced motion. " : "") +
-      "Hover a dot or arrow for details. " +
+      (nTrade ? "Wide slate arrows are trade between countries from customs statistics, sized by value (" +
+        (state.trade === "remainder" ? "leaving out company links drawn inside them, where their volumes are known" : "whole customs totals") +
+        "); the biggest 15 per input each year are shown. " : "") +
+      "Hover a dot or arrow for details. Click a dot to keep its links lit; click it again or press Esc to clear. " +
       "Scroll or pinch to zoom. " + (shown ? shown + " of " + nLinks + " links drawn" +
         (shown < nLinks ? " (the rest end at a site with no location)." : ".") : "");
   }
@@ -1151,7 +1286,7 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
   function drawTray() {
     const box = $("tray");
     box.replaceChildren();
-    const rows = visibleSites().filter((st) => st.lat == null)
+    const rows = visibleSites().filter((st) => !loc(st))
       .sort((a, b) => (b.share ?? -1) - (a.share ?? -1));
     if (!rows.length) { box.appendChild(el("p", { class: "sub" }, "Everything shown is placed.")); return; }
     for (const st of rows) {
@@ -1184,9 +1319,11 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
     }
     const f = st.facility && A.facilities[st.facility];
     panel.appendChild(el("h2", {}, shortName(st.product) + " · " + siteLabel(st)));
-    panel.appendChild(el("p", { class: "sub" }, (f
+    panel.appendChild(el("p", { class: "sub" }, st.sector
+      ? "Every producer in " + countryName(st.country) + ", shown at the country's centre"
+      : (f
       ? [f.city, countryName(f.country)].filter(Boolean).join(", ") + (f.location_precision ? " · location to " + f.location_precision + " level" : "")
-      : "Location not known") + " · " + C[st.company].name));
+      : "Location not known") + " · " + fullName(st.company)));
 
     const row = P[st.product].producers.find((r) => r.company === st.company);
     const cs = row && row.share;
@@ -1199,7 +1336,8 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
       stat.appendChild(d);
     };
     add("Share of world production", st.share != null ? pct1(st.share) : "?", st.share != null ? "estimate" : "unknown");
-    add(coName(st.company) + "'s market share", cs ? pct1(cs.value) : "?", cs ? cs.period || "" : "unknown");
+    // A country total's market share is its share of world production, shown above.
+    if (!st.sector) add(coName(st.company) + "'s market share", cs ? pct1(cs.value) : "?", cs ? cs.period || "" : "unknown");
     if (st.facility) add("This plant's part", st.fraction ? pct(st.fraction.value) : "?",
       st.fraction ? "of " + coName(st.company) + "'s output" : "split unknown");
     else if (st.fraction) add("Not yet placed", pct(st.fraction.value), "of " + coName(st.company) + "'s output");
@@ -1281,7 +1419,7 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
 
   function selectSite(id) {
     state.site = id;
-    if (state.filter && SITE[id].product !== state.filter) { state.filter = null; drawFilter(); drawTray(); }
+    if (id && state.filter && SITE[id].product !== state.filter) { state.filter = null; drawFilter(); drawTray(); }
     drawSites(); drawSitePanel();
   }
 
@@ -1295,8 +1433,19 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
     else { drawGraph(); drawPanel(); const sc = $("graph-scroll"); sc.scrollLeft = sc.scrollWidth; }
   }
   function redraw() { if (state.tab === "map") drawSites(); else drawGraph(); }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && state.tab === "map" && state.site) selectSite(null);
+  });
   $("tab-map").addEventListener("click", () => setTab("map"));
   $("tab-products").addEventListener("click", () => setTab("products"));
+  function setTrade(mode) {
+    state.trade = mode;
+    try { localStorage.setItem("atlas.trade", mode); } catch (_) {}
+    for (const b of document.querySelectorAll("#trade-mode .chip")) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+    drawSites();
+  }
+  for (const b of document.querySelectorAll("#trade-mode .chip")) b.addEventListener("click", () => setTrade(b.dataset.mode));
+  for (const b of document.querySelectorAll("#trade-mode .chip")) b.setAttribute("aria-pressed", String(b.dataset.mode === state.trade));
   $("view-asia").addEventListener("click", () => viewBox([95, 0], [145, 46], true));
   $("view-world").addEventListener("click", () => viewBox([-170, -58], [180, 78], true));
 
@@ -1311,7 +1460,8 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
     for (const pid in v.sites) for (const st of v.sites[pid]) {
       const f = st.facility && A.facilities[st.facility];
       st.lat = f ? f.lat : null; st.lon = f ? f.lon : null;
-      st.country = f ? f.country : null; st.city = f ? f.city : null;
+      // A country total has no plant: it keeps its own country (the CC in wheat@CC).
+      st.country = f ? f.country : st.sector ? (st.country || st.id.slice(-2)) : null; st.city = f ? f.city : null;
     }
     A.sites = v.sites; A.site_links = v.site_links; A.countries = v.countries;
     indexSites();
@@ -1414,7 +1564,7 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
         kicker: shortName(pid), title: TL.quarters[i],
         big: q ? [q.hhi.toLocaleString(), "HHI · " + tier(q.hhi).label.toLowerCase()] : ["?", "no share data"],
         rows: q ? [["Data period", q.c.period + (q.c.period !== TL.quarters[i] ? " (newest then)" : "")],
-                   ["Largest", C[q.c.top].name + " " + pct1(q.c.top_share)],
+                   ["Largest", fullName(q.c.top) + " " + pct1(q.c.top_share)],
                    ["Shares cover", pct(q.c.coverage)]] : [],
         foot: "Click to jump to this quarter",
       });
@@ -1430,6 +1580,10 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; }
     state.root = pid; state.selected = pid; state.highlight = null; state.site = null; state.filter = null;
     $("root").value = pid;
     if (location.hash.slice(1) !== pid) history.replaceState(null, "", "#" + pid);
+    // Open on East Asia when the chain has plants there (laptops), else the world (bread).
+    const asia = chainSites().some((st) => st.lat != null && st.lon >= 95 && st.lon <= 145 && st.lat >= 0 && st.lat <= 46);
+    const box = asia ? [[95, 0], [145, 46]] : [[-170, -58], [180, 78]];
+    if (M.ready) viewBox(box[0], box[1]); else M.box = box;   // a jump: every dot changes anyway
     drawExposure(); drawFilter(); drawTray(); drawSites();
     setTab(state.tab);
     const sc = $("graph-scroll"); sc.scrollLeft = sc.scrollWidth;

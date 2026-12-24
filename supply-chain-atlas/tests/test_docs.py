@@ -79,12 +79,18 @@ class TestDocsMatchCode(unittest.TestCase):
 
     def test_trade(self):
         from atlas import trade
-        names = set(trade.TRADE_FLOWS) | {"TRADE_FLOWS", "REEXPORT_HUBS", "UNDERREPORTED",
+        names = set(trade.TRADE_FLOWS) | set(trade.TRADE_SCOPES) | {"TRADE_FLOWS", "TRADE_SCOPES", "REEXPORT_HUBS", "UNDERREPORTED",
                                           "TRADE_MIN_SHARE", "load_trade", "check_release",
                                           "visible", "latest", "export_share", "top_exporters"}
         for cls in (trade.TradeRelease, trade.TradeRow):
             names |= {cls.__name__} | {f.name for f in fields(cls)}
         self.check(names, "model/trade.md")
+
+    def test_flows(self):
+        from atlas import flows
+        names = set(flows.FLOW_BASES) | {"FLOW_BASES", "MASS", "country_flows", "flows", "size"}
+        names |= {"Flow"} | {f.name for f in fields(flows.Flow)}
+        self.check(names, "model/flows.md")
 
     def test_assembly(self):
         from atlas import assemble

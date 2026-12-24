@@ -1,0 +1,72 @@
+# UN Comtrade, exports to World, as reported by each exporter. Written by tools/comtrade.py.
+# released: when that reporter first published this year (as_of uses it).
+source: comtrade-exports-2023
+hs: "271121"
+period: "2023"
+flow: export
+unit: USD
+rows:
+  - {country: "NO", value: 5.721e+10, released: 2024-01-17}
+  - {country: "BE", value: 1.567e+10, released: 2024-03-19}
+  - {country: "AZ", value: 1.368e+10, released: 2024-02-22}
+  - {country: "FR", value: 1.098e+10, released: 2024-05-21}
+  - {country: "CA", value: 9.653e+09, released: 2024-02-14}
+  - {country: "US", value: 7.702e+09, released: 2024-02-11}
+  - {country: "GB", value: 3.611e+09, released: 2024-03-06}
+  - {country: "MM", value: 3.438e+09, released: 2024-03-14}
+  - {country: "DE", value: 3.133e+09, released: 2024-02-21}
+  - {country: "ID", value: 2.168e+09, released: 2024-10-19}
+  - {country: "BO", value: 2.05e+09, released: 2024-05-09}
+  - {country: "CN", value: 2.042e+09, released: 2024-04-07}
+  - {country: "KZ", value: 1.625e+09, released: 2024-05-09}
+  - {country: "GR", value: 1.509e+09, released: 2024-02-09}
+  - {country: "RO", value: 1.064e+09, released: 2024-04-10}
+  - {country: "IT", value: 1.028e+09, released: 2024-04-30}
+  - {country: "AR", value: 7.9e+08, released: 2024-04-04}
+  - {country: "AT", value: 7.787e+08, released: 2024-07-26}
+  - {country: "HU", value: 7.651e+08, released: 2024-04-22}
+  - {country: "UZ", value: 5.292e+08, released: 2024-07-25}
+  - {country: "HR", value: 5.184e+08, released: 2024-03-21}
+  - {country: "LV", value: 4.531e+08, released: 2024-03-19}
+  - {country: "PT", value: 4.017e+08, released: 2024-02-14}
+  - {country: "LT", value: 2.499e+08, released: 2024-02-14}
+  - {country: "FI", value: 2.4e+08, released: 2024-03-02}
+  - {country: "BG", value: 2.333e+08, released: 2024-02-26}
+  - {country: "EE", value: 2.315e+08, released: 2024-02-16}
+  - {country: "MY", value: 8.272e+07, released: 2024-02-05}
+  - {country: "ES", value: 8.184e+07, released: 2024-05-02}
+  - {country: "SI", value: 6.851e+07, released: 2024-04-20}
+  - {country: "MZ", value: 6.818e+07, released: 2024-03-13}
+  - {country: "NL", value: 4.507e+07, released: 2024-03-07}
+  - {country: "CZ", value: 9.025e+06, released: 2024-02-12}
+  - {country: "TH", value: 3.708e+06, released: 2024-09-25}
+  - {country: "PE", value: 2.909e+06, released: 2024-10-18}
+  - {country: "RS", value: 1.823e+06, released: 2024-03-11}
+  - {country: "BA", value: 1.297e+06, released: 2024-02-07}
+  - {country: "IE", value: 1.136e+06, released: 2024-04-12}
+  - {country: "LU", value: 6.192e+05, released: 2024-04-16}
+  - {country: "SK", value: 2.398e+05, released: 2024-03-15}
+  - {country: "JP", value: 2.034e+05, released: 2024-04-19}
+  - {country: "SG", value: 1.379e+05, released: 2024-07-10}
+  - {country: "HK", value: 5.23e+04, released: 2024-05-22}
+  - {country: "AE", value: 5.024e+04, released: 2024-09-11}
+  - {country: "ZA", value: 4.831e+04, released: 2024-02-06}
+  - {country: "AU", value: 4.324e+04, released: 2024-02-07}
+  - {country: "CH", value: 2.398e+04, released: 2024-02-02}
+  - {country: "TZ", value: 1.504e+04, released: 2024-04-02}
+  - {country: "VN", value: 1.2e+04, released: 2025-04-15}
+  - {country: "BW", value: 8167, released: 2024-04-05}
+  - {country: "TG", value: 6759, released: 2024-02-13}
+  - {country: "SN", value: 6673, released: 2024-10-24}
+  - {country: "MR", value: 6043, released: 2024-10-16}
+  - {country: "SZ", value: 1559, released: 2024-10-16}
+  - {country: "IN", value: 1008, released: 2024-05-30}
+  - {country: "SE", value: 282.7, released: 2024-03-06}
+  - {country: "CI", value: 108.2, released: 2024-10-01}
+  - {country: "NA", value: 89.77, released: 2024-04-01}
+  - {country: "OM", value: 80.62, released: 2024-09-13}
+  - {country: "KR", value: 65, released: 2025-01-11}
+  - {country: "TN", value: 51.78, released: 2024-10-24}
+  - {country: "BH", value: 50.01, released: 2024-06-26}
+  - {country: "ZW", value: 49.22, released: 2024-04-12}
+  - {country: "GH", value: 5, released: 2024-04-16}

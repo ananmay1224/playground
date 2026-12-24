@@ -144,6 +144,23 @@ class TestAssemble(unittest.TestCase):
         self.assertIn("polysilicon", c.materials)
         self.assertIn("no inputs recorded", c.coverage["neon-gas"]["gaps"])
 
+    def test_real_food_chains_share_ammonia(self):
+        """Bread and eggs share no material with laptops, and share ammonia (fertiliser
+        for wheat and maize) with each other: one store, two chains."""
+        from atlas.load import load
+        atlas = Atlas(load())
+        bread, eggs = assemble(atlas, "bread"), assemble(atlas, "eggs")
+        laptop = set(assemble(atlas, "laptop").materials)
+        self.assertFalse(laptop & set(bread.materials))
+        self.assertFalse(laptop & set(eggs.materials))
+        self.assertEqual(set(bread.materials) & set(eggs.materials), {"ammonia", "natural-gas"})
+        self.assertEqual(bread.other_demand["ammonia"]["uses"], ["maize"])
+        self.assertEqual(bread.materials["bakers-yeast"].alt_group, "leavening")
+        self.assertNotIn("water", bread.materials)   # a utility, left out by default
+        ru = assemble(atlas, "bread", countries=["RU"])
+        self.assertEqual({s for s in ru.sites if s.startswith(("wheat@", "salt@", "ammonia@"))},
+                         {"wheat@RU", "salt@RU", "ammonia@RU"})
+
 
 class TestAssemblyChecks(unittest.TestCase):
     def test_alt_choice_must_be_an_option(self):

@@ -1,0 +1,32 @@
+# USGS Mineral Commodity Summaries 2026, nitrogen (fixed) - ammonia: plant production
+# by country, in nitrogen content. Every country USGS names; 'Other countries' (about
+# 8%) isn't a site. Shares are output / the rounded world total, so marked estimated.
+# 2025 figures are USGS estimates (marked e in the table); 2024 includes its revisions.
+source: usgs-mcs-2026-nitrogen
+period: "2025"
+shares: {basis: volume, denominator: world ammonia production (N content), estimated: true}
+output: {unit: t N}
+market: {value: 1.6e+08, unit: t N}
+rows:
+  - {from: "ammonia@CN", shares: 0.3063, output: 4.9e+07}
+  - {from: "ammonia@IN", shares: 0.0938, output: 1.5e+07}
+  - {from: "ammonia@RU", shares: 0.0938, output: 1.5e+07}
+  - {from: "ammonia@US", shares: 0.0875, output: 1.4e+07}
+  - {from: "ammonia@ID", shares: 0.0375, output: 6e+06}
+  - {from: "ammonia@SA", shares: 0.0325, output: 5.2e+06}
+  - {from: "ammonia@IR", shares: 0.0300, output: 4.8e+06}
+  - {from: "ammonia@EG", shares: 0.0250, output: 4e+06}
+  - {from: "ammonia@CA", shares: 0.0238, output: 3.8e+06}
+  - {from: "ammonia@PK", shares: 0.0238, output: 3.8e+06}
+  - {from: "ammonia@TT", shares: 0.0206, output: 3.3e+06}
+  - {from: "ammonia@QA", shares: 0.0187, output: 3e+06}
+  - {from: "ammonia@DZ", shares: 0.0125, output: 2e+06}
+  - {from: "ammonia@DE", shares: 0.0125, output: 2e+06}
+  - {from: "ammonia@NL", shares: 0.0125, output: 2e+06}
+  - {from: "ammonia@NG", shares: 0.0125, output: 2e+06}
+  - {from: "ammonia@OM", shares: 0.0125, output: 2e+06}
+  - {from: "ammonia@PL", shares: 0.0106, output: 1.7e+06}
+  - {from: "ammonia@AU", shares: 0.0094, output: 1.5e+06}
+  - {from: "ammonia@MY", shares: 0.0094, output: 1.5e+06}
+  - {from: "ammonia@VN", shares: 0.0088, output: 1.4e+06}
+  - {from: "ammonia@UZ", shares: 0.0081, output: 1.3e+06}

@@ -1,0 +1,23 @@
+# FAOSTAT crops and livestock production (QCL), 2022. Written by tools/faostat.py.
+# Countries in the top 12 in any year written, as sector-level sites. FAO prints tonnes; shares are
+# output / World total, so they're marked estimated. `flag` is FAO's: A official,
+# E estimated, I imputed, X from an international organisation.
+source: faostat-qcl-2025-12
+period: "2022"
+shares: {basis: volume, denominator: world soybean production, estimated: true}
+output: {unit: t}
+market: {value: 3.55757e+08, unit: t}
+rows:
+  - {from: "soybeans@BR", shares: 0.3409, output: 1.2129e+08, notes: "flag A"}
+  - {from: "soybeans@US", shares: 0.3267, output: 1.16221e+08, notes: "flag A"}
+  - {from: "soybeans@AR", shares: 0.1233, output: 4.38611e+07, notes: "flag A"}
+  - {from: "soybeans@CN", shares: 0.0570, output: 2.02835e+07, notes: "flag A"}
+  - {from: "soybeans@IN", shares: 0.0421, output: 1.49849e+07, notes: "flag A"}
+  - {from: "soybeans@CA", shares: 0.0184, output: 6.54316e+06, notes: "flag A"}
+  - {from: "soybeans@RU", shares: 0.0169, output: 6.00315e+06, notes: "flag A"}
+  - {from: "soybeans@PY", shares: 0.0147, output: 5.21968e+06, notes: "flag A"}
+  - {from: "soybeans@BO", shares: 0.0097, output: 3.45714e+06, notes: "flag A"}
+  - {from: "soybeans@UA", shares: 0.0097, output: 3.4438e+06, notes: "flag A"}
+  - {from: "soybeans@UY", shares: 0.0078, output: 2.7762e+06, notes: "flag A"}
+  - {from: "soybeans@ZA", shares: 0.0063, output: 2.23e+06, notes: "flag A"}
+  - {from: "soybeans@NG", shares: 0.0037, output: 1.32e+06, notes: "flag X"}

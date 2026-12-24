@@ -742,7 +742,7 @@
   retrieved: 2026-11-29
 
 - id: comtrade-exports-2020
-  title: "UN Comtrade: 2020 exports by reporter to World, HS 280429, 847130, 850760, 852351, 854231, 854232"
+  title: "UN Comtrade: 2020 exports by reporter to World, HS 280429, 847130, 850760, 852351, 854231, 854232, 040721, 100119, 100199, 100590, 120190, 170310, 170390, 110100, 210210, 230400, 250100, 271111, 271121, 281410"
   url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2020&flowCode=X&partnerCode=0&customsCode=C00&motCode=0
   publisher: UN Comtrade
   published: 2021-02-03
@@ -750,7 +750,7 @@
   # published = the first reporter's release. Each row in data/trade/*/2020.yaml has its own `released` date.
 
 - id: comtrade-exports-2021
-  title: "UN Comtrade: 2021 exports by reporter to World, HS 280429, 847130, 850760, 852351, 854231, 854232"
+  title: "UN Comtrade: 2021 exports by reporter to World, HS 280429, 847130, 850760, 852351, 854231, 854232, 040721, 100119, 100199, 100590, 120190, 170310, 170390, 110100, 210210, 230400, 250100, 271111, 271121, 281410"
   url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2021&flowCode=X&partnerCode=0&customsCode=C00&motCode=0
   publisher: UN Comtrade
   published: 2022-01-14
@@ -758,7 +758,7 @@
   # published = the first reporter's release. Each row in data/trade/*/2021.yaml has its own `released` date.
 
 - id: comtrade-exports-2022
-  title: "UN Comtrade: 2022 exports by reporter to World, HS 280429, 847130, 850760, 852351, 854231, 854232"
+  title: "UN Comtrade: 2022 exports by reporter to World, HS 280429, 847130, 850760, 852351, 854231, 854232, 040721, 100119, 100199, 100590, 120190, 170310, 170390, 110100, 210210, 230400, 250100, 271111, 271121, 281410"
   url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2022&flowCode=X&partnerCode=0&customsCode=C00&motCode=0
   publisher: UN Comtrade
   published: 2023-01-24
@@ -766,7 +766,7 @@
   # published = the first reporter's release. Each row in data/trade/*/2022.yaml has its own `released` date.
 
 - id: comtrade-exports-2023
-  title: "UN Comtrade: 2023 exports by reporter to World, HS 280429, 847130, 850760, 852351, 854231, 854232"
+  title: "UN Comtrade: 2023 exports by reporter to World, HS 280429, 847130, 850760, 852351, 854231, 854232, 040721, 100119, 100199, 100590, 120190, 170310, 170390, 110100, 210210, 230400, 250100, 271111, 271121, 281410"
   url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2023&flowCode=X&partnerCode=0&customsCode=C00&motCode=0
   publisher: UN Comtrade
   published: 2024-01-11
@@ -774,9 +774,81 @@
   # published = the first reporter's release. Each row in data/trade/*/2023.yaml has its own `released` date.
 
 - id: comtrade-exports-2024
-  title: "UN Comtrade: 2024 exports by reporter to World, HS 280429, 847130, 850760, 852351, 854231, 854232"
+  title: "UN Comtrade: 2024 exports by reporter to World, HS 280429, 847130, 850760, 852351, 854231, 854232, 040721, 100119, 100199, 100590, 120190, 170310, 170390, 110100, 210210, 230400, 250100, 271111, 271121, 281410"
   url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&flowCode=X&partnerCode=0&customsCode=C00&motCode=0
   publisher: UN Comtrade
   published: 2025-02-03
   retrieved: 2026-11-30
   # published = the first reporter's release. Each row in data/trade/*/2024.yaml has its own `released` date.
+
+# ---------------------------------------------------------------- Food chains (#30)
+- id: faostat-qcl-2025-12
+  title: "FAOSTAT Crops and livestock products (QCL), bulk download"
+  url: https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip
+  publisher: FAO
+  # The zip's files are dated 2025-12-23, the first release with 2024 data that we have.
+  published: 2025-12-23
+  retrieved: 2026-12-01
+
+- id: usgs-mcs-2026-salt
+  title: "Mineral Commodity Summaries 2026: Salt"
+  url: https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-salt.pdf
+  publisher: U.S. Geological Survey
+  # The page is dated "February 2026"; the first of the month is a safe upper bound.
+  published: 2026-02-01
+  retrieved: 2026-12-01
+
+- id: usgs-mcs-2026-nitrogen
+  title: "Mineral Commodity Summaries 2026: Nitrogen (fixed) - ammonia"
+  url: https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-nitrogen.pdf
+  publisher: U.S. Geological Survey
+  published: 2026-02-01
+  retrieved: 2026-12-01
+
+- id: kswheat-bushel
+  title: "What Does a Bushel of Wheat Mean to Me?"
+  url: https://kswheat.com/news/what-does-a-bushel-of-wheat-mean-to-me
+  publisher: Kansas Wheat
+  # No date on the page (it mentions the 2015 crop), so the date we read it.
+  published: 2026-12-01
+  retrieved: 2026-12-01
+
+- id: fernyhough-2019-layer-genetics
+  title: "The Ethics of Laying Hen Genetics (Journal of Agricultural and Environmental Ethics), CC BY 4.0"
+  url: https://link.springer.com/article/10.1007/s10806-019-09810-2
+  publisher: Springer
+  published: 2019-11-22
+  retrieved: 2026-12-01
+
+# ---------------------------------------------------------------- Partner flows (docs/model/flows.md)
+- id: comtrade-partners-2022
+  title: "UN Comtrade: 2022 exports by partner, HS 100119, 100199, 100590, 120190"
+  url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2022&flowCode=X
+  publisher: UN Comtrade
+  published: 2023-01-24
+  retrieved: 2026-12-01
+  # published = the first reporter's release; each row carries its own `released` date (last: 2025-10-13).
+
+- id: comtrade-partners-2023
+  title: "UN Comtrade: 2023 exports by partner, HS 100119, 100199, 100590, 120190"
+  url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2023&flowCode=X
+  publisher: UN Comtrade
+  published: 2024-01-11
+  retrieved: 2026-12-01
+  # published = the first reporter's release; each row carries its own `released` date (last: 2026-10-13).
+
+- id: comtrade-partners-2024
+  title: "UN Comtrade: 2024 exports by partner, HS 100119, 100199, 100590, 120190"
+  url: https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&flowCode=X
+  publisher: UN Comtrade
+  published: 2025-02-03
+  retrieved: 2026-12-01
+  # published = the first reporter's release; each row carries its own `released` date (last: 2026-10-10).
+
+- id: trendforce-dram-3q26
+  title: "Global DRAM Industry Revenue Rises 24.5% QoQ in 3Q26, Driven by Additional Orders from North American CSPs"
+  url: "https://www.trendforce.com/presscenter/news/20261201-13333.html"
+  publisher: TrendForce
+  published: 2026-12-01
+  retrieved: 2026-12-01
+  feed: trendforce-dram-quarterly

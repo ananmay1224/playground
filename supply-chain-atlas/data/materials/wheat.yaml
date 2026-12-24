@@ -1,0 +1,5 @@
+id: wheat
+name: Wheat
+category: crop
+hs_codes: ["100119", "100199"]  # durum and other wheat, not for sowing
+notes: Grown by millions of farms, so producers are sector-level sites per country (FAOSTAT).

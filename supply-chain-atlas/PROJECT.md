@@ -94,8 +94,15 @@ depend on laptops. Design, decisions and migration:
    coupled by-product sites and a one-line "other demand" per material, and reports
    what's known and missing for each material. Checks for `alt_choice`,
    `by_product_of` and supply links came with it.
-3. Bread: the first chain with no laptop data in it (#30). Then running `impact`,
-   `risk` and the page on an assembled chain (#37).
+3. **Done (2026-12-01):** bread and eggs, the first chains with no laptop data in them.
+   They share ammonia and natural gas. Producer gaps are tracked in #30.
+4. **Done (2026-12-01):** trade between countries. Who exports to whom by HS code
+   (`tools/comtrade.py partners`), joined with company supply links in one view
+   (`atlas/flows.py`): company links are named parts of a country flow, and the
+   remainder is the total minus its parts, so nothing is counted twice. The map draws
+   country arrows with an Off / Total / Remainder toggle. See
+   [docs/model/flows.md](docs/model/flows.md). Graph walks don't follow flows yet (#40).
+5. Running `impact`, `risk` and the page on an assembled chain (#37).
 
 We're going deep on one vertical first to test the data model. The data model and the
 reasoning behind it are in [docs/](docs/README.md), with one doc per part (nodes, edges,
@@ -118,7 +125,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m atlas impact ukraine-neon-2022 --max-tier 0 --as-of 2022-03-15
 .venv/bin/python -m atlas trade dram                # top exporters of the material's HS code
 .venv/bin/python -m atlas assemble ssd --country TW  # one chain from the store, with what's known and missing
+.venv/bin/python -m atlas assemble bread             # also: eggs
 .venv/bin/python tools/comtrade.py 2025              # fetch a new year of trade data (prints the source entry to add)
+.venv/bin/python tools/faostat.py qcl.zip 2020-2024  # crop and egg production by country from FAOSTAT's bulk zip
+.venv/bin/python tools/comtrade.py partners 2022-2024 100199   # who exports to whom, for the map's trade arrows
 .venv/bin/python -m unittest discover tests
 ```
 

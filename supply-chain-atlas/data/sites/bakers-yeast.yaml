@@ -1,0 +1,6 @@
+# The large baker's yeast makers. Company-level only: no market shares or plant
+# locations yet, so assembly reports both as gaps (#30).
+- {company: lesaffre, confidence: high}
+- {company: ab-mauri, confidence: high}
+- {company: lallemand, confidence: high}
+- {company: angel-yeast, confidence: high}

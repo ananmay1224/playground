@@ -33,7 +33,8 @@ def cmd_validate(ds, args):
     from .trade import load_trade
     events, event_errors = load_events(ds)
     trade, trade_errors = load_trade(ds)
-    event_errors = event_errors + trade_errors
+    partners, partner_errors = load_trade(ds, scope="partners")
+    event_errors = event_errors + trade_errors + partner_errors
     for w in ds.warnings:
         print("warning:", w)
     for e in ds.errors + event_errors:
@@ -49,7 +50,7 @@ def cmd_validate(ds, args):
                   "a new release file with the newer source. If they were typos, that's fine.")
     print("{} nodes, {} edges, {} sources, {} release files, {} trade files, {} events: {} errors, {} warnings{}".format(
         len(ds.nodes), len(ds.edges), len(ds.sources), len(ds.obs_files),
-        sum(len(v) for v in trade.values()), len(events),
+        sum(len(v) for v in trade.values()) + sum(len(v) for v in partners.values()), len(events),
         len(ds.errors) + len(event_errors),
         len(ds.warnings), ", {} edited numbers".format(len(edited)) if args.against else ""))
     return 1 if ds.errors or event_errors else 0

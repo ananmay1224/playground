@@ -52,6 +52,16 @@ sole, via}`. `Atlas.countries()` groups these by country.
   a site with no location ("DRAM @ Samsung, plants unknown"). The map lists these in a
   tray and never puts them at headquarters, which would put the risk in the wrong
   place.
+- **A country total is drawn at its country's centre, marked as such.** A sector-level
+  site (`wheat@FR`) is where its output is: the whole country. The page puts it at
+  the centre of the largest piece of the country's outline (so France isn't pulled
+  toward French Guiana), draws a dashed ring around it, and names it "France (country
+  total)", never as a company. Only the page does this. `lat` and `lon` stay null in
+  the data, so `area` footprints (an earthquake's circle) never hit a country total:
+  its output has no point to test. Added 2026-12-01 with the bread and egg chains,
+  whose farm inputs are almost all country totals.
+- **A chain opens on the region it's in.** The map opens on East Asia when the chain
+  has plants there (laptops), and on the world otherwise (bread, eggs).
 - **Only known supply links are drawn.** A `supplies` edge links the supplier's sites
   for that material to the buyer's sites for every material that uses it. When the edge
   names companies, every plant pair is drawn dashed (`level: company`). No "possible"

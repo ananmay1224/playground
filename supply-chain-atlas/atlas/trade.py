@@ -18,6 +18,9 @@ import yaml
 from .load import DATA_DIR, Dataset
 
 TRADE_FLOWS = ("export",)
+# `world`: each reporter's exports to the world (<year>.yaml). `partners`: who exports
+# to whom (<year>-partners.yaml), read by the flows view (see docs/model/flows.md).
+TRADE_SCOPES = ("world", "partners")
 # Entrepôts: a large part of what they export was made elsewhere, and Comtrade
 # doesn't split it out for them (Hong Kong reports no re-export flow at all). Their
 # exports count as 0 at the low end of a share and in full at the high end.
@@ -47,6 +50,9 @@ class TradeRow:
     country: Optional[str] = None      # ISO alpha-2
     reporter: Optional[int] = None     # Comtrade code, for reporters with no ISO country
     released: Optional[str] = None     # when this reporter first published it
+    partner: Optional[str] = None      # partners scope: the importing country
+    weight: Optional[float] = None     # partners scope: net weight in kg, when reported
+    mirror: bool = False               # partners scope: taken from the importer's report
     notes: str = ""
 
 
@@ -56,6 +62,7 @@ class TradeRelease:
     period: str                        # a year
     source: str
     flow: str = "export"
+    scope: str = "world"
     unit: str = "USD"
     description: str = ""
     rows: List[TradeRow] = field(default_factory=list)
@@ -66,8 +73,9 @@ def _s(v):
     return None if v is None else str(v)
 
 
-def load_trade(ds: Dataset, data_dir: str = DATA_DIR):
-    """Returns ({hs: [releases, oldest first]}, errors)."""
+def load_trade(ds: Dataset, data_dir: str = DATA_DIR, scope: str = "world"):
+    """Returns ({hs: [releases of `scope`, oldest first]}, errors). Only that
+    scope's files are read and checked; `atlas validate` loads both."""
     out: Dict[str, List[TradeRelease]] = {}
     errors: List[str] = []
     root = os.path.join(data_dir, "trade")
@@ -81,6 +89,8 @@ def load_trade(ds: Dataset, data_dir: str = DATA_DIR):
             continue
         for fname in sorted(os.listdir(d)):
             if not fname.endswith(".yaml"):
+                continue
+            if fname.endswith("-partners.yaml") != (scope == "partners"):
                 continue
             where = "trade/{}/{}".format(hs, fname)
             with open(os.path.join(d, fname)) as f:
@@ -97,9 +107,12 @@ def load_trade(ds: Dataset, data_dir: str = DATA_DIR):
                     continue
                 rows.append(TradeRow(value=float(r.get("value", -1)), country=r.get("country"),
                                      reporter=r.get("reporter"), released=_s(r.get("released")),
-                                     notes=r.get("notes", "")))
+                                     partner=r.get("partner"),
+                                     weight=None if r.get("weight") is None else float(r["weight"]),
+                                     mirror=bool(r.get("mirror", False)), notes=r.get("notes", "")))
             rel = TradeRelease(hs=_s(raw.get("hs")), period=_s(raw.get("period")),
                                source=raw.get("source"), flow=raw.get("flow", "export"),
+                               scope=raw.get("scope", "world"),
                                unit=raw.get("unit", "USD"), description=raw.get("description", ""),
                                rows=rows, notes=raw.get("notes", ""))
             errors += check_release(rel, ds, where, hs, fname)
@@ -117,8 +130,11 @@ def check_release(rel: TradeRelease, ds: Dataset, where: str, folder: str, fname
         errs.append("{}: hs {} doesn't match its folder".format(where, rel.hs))
     if not re.fullmatch(r"\d{4}", rel.period or ""):
         errs.append("{}: period must be a year".format(where))
-    elif fname != rel.period + ".yaml":
-        errs.append("{}: file must be named after its period ({}.yaml)".format(where, rel.period))
+    elif rel.scope not in TRADE_SCOPES:
+        errs.append("{}: scope must be one of {}".format(where, ", ".join(TRADE_SCOPES)))
+    elif fname != rel.period + ("-partners" if rel.scope == "partners" else "") + ".yaml":
+        errs.append("{}: file must be named {}{}.yaml".format(
+            where, rel.period, "-partners" if rel.scope == "partners" else ""))
     if rel.source not in ds.sources:
         errs.append("{}: unknown source '{}'".format(where, rel.source))
     if rel.flow not in TRADE_FLOWS:
@@ -130,12 +146,24 @@ def check_release(rel: TradeRelease, ds: Dataset, where: str, folder: str, fname
         w = "{} rows[{}]".format(where, i)
         if (r.country is None) == (r.reporter is None):
             errs.append("{}: needs exactly one of country or reporter".format(w))
+        if rel.scope == "partners":
+            if r.country is None or r.partner is None:
+                errs.append("{}: a partners row needs country (exporter) and partner (importer)".format(w))
+            elif not _COUNTRY.fullmatch(str(r.partner)):
+                errs.append("{}: partner '{}' isn't an ISO alpha-2 code".format(w, r.partner))
+            elif r.partner == r.country:
+                errs.append("{}: a country can't export to itself".format(w))
+            if r.weight is not None and r.weight < 0:
+                errs.append("{}: weight must be non-negative".format(w))
+        elif r.partner is not None or r.weight is not None or r.mirror:
+            errs.append("{}: partner, weight and mirror are only for partners files".format(w))
         if r.country is not None:
             if not _COUNTRY.fullmatch(str(r.country)):
                 errs.append("{}: country '{}' isn't an ISO alpha-2 code".format(w, r.country))
-            if r.country in seen:
-                errs.append("{}: {} listed twice".format(w, r.country))
-            seen.add(r.country)
+            key = (r.country, r.partner)
+            if key in seen:
+                errs.append("{}: {} listed twice".format(w, " to ".join(k for k in key if k)))
+            seen.add(key)
         if r.value < 0:
             errs.append("{}: value must be a non-negative number".format(w))
         if r.released is not None and not _DATE.fullmatch(r.released):

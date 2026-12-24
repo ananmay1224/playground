@@ -1,0 +1,5 @@
+id: bakers-yeast
+name: Baker's yeast
+category: food
+hs_codes: ["210210"]  # active yeasts; also counts brewing and wine yeast, but baker's is most of it
+notes: Grown on beet or cane molasses. One of two leavening options for bread (alt_group leavening).

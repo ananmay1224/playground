@@ -1,0 +1,85 @@
+# UN Comtrade, exports to World, as reported by each exporter. Written by tools/comtrade.py.
+# released: when that reporter first published this year (as_of uses it).
+source: comtrade-exports-2022
+hs: "281410"
+period: "2022"
+flow: export
+unit: USD
+rows:
+  - {country: "TT", value: 3.684e+09, released: 2023-10-09}
+  - {country: "SA", value: 2.383e+09, released: 2024-12-15}
+  - {country: "ID", value: 1.714e+09, released: 2023-10-11}
+  - {country: "CA", value: 1.099e+09, released: 2023-02-19}
+  - {country: "NL", value: 6.34e+08, released: 2023-03-05}
+  - {country: "US", value: 6.272e+08, released: 2023-03-09}
+  - {country: "EG", value: 5.033e+08, released: 2023-03-24}
+  - {country: "IR", value: 4.173e+08, released: 2024-11-06}
+  - {country: "DE", value: 4.091e+08, released: 2023-02-20}
+  - {country: "MY", value: 3.481e+08, released: 2023-10-08}
+  - {country: "AU", value: 1.941e+08, released: 2023-02-17}
+  - {country: "CN", value: 1.754e+08, released: 2023-04-11}
+  - {country: "BE", value: 1.672e+08, released: 2023-04-06}
+  - {country: "FR", value: 1.37e+08, released: 2023-05-03}
+  - {country: "TR", value: 1.043e+08, released: 2023-02-07}
+  - {country: "BR", value: 1.013e+08, released: 2023-01-24}
+  - {country: "GB", value: 9.896e+07, released: 2023-03-03}
+  - {country: "OM", value: 8.091e+07, released: 2023-11-25}
+  - {country: "BG", value: 6.354e+07, released: 2023-04-06}
+  - {country: "PT", value: 5.946e+07, released: 2023-03-02}
+  - {country: "PL", value: 5.482e+07, released: 2023-02-18}
+  - {country: "ES", value: 5.048e+07, released: 2023-02-28}
+  - {country: "KR", value: 4.786e+07, released: 2023-08-03}
+  - {country: "CZ", value: 2.846e+07, released: 2023-02-17}
+  - {country: "HU", value: 2.207e+07, released: 2023-03-30}
+  - {country: "SK", value: 1.649e+07, released: 2023-04-01}
+  - {country: "CO", value: 1.645e+07, released: 2023-10-12}
+  - {country: "ZA", value: 1.492e+07, released: 2023-02-08}
+  - {country: "DK", value: 5.183e+06, released: 2023-02-22}
+  - {country: "CH", value: 3.811e+06, released: 2023-02-01}
+  - {country: "TW", value: 3.409e+06, released: 2023-10-10, notes: "reported as 'Other Asia, nes' (Comtrade 490)"}
+  - {country: "IN", value: 3.371e+06, released: 2023-05-09}
+  - {country: "HR", value: 2.796e+06, released: 2023-03-20}
+  - {country: "UA", value: 1.812e+06, released: 2023-03-09}
+  - {country: "JP", value: 1.463e+06, released: 2023-02-01}
+  - {country: "AE", value: 1.432e+06, released: 2023-09-19}
+  - {country: "UZ", value: 1.385e+06, released: 2023-02-01}
+  - {country: "SE", value: 1.243e+06, released: 2023-03-09}
+  - {country: "GT", value: 1.222e+06, released: 2023-03-10}
+  - {country: "MX", value: 1.211e+06, released: 2023-03-22}
+  - {country: "TH", value: 1.185e+06, released: 2023-10-13}
+  - {country: "KZ", value: 9.823e+05, released: 2023-05-29}
+  - {country: "CL", value: 8.629e+05, released: 2023-03-13}
+  - {country: "SG", value: 6.902e+05, released: 2023-06-07}
+  - {country: "LK", value: 5.351e+05, released: 2023-02-28}
+  - {country: "VN", value: 4.671e+05, released: 2023-11-12}
+  - {country: "GR", value: 4.127e+05, released: 2023-02-15}
+  - {country: "HK", value: 3.034e+05, released: 2023-03-14}
+  - {country: "SV", value: 2.766e+05, released: 2023-01-31}
+  - {country: "KE", value: 1.883e+05, released: 2023-10-08}
+  - {country: "RS", value: 1.537e+05, released: 2023-02-18}
+  - {country: "SI", value: 1.442e+05, released: 2023-04-01}
+  - {country: "IT", value: 1.419e+05, released: 2023-04-01}
+  - {country: "PK", value: 1.285e+05, released: 2023-10-11}
+  - {country: "LT", value: 1.02e+05, released: 2023-02-17}
+  - {country: "DO", value: 8.281e+04, released: 2023-04-24}
+  - {country: "DJ", value: 7.594e+04, released: 2024-10-03}
+  - {country: "LV", value: 7.037e+04, released: 2023-04-19}
+  - {country: "IE", value: 6.919e+04, released: 2023-03-05}
+  - {country: "JO", value: 6.389e+04, released: 2023-03-22}
+  - {country: "RO", value: 4.574e+04, released: 2023-04-15}
+  - {country: "GE", value: 3.661e+04, released: 2023-01-30}
+  - {country: "GH", value: 2.651e+04, released: 2024-04-16}
+  - {country: "TN", value: 1.101e+04, released: 2023-09-14}
+  - {country: "CI", value: 1.084e+04, released: 2023-10-04}
+  - {country: "HN", value: 8800, released: 2026-10-05}
+  - {country: "PE", value: 7375, released: 2023-10-09}
+  - {country: "NA", value: 5257, released: 2023-06-05}
+  - {country: "ZM", value: 4026, released: 2023-10-09}
+  - {country: "BN", value: 3021, released: 2023-05-09}
+  - {country: "MU", value: 1304, released: 2023-03-10}
+  - {country: "GA", value: 1176, released: 2024-10-04}
+  - {country: "NZ", value: 322.1, released: 2023-02-08}
+  - {country: "ZW", value: 202.4, released: 2023-08-01}
+  - {country: "LU", value: 43.16, released: 2023-03-09}
+  - {country: "DM", value: 40.37, released: 2024-09-30}
+  - {country: "FI", value: 10.53, released: 2023-03-08}

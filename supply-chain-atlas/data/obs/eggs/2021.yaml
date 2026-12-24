@@ -1,0 +1,24 @@
+# FAOSTAT crops and livestock production (QCL), 2021. Written by tools/faostat.py.
+# Countries in the top 12 in any year written, as sector-level sites. FAO prints tonnes; shares are
+# output / World total, so they're marked estimated. `flag` is FAO's: A official,
+# E estimated, I imputed, X from an international organisation.
+source: faostat-qcl-2025-12
+period: "2021"
+shares: {basis: volume, denominator: world hen egg production, estimated: true}
+output: {unit: t}
+market: {value: 8.77744e+07, unit: t}
+rows:
+  - {from: "eggs@CN", shares: 0.3340, output: 2.93158e+07, notes: "flag E"}
+  - {from: "eggs@IN", shares: 0.0812, output: 7.128e+06, notes: "flag E"}
+  - {from: "eggs@US", shares: 0.0756, output: 6.63945e+06, notes: "flag A"}
+  - {from: "eggs@ID", shares: 0.0629, output: 5.52469e+06, notes: "flag A"}
+  - {from: "eggs@BR", shares: 0.0376, output: 3.29811e+06, notes: "flag A"}
+  - {from: "eggs@MX", shares: 0.0347, output: 3.04691e+06, notes: "flag A"}
+  - {from: "eggs@JP", shares: 0.0293, output: 2.57426e+06, notes: "flag A"}
+  - {from: "eggs@RU", shares: 0.0284, output: 2.49638e+06, notes: "flag E"}
+  - {from: "eggs@TR", shares: 0.0137, output: 1.2061e+06, notes: "flag A"}
+  - {from: "eggs@CO", shares: 0.0116, output: 1.02174e+06, notes: "flag A"}
+  - {from: "eggs@PK", shares: 0.0114, output: 1.00025e+06, notes: "flag E"}
+  - {from: "eggs@DE", shares: 0.0112, output: 981200, notes: "flag A"}
+  - {from: "eggs@AR", shares: 0.0101, output: 885000, notes: "flag A"}
+  - {from: "eggs@MY", shares: 0.0093, output: 817731, notes: "flag A"}

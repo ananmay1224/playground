@@ -1,0 +1,26 @@
+# Ammonia: one sector-level site per country (USGS). Named producers (Yara, CF
+# Industries, Nutrien, ...) and their plants to add.
+# Output and shares are in data/obs/ammonia/.
+
+- {country: "AU", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "CA", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "CN", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "DE", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "DZ", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "EG", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "ID", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "IN", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "IR", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "MY", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "NG", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "NL", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "OM", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "PK", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "PL", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "QA", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "RU", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "SA", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "TT", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "US", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "UZ", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+- {country: "VN", sources: [usgs-mcs-2026-nitrogen], confidence: high}

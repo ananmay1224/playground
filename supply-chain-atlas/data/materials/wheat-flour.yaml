@@ -1,0 +1,4 @@
+id: wheat-flour
+name: Wheat flour
+category: food
+hs_codes: ["110100"]  # wheat or meslin flour
