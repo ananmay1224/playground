@@ -1,0 +1,7 @@
+id: coffee-beans
+name: Coffee beans (green)
+category: crop
+hs_codes: ["090111"]  # coffee, not roasted, not decaffeinated
+notes: >
+  Arabica and robusta, unroasted. Brazil, Vietnam and Colombia grow most of it, so a
+  frost or drought in one of them moves the world price.

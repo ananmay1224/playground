@@ -1,5 +1,7 @@
 id: micron
 name: Micron Technology
 hq_country: US
+listings:
+  - {ticker: MU, exchange: XNAS, currency: USD}
 notes: >
   US headquarters, but most memory output comes from fabs in Taiwan and Japan.

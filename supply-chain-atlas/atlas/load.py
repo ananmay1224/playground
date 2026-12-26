@@ -20,6 +20,7 @@ In YAML, edges use `from` / `to`; they become `src` / `dst` here.
 from __future__ import annotations
 
 import os
+import re
 from collections import defaultdict
 from dataclasses import dataclass, field, fields
 from statistics import median
@@ -30,7 +31,7 @@ import yaml
 from .periods import period_end, period_start, quarter_of, next_quarter, within
 from .model import (CADENCES, CONFIDENCE, DEPENDENCY_KINDS, EDGE_TYPES, ENVELOPE, NODE_KINDS,
                     REGION_TYPES, SHARE_BASES, SUPPLY_ENDS, Company, Country, Edge, Facility, Feed, Material,
-                    Node, Operator, Quantity, Region, Share, Site, Source, Transport)
+                    Listing, Node, Operator, Quantity, Region, Share, Site, Source, Transport)
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 SHARE_TOLERANCE = 0.01   # reported shares are rounded; allow a little over 100%
@@ -267,6 +268,13 @@ def _dates(raw, where):
             raw[k] = _s(raw[k])
 
 
+def _company_raw(raw, where):
+    _dates(raw, where)
+    raw["listings"] = [_build(Listing, {k: (_s(v) if k in ("valid_from", "valid_to", "ticker") else v)
+                                        for k, v in li.items()}, "{}.listings[{}]".format(where, i))
+                       for i, li in enumerate(raw.get("listings") or [])]
+
+
 # ---------------------------------------------------------------- load
 
 def load(data_dir=DATA_DIR) -> Dataset:
@@ -295,7 +303,7 @@ def load(data_dir=DATA_DIR) -> Dataset:
     _mapping_files(os.path.join(data_dir, "materials"), "material", Material, "materials", ds,
                    attempt, _numbers)
     _mapping_files(os.path.join(data_dir, "companies"), "company", Company, "companies", ds,
-                   attempt, _dates)
+                   attempt, _company_raw)
     _list_file(os.path.join(data_dir, "facilities.yaml"), "facility", Facility,
                "facilities.yaml", ds, attempt, _facility_raw)
 
@@ -539,6 +547,20 @@ def check(ds: Dataset):
         known_country(c.hq_country, "company '{}'".format(c.id))
         if c.parent_company and kind(c.parent_company) != "company":
             err("company '{}': parent_company '{}' isn't a known company".format(c.id, c.parent_company))
+        seen_listing = set()
+        for li in c.listings:
+            where = "company '{}': listing {}:{}".format(c.id, li.exchange, li.ticker)
+            if not re.fullmatch(r"[A-Z0-9]{4}", li.exchange or ""):
+                err("{}: exchange must be an ISO 10383 MIC like XNYS".format(where))
+            if li.currency and not re.fullmatch(r"[A-Z]{3}", li.currency):
+                err("{}: currency must be an ISO 4217 code".format(where))
+            if li.valid_from and li.valid_to and li.valid_from > li.valid_to:
+                err("{}: valid_from is after valid_to".format(where))
+            if (li.exchange, li.ticker) in seen_listing:
+                err("{}: listed twice".format(where))
+            seen_listing.add((li.exchange, li.ticker))
+        if c.listings and not any(li.primary for li in c.listings):
+            warn("company '{}': no listing is marked primary".format(c.id))
         for m in c.known_for:
             if kind(m) != "material":
                 err("company '{}': known_for '{}' isn't a known material".format(c.id, m))

@@ -1,0 +1,7 @@
+id: rusal
+name: Rusal
+hq_country: RU
+listings:
+  - {ticker: "0486", exchange: XHKG, currency: HKD, valid_from: 2010-01-27}
+notes: >
+  Russia's aluminium producer, Oleg Deripaska's group until 2019: Siberian smelters, alumina in Ireland, Ukraine and Guinea, bauxite in Guinea. Listed in Hong Kong since January 2010.

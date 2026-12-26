@@ -1,0 +1,8 @@
+id: vital-farms
+name: Vital Farms
+hq_country: US
+listings:
+  - {ticker: VITL, exchange: XNAS, currency: USD, valid_from: 2020-07-31}
+notes: >
+  Pasture-raised eggs from a network of family farms. Premium prices, set less by the
+  commodity egg market than Cal-Maine's.

@@ -1,0 +1,21 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: west-africa-cocoa-weather-2016
+name: Harmattan dryness cuts Ivorian mid-crop forecasts
+label: drought
+start: '2016-02-02'
+status: settled
+sources:
+- africanews-cocoa-weather-2016
+footprints:
+- kind: countries
+  countries:
+  - CI
+  materials:
+  - cocoa-beans
+claims:
+- text: A survey saw the smaller second harvest down 12%.
+  tier: 0
+  source: africanews-cocoa-weather-2016
+  quote: The West African country, which harvests two annual crops, will see production fall 12 percent in the smaller
+    second harvest, a Bloomberg survey says.
+notes: A share of the mid-crop, not of the year's output, so it's a claim, not capacity_loss.

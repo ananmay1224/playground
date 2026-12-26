@@ -1,0 +1,27 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: grasberg-force-majeure-2025
+name: Freeport declares force majeure at Grasberg and cuts guidance
+label: force majeure
+start: '2025-09-24'
+status: settled
+sources:
+- fcx-8k-2025-09-24
+footprints:
+- kind: entities
+  entities:
+  - grasberg
+claims:
+- text: The Grasberg Block Cave is about 70% of PTFI's forecast production through 2029.
+  tier: 0
+  source: fcx-8k-2025-09-24
+  quote: '{N4163160.1} 2 FUTURE PRODUCTION The GBC ore body represents 50% of PTFI’s estimated proven
+    and probable reserves as of December 31, 2024, and approximately 70% of PTFI’s previously forecast
+    copper and gold production through 2029.'
+- text: Third-quarter copper sales were cut about 4% below July estimates.
+  tier: 0
+  source: fcx-8k-2025-09-24
+  quote: THIRD QUARTER SALES GUIDANCE For the third quarter of 2025, FCX’s consolidated sales are expected
+    to be approximately 4% lower for copper and approximately 6% lower for gold than July 2025 estimates.
+notes: 'The second, larger piece of news about the same accident: the market learned how long Grasberg
+  would be impaired. Kept as its own event because the share-price reaction came on this day.'

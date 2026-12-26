@@ -1,0 +1,27 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: grasberg-strike-2011
+name: Strike at Grasberg (Indonesia)
+label: strike
+start: '2011-09-15'
+end: '2011-12-14'
+status: settled
+sources:
+- rnz-grasberg-strike-2011
+- fcx-8k-2011-09-21
+footprints:
+- kind: entities
+  entities:
+  - grasberg
+claims:
+- text: The union said production was paralysed.
+  tier: 0
+  source: rnz-grasberg-strike-2011
+  quote: Union leaders said production is paralysed at the Grasberg mine, which is run by Freeport-McMoran
+    of the United States.
+- text: Freeport said the strike limited mining, milling and shipping.
+  tier: 0
+  source: fcx-8k-2011-09-21
+  quote: The strike has limited mining, milling and concentrate shipping activities at PT-FI.
+notes: About 8,000 union workers struck for three months. No loss figure in the sources, so capacity loss
+  is left unknown.

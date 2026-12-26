@@ -1,0 +1,22 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: brazil-frost-2021
+name: Frost hits Brazil's arabica belt
+label: frost
+start: '2021-07-20'
+status: settled
+sources:
+- phys-brazil-frost-2021
+footprints:
+- kind: countries
+  countries:
+  - BR
+  materials:
+  - coffee-beans
+claims:
+- text: Frosts struck Minas Gerais, which grows 70% of Brazil's arabica.
+  tier: 0
+  source: phys-brazil-frost-2021
+  quote: That was followed by damaging frosts this week at key plantations in Minas Gerais—a southeastern inland
+    state that produces 70 percent of the nation's arabica beans.
+notes: The frost was on the morning of 20 July; the cited report is from the 25th, so its claim is visible from
+  then.

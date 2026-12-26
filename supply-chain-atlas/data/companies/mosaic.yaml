@@ -1,0 +1,7 @@
+id: mosaic
+name: The Mosaic Company
+hq_country: US
+listings:
+  - {ticker: MOS, exchange: XNYS, currency: USD}
+notes: >
+  Potash and phosphate fertiliser maker, formed in October 2004. Its potash mines are mostly in Saskatchewan (Esterhazy, Belle Plaine, Colonsay).

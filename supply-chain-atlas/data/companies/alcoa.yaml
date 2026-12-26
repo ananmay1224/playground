@@ -1,0 +1,7 @@
+id: alcoa
+name: Alcoa
+hq_country: US
+listings:
+  - {ticker: AA, exchange: XNYS, currency: USD, valid_from: 2016-11-01, notes: "Alcoa Corp, the upstream business split from Alcoa Inc on 1 November 2016; Alcoa Inc's history trades as Howmet (HWM)"}
+notes: >
+  Bauxite, alumina (Alcoa World Alumina, 60%) and smelters in the US, Canada, Spain, Norway, Iceland, Brazil and Australia.

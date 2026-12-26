@@ -1,3 +1,5 @@
 id: winbond
 name: Winbond Electronics
 hq_country: TW
+listings:
+  - {ticker: "2344", exchange: XTAI, currency: TWD}

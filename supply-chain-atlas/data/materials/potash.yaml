@@ -1,0 +1,8 @@
+id: potash
+name: Potash (potassium chloride)
+category: material
+hs_codes: ["310420"]  # potassium chloride
+notes: >
+  The main potassium fertiliser. Mined from a few deposits (Saskatchewan, the Urals,
+  Belarus, Germany and the Dead Sea), so a handful of countries and companies supply
+  most of the world. Shared by the wheat, maize and soybean chains.

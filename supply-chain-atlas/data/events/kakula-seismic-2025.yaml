@@ -1,0 +1,21 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: kakula-seismic-2025
+name: Seismic activity halts Kakula underground mine (Congo)
+label: mine accident
+start: '2025-05-20'
+status: settled
+sources:
+- mining-technology-kakula-2025
+footprints:
+- kind: entities
+  entities:
+  - kamoa-kakula
+claims:
+- text: Kamoa Copper halted underground operations at Kakula on 18 May.
+  tier: 0
+  source: mining-technology-kakula-2025
+  quote: Seismic disturbances in the eastern section of the Kakula mine prompted the management team of
+    Kamoa Copper to halt underground operations on 18 May.
+notes: Announced 20 May 2025. Kamoa's mine and stockpiles kept the concentrators running at reduced rates,
+  so the loss is partial and unquantified.

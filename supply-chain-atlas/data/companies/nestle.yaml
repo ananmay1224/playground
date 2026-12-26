@@ -1,0 +1,7 @@
+id: nestle
+name: Nestlé
+hq_country: CH
+listings:
+  - {ticker: NESN, exchange: XSWX, currency: CHF}
+notes: >
+  World's largest food company: Nescafé and Nespresso coffee, and chocolate (KitKat). A buyer of coffee and cocoa.

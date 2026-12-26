@@ -1,0 +1,31 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: rusal-sanctions-2018
+name: US sanctions on Rusal
+label: sanctions
+start: '2018-04-06'
+end: '2019-01-27'
+status: settled
+sources:
+- treasury-sm0338-2018
+- reuters-rusal-shares-2018
+footprints:
+- kind: entities
+  entities:
+  - rusal
+claims:
+- text: OFAC designated seven oligarchs and 12 companies they own or control, Rusal among them.
+  tier: 0
+  source: treasury-sm0338-2018
+  quote: Department of the Treasury’s Office of Foreign Assets Control (OFAC), in consultation with the
+    Department of State, today designated seven Russian oligarchs and 12 companies they own or control,
+    17 senior Russian government officials, and a state-owned Russian
+- text: Rusal's Hong Kong shares fell as much as 41.8% on the first trading day.
+  tier: 0
+  source: reuters-rusal-shares-2018
+  quote: HONG KONG (Reuters) - Shares of Russian aluminium giant United Company Rusal Plc plunged as much
+    as 41.8 percent on Monday as investors bailed on the stock after it was included in a new list of
+    U.S.
+notes: 'Announced on Friday 6 April 2018 (US time); Rusal''s first trading day after was Monday 9 April
+  in Hong Kong. Not a capacity loss: Rusal kept smelting, but buyers and the LME stopped taking its metal
+  for a time. Lifted in January 2019.'

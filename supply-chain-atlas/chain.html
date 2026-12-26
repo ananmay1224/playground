@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply Chain Atlas: supply chain</title>
+<meta name="description" content="One product's supply chain: its inputs, who makes them, and how concentrated each step is, over time.">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topnav">
+    <a class="brand" href="index.html">Supply Chain Atlas</a>
+    <nav id="topnav-links" aria-label="Pages"></nav>
+  </header>
+  <header>
+    <h1 id="chain-title">Supply chain</h1>
+    <p>Inputs on the left feed products on the right. Each box shows how concentrated that step is;
+      click one for its producers, history and sources. The time bar replays any quarter, either as it
+      was or as it was known then.</p>
+  </header>
+
+  <div class="controls">
+    <label>Trace <select id="root"></select></label>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="card timebar" id="timebar">
+    <div class="tabs" role="group" aria-label="Which numbers to show">
+      <button class="tab" type="button" id="mode-true" aria-selected="true">What was true</button>
+      <button class="tab" type="button" id="mode-known" aria-selected="false">What we knew then</button>
+    </div>
+    <button class="chip" type="button" id="tb-play" aria-label="Play through the quarters">Play</button>
+    <input type="range" id="tb-q" min="0" max="0" step="1" aria-label="Quarter">
+    <span class="q" id="tb-label" aria-live="polite"></span>
+    <p class="hint" id="tb-hint"></p>
+  </div>
+
+  <section class="card" id="graph-card">
+    <div class="graph-scroll" id="graph-scroll"><svg id="graph" role="img" aria-label="Supply graph"></svg></div>
+    <p class="hint">Click a box for details. * share is for a broader parent product.</p>
+  </section>
+
+  <div class="below">
+    <aside class="card" id="panel" aria-live="polite"></aside>
+    <section class="card">
+      <h2 id="exp-title">Companies this product depends on</h2>
+      <p class="sub">Each company's largest share of any input, anywhere upstream. Hover to see where it shows up.</p>
+      <div id="exposure" style="margin-top:12px"></div>
+    </section>
+  </div>
+
+  <footer>Data and sources: <code>data/</code> in this project. Shares are only compared when
+    they're measured the same way. "Via parent" means the share is for a broader product.</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script src="web/data.js"></script>
+<script src="web/common.js"></script>
+<script src="web/page-chain.js"></script>
+</body>
+</html>

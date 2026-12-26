@@ -1,0 +1,23 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: point-henry-closure-2014
+name: Alcoa to close Point Henry smelter (Australia)
+label: plant closure
+start: '2014-02-18'
+status: settled
+sources:
+- alcoa-point-henry-2014
+footprints:
+- kind: entities
+  entities:
+  - point-henry-smelter
+  capacity_loss:
+    low: 1.0
+    high: 1.0
+    tier: 0
+    source: alcoa-point-henry-2014
+    quote: 'Alcoa (NYSE: AA) today announced it will permanently close its Point'
+    notes: The release breaks the sentence across lines; it continues 'Henry aluminum smelter and two
+      rolling mills in Australia.'
+notes: Announced after the US close on 17 February 2014 (18 February in Australia). Alcoa Inc's shares
+  then trade as Howmet; the atlas's Alcoa listing starts in November 2016.

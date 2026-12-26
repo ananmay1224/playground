@@ -1,0 +1,5 @@
+# Cocoa products (liquor, butter, powder): named grinders. No shares yet. Cargill and
+# Olam (ofi) grind a lot too but aren't listed in a form we can price.
+
+- {company: barry-callebaut, country: CH, sources: [wikipedia-barry-callebaut-2008], confidence: high,
+   notes: "\"the world's leading manufacturer of high-quality cocoa and chocolate – from the cocoa bean to the finished product\""}

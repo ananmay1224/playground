@@ -1,3 +1,5 @@
 id: intel
 name: Intel
 hq_country: US
+listings:
+  - {ticker: INTC, exchange: XNAS, currency: USD}

@@ -1,3 +1,5 @@
 id: nexchip
 name: Nexchip
 hq_country: CN
+listings:
+  - {ticker: "688249", exchange: XSHG, currency: CNY, valid_from: 2023-05-05}

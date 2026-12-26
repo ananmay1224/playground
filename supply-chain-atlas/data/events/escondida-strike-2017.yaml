@@ -1,0 +1,27 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: escondida-strike-2017
+name: Strike at Escondida (Chile)
+label: strike
+start: '2017-02-09'
+end: '2017-03-24'
+status: settled
+sources:
+- reuters-escondida-strike-2017
+- cnbc-escondida-strike-2017
+footprints:
+- kind: entities
+  entities:
+  - escondida
+claims:
+- text: Workers at the world's largest copper mine walked off the job.
+  tier: 0
+  source: reuters-escondida-strike-2017
+  quote: Feb 9 (Reuters) - Workers at BHPBilliton's Escondida copper mine in Chile, theworld's largest,
+    walked off the job on Thursday
+- text: Escondida produced about 5% of the world's copper in 2016.
+  tier: 0
+  source: cnbc-escondida-strike-2017
+  quote: The mine produced about 5 percent of the world's copper in 2016.
+notes: A 43-day strike; BHP declared force majeure on 10 February. Escondida's share isn't entered as
+  an observation yet, so the loss stays unknown.

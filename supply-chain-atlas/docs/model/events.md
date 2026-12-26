@@ -33,6 +33,19 @@ can't shape its impact.
 | `claims` | `Claim`s: sourced statements that aren't numbers on a footprint |
 | `out_of_model` | `OutOfModel` entries: things it hits that the atlas has no node for (`name`, `why`) |
 | `notes` | free text |
+| `drafted` | a `Drafted` block when ingestion wrote the file, else absent. See below |
+
+### Drafts and `Drafted`
+
+Ingestion ([ingestion](ingestion.md)) writes drafts to `data/events/drafts/<id>.yaml`
+in the same schema, plus a `drafted` block (`Drafted`: `by`, `at`, `model`, `items`,
+`sources`, `checks`, `reviewed`). `load_drafts` loads them with the same checks, and
+also counts the draft's own `drafted.sources` as known sources. `load_events` leaves
+drafts out unless called with `drafts=True` (`atlas events --drafts`, `atlas impact
+<id> --drafts`). `atlas review --accept` moves a draft here, its sources into
+`sources.yaml`, and sets `reviewed`. An accepted event keeps `drafted` as a record of
+where it came from. `parse_event` parses one mapping without the reference checks,
+which `check_event` (with optional `extra_sources`) then runs.
 
 ### `Footprint`
 
@@ -113,7 +126,7 @@ It returns a dict:
   computed, never stored" (see the [index](../README.md)). An LLM may later *write*
   event files (ingestion), but impact never calls a model. Ingestion must run as
   its own call that never sees computed impacts, so a model's beliefs can't loop
-  back into the facts.
+  back into the facts. That's built: see [ingestion](ingestion.md).
 - **Evidence tiers instead of an LLM temperature.** Temperature changes randomness,
   not how far a model reasons, and current Claude models reject it. A tier on every
   number says why it's there, and `--max-tier` filters what's shown. Files may only
@@ -156,6 +169,33 @@ It returns a dict:
 - **Country footprints don't need `places.yaml`.** They match ISO codes against
   `facility.country`. Ports and straits will need place nodes.
 
+## On the web pages
+
+`export.py` writes two things from events into `web/data.js`:
+
+- **`news`**, for the landing page (`index.html`): every event, newest `start` first,
+  with its sources, a one-line summary (`notes`, else the first claim) and a short
+  impact summary (the top three materials hit and their share of world supply lost,
+  from everything published so far). `reviewed: true` for files in `data/events/`.
+  Drafts from news ingestion will come through with `reviewed: false` and get an
+  "Unreviewed draft" badge; the hook is the `drafts = []` line in `events_export`.
+- **`events`**, for the backtest page (`backtest.html`): `impact()` run once per
+  cut-off, with `Atlas(ds, as_of=cut-off)`. Cut-offs are the event's start and 30, 90
+  and 365 days after (`CUTOFF_DAYS`, skipped once they pass the newest source), plus
+  everything published so far. `same_as_previous` marks a cut-off that gives the same
+  answer as the one before, so the page can show when new evidence arrived.
+
+Decisions:
+
+- **Fixed cut-offs, not any date.** The page does no analysis, so it can only show
+  results export computed. A handful of cut-offs per event keeps `data.js` small and
+  still shows how the answer moved as sources came out (Hualien: up to 57.9% of
+  leading-edge wafers on the day, 18.7% once TSMC reported recovery the next day).
+- **The per-footprint `from` lists are dropped** from exported ranges. The page shows
+  the combined range and its tier; `atlas impact --json` still has the detail.
+- **`atlas export` refuses to run while any event has errors**, because the page would
+  silently leave that event out.
+
 ## Validation
 
 `load_events` (run by `python -m atlas validate`, `atlas events`, `atlas impact`,
@@ -170,17 +210,26 @@ and `tests/test_events.py`) rejects:
 - `share_of_world` without exactly one material
 - a range with `low` above `high`, or outside its bounds (`RANGE_FIELDS`)
 - tier 1 or 2 in a file; tier 0 without `source` and `quote`; tier 3 without `reason`
+- a `drafted` block outside `drafts/` without `reviewed`, or still holding `sources`;
+  a draft without `drafted`, or already `reviewed` (see [ingestion](ingestion.md))
 
-It can't yet check that a quote really appears on its source page (#3).
+For drafts written by a model, ingestion checks that every tier-0 quote appears in
+the article before writing the file. The loader can't check quotes in hand-written
+files, since it doesn't fetch sources.
 
 ## Open questions
+
+- **Day 0 timing.** Some events cite sources dated after day 0, and some news leaked
+  before it (Cobre Panamá). (#63)
+- **Capacity loss for strikes and accidents.** Six metals events have no sourced loss
+  figure. (#64)
 
 - **Sanctions and trade flows.** The `flows` footprint isn't built. (#17)
 - **Phased recovery.** One loss level per footprint can't show "down for hours, then 30% down for two days". (#19)
 - **Time until felt.** Buffers come from 10-K inventory days (whole company, not per input), and lead times and shipment intervals are unsourced estimates. (#20)
 - **Recovery base rates.** With no stated duration, recovery is unknown; past events should supply a range. (#21)
-- **Showing events.** Not in `export.py` or `index.html` yet. (#22)
+- **Events on the map.** The news list and backtest page show events, but there's no map overlay or time scrubber yet. (#22)
 - **Ports and straits.** The `places` footprint waits on place nodes and routes. (#12)
 - **Reasoned numbers under `as_of`.** Tier-3 ranges have no source date, so backtests always see them. (#6)
-- **Quote checks and review.** (#3)
+- **Quote checks for hand-written events.** Only drafted events get their quotes checked against the source text. (#56)
 - **Unsplit plant shares** make ranges wide (Hualien: leading-edge wafers 0–18.7% lost, all of it unplaced TSMC share). (#15)

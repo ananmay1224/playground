@@ -1,4 +1,6 @@
 id: db-hitek
 name: DB HiTek
 hq_country: KR
+listings:
+  - {ticker: "000990", exchange: XKRX, currency: KRW}
 aliases: [Dongbu HiTek]

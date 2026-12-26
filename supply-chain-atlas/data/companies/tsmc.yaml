@@ -1,3 +1,6 @@
 id: tsmc
 name: TSMC
 hq_country: TW
+listings:
+  - {ticker: "2330", exchange: XTAI, currency: TWD}
+  - {ticker: TSM, exchange: XNYS, currency: USD, primary: false, notes: ADR}

@@ -9,12 +9,22 @@
                                and its share of world exports for each material's HS code
   trade <material>             top exporting countries of the material's HS code (UN Comtrade)
   export                       regenerate web/data.js for index.html
-  events                       list shock events in data/events/ and check them
+  events [--drafts]            list shock events in data/events/ and check them
+  review [--accept ID | --reject ID]
+                               drafts ingestion wrote (data/events/drafts/): list, accept or reject
   assemble <material> [--depth N] [--min-share X] [--country CC] [--region R]
            [--include utility|depends_on] [--json]
                                build one supply chain from the store, with a coverage report
-  impact <event> [--max-tier N] [--json]
+  impact <event> [--max-tier N] [--json] [--drafts]
                                what an event hits, how much, and for how long
+  links [--company ID] [--all] [--json] [--write]
+                               does each listed company's share price move with the prices
+                               the graph says it sells (+) or buys (-)? Needs
+                               `tools/prices.py shares` first; --write saves web/backtest.js
+  scenario <series> <move%> | --company ID
+                               what if a price moves: which listed companies are exposed,
+                               which way, through what, and the share move the backtest
+                               loadings imply (see docs/model/scenarios.md)
   ... --as-of YYYY-MM-DD       view the data as it was known on that date
 """
 import argparse
@@ -29,12 +39,16 @@ def _pct(x):
 
 
 def cmd_validate(ds, args):
-    from .events import load_events
+    from .events import load_drafts, load_events
     from .trade import load_trade
     events, event_errors = load_events(ds)
+    drafts, draft_errors = load_drafts(ds)
+    event_errors += draft_errors
     trade, trade_errors = load_trade(ds)
     partners, partner_errors = load_trade(ds, scope="partners")
-    event_errors = event_errors + trade_errors + partner_errors
+    from .prices import load_series
+    _, price_errors = load_series(ds)
+    event_errors = event_errors + trade_errors + partner_errors + price_errors
     for w in ds.warnings:
         print("warning:", w)
     for e in ds.errors + event_errors:
@@ -48,9 +62,10 @@ def cmd_validate(ds, args):
         if edited:
             print("Numbers are added, not edited. If a source revised them, restore these and add "
                   "a new release file with the newer source. If they were typos, that's fine.")
-    print("{} nodes, {} edges, {} sources, {} release files, {} trade files, {} events: {} errors, {} warnings{}".format(
+    print("{} nodes, {} edges, {} sources, {} release files, {} trade files, {} events{}: {} errors, {} warnings{}".format(
         len(ds.nodes), len(ds.edges), len(ds.sources), len(ds.obs_files),
         sum(len(v) for v in trade.values()) + sum(len(v) for v in partners.values()), len(events),
+        " (+{} drafts)".format(len(drafts)) if drafts else "",
         len(ds.errors) + len(event_errors),
         len(ds.warnings), ", {} edited numbers".format(len(edited)) if args.against else ""))
     return 1 if ds.errors or event_errors else 0
@@ -190,16 +205,23 @@ def cmd_trade(ds, args):
 
 
 def cmd_export(ds, _):
+    from .events import load_events
     from .export import DATA_JS, write
+    _, errors = load_events(ds)
+    if errors:   # export would leave events out of the page; fix them first
+        print("events have {} errors; run `python -m atlas events`".format(len(errors)))
+        return 1
     print(("wrote " if write(ds) else "up to date: ") + DATA_JS)
     return 0
 
 
-def cmd_events(ds, _):
+def cmd_events(ds, args):
     from .events import load_events
-    events, errors = load_events(ds)
+    events, errors = load_events(ds, drafts=args.drafts)
     for ev in sorted(events.values(), key=lambda e: e.start):
-        print("{}  {:<28} {:<10} {}".format(ev.start, ev.id, ev.status, ev.name))
+        draft = ev.drafted is not None and not ev.drafted.reviewed
+        print("{}  {:<28} {:<10} {}{}".format(ev.start, ev.id, "draft" if draft else ev.status, ev.name,
+                                            "" if draft or not ev.drafted else "  (drafted by {})".format(ev.drafted.by)))
     for e in errors:
         print("error:  ", e)
     return 1 if errors else 0
@@ -209,12 +231,13 @@ def cmd_impact(ds, args):
     import json
     from .events import load_events
     from .impact import impact, report
-    events, errors = load_events(ds)
+    events, errors = load_events(ds, drafts=args.drafts)
     if errors:
         print("events have {} errors; run `python -m atlas events`".format(len(errors)))
         return 1
     if args.event not in events:
-        print("unknown event '{}' (see `python -m atlas events`)".format(args.event))
+        print("unknown event '{}' (see `python -m atlas events`{})".format(
+            args.event, "" if args.drafts else "; drafts need --drafts"))
         return 1
     from .trade import load_trade
     trade, trade_errors = load_trade(ds)
@@ -223,6 +246,24 @@ def cmd_impact(ds, args):
         return 1
     r = impact(events[args.event], Atlas(ds, args.as_of), args.max_tier, trade)
     print(json.dumps(r, indent=1) if args.json else report(r))
+    return 0
+
+
+def cmd_review(ds, args):
+    from .review import accept, reject, summary
+    try:
+        if args.accept:
+            lines = accept(ds, args.accept)
+        elif args.reject:
+            lines = reject(ds, args.reject)
+        else:
+            lines = summary(ds) or ["no drafts in data/events/drafts/"]
+    except ValueError as e:
+        print(e)
+        return 1
+    print("\n\n".join(lines) if not (args.accept or args.reject) else "\n".join(lines))
+    if args.accept:
+        print("Run `python -m atlas validate` and `python -m atlas impact {}` before committing.".format(args.accept))
     return 0
 
 
@@ -245,6 +286,113 @@ def cmd_assemble(ds, args):
         print(e)
         return 1
     print(json.dumps(to_dict(chain), indent=1) if args.json else report(atlas, chain))
+    return 0
+
+
+def cmd_links(ds, args):
+    import json
+    import os
+    from . import backtest as bt
+    from .prices import load_series
+    series, errors = load_series(ds)
+    if errors:
+        print("\n".join(errors))
+        return 1
+    # Structure as recorded today, over the whole test window: see docs/model/backtests.md.
+    preds = bt.predict_links(ds, Atlas(ds), series)
+    if args.company:
+        preds = [p for p in preds if p.company in args.company]
+    results, missing = bt.test_links(ds, preds, series)
+    summary = bt.score(results)
+    if missing:
+        print("no local prices for {}: run `.venv/bin/python tools/prices.py shares`".format(", ".join(missing)))
+    if args.write:
+        out = bt.page_payload(ds, Atlas(ds), series, results, summary)
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web", "backtest.js")
+        with open(path, "w") as f:
+            f.write("// Generated by `python -m atlas links --write`. Statistics only: the share prices\n"
+                    "// they come from stay in tools/.cache/ (see docs/model/prices.md). Commodity\n"
+                    "// prices are included: they're CC BY 4.0 (World Bank) or public domain (BLS).\n"
+                    "window.ATLAS_BACKTEST = " + json.dumps(out, separators=(",", ":")) + ";\n")
+        print("wrote web/backtest.js")
+    if args.json:
+        print(json.dumps({"summary": summary, "results": bt.to_json(results)}, indent=1))
+        return 0
+    shown = [r for r in results if args.all or r.prediction.sign != 0]
+    shown.sort(key=lambda r: (r.prediction.sign == 0, r.prediction.company, r.prediction.series))
+    print("{:22} {:22} {:>5} {:6} {:>8} {:>6} {:>4}  {}".format(
+        "company", "price", "pred", "role", "loading", "t", "n", "verdict"))
+    for r in shown:
+        p = r.prediction
+        print("{:22} {:22} {:>5} {:6} {:>8} {:>6} {:>4}  {}{}".format(
+            p.company, p.series, {1: "+", -1: "-", 0: "0"}[p.sign], p.role or "-",
+            "" if r.loading is None else "{:+.3f}".format(r.loading), "" if r.t is None else "{:+.1f}".format(r.t),
+            r.n or "", r.verdict, "  via " + " > ".join(p.via) if p.depth else ""))
+    s = summary
+    print("\n{} predicted links: {} confirmed, {} contradicted, {} unclear (|t| < {}).".format(
+        s["predicted"], s["confirmed"], s["contradicted"], s["unclear"], s["t_cutoff"]))
+    print("Sign right in {} of {} (p = {} against a coin flip); 'always +' gets {} of {}.".format(
+        s["agree"], s["predicted"], s["agree_p"], s["naive_agree"], s["predicted"]))
+    if s["placebos"]:
+        print("Placebos (no link in the graph): {} of {} look significant ({:.0%}; about 5% is noise).".format(
+            s["spurious"], s["placebos"], s["spurious_rate"]))
+    return 0
+
+
+def _links_now(ds):
+    """Link results as `links` measures them, for commands built on top of them."""
+    from . import backtest as bt
+    from .prices import load_series
+    series, errors = load_series(ds)
+    if errors:
+        print("\n".join(errors))
+        return None, None
+    results, missing = bt.test_links(ds, bt.predict_links(ds, Atlas(ds), series), series)
+    if missing:
+        print("no local prices for {}: run `.venv/bin/python tools/prices.py shares`".format(", ".join(missing)))
+    return series, results
+
+
+def cmd_scenario(ds, args):
+    import json
+    from . import scenarios as sc
+    series, results = _links_now(ds)
+    if series is None:
+        return 1
+    exps = sc.exposures(ds, results)
+    if args.company:
+        rows = [sc.to_dict(e) for e in exps if e.company == args.company]
+        if not rows:
+            print("no exposures for '{}'".format(args.company))
+            return 1
+        if args.json:
+            print(json.dumps(rows, indent=1))
+            return 0
+        print("{} per +10% move in each price ({}):".format(args.company, sc.SCENARIO_RULE))
+        for d in sorted(rows, key=lambda d: (d["basis"], d["series"])):
+            m = sc.share_move(d["loading"], 0.10)
+            print("  {:24} {:12} {:>7}  {}{}".format(
+                d["series"], d["basis"], "" if m is None else "{:+.1%}".format(m), d["role"] or "-",
+                "  via " + " > ".join(d["via"]) if d["via"] else ""))
+        return 0
+    if not args.series or args.move is None:
+        print("usage: atlas scenario <series> <move%>, or --company ID. Series: " + ", ".join(sorted(series)))
+        return 1
+    if args.series not in series:
+        print("unknown series '{}'. Series: {}".format(args.series, ", ".join(sorted(series))))
+        return 1
+    move = float(args.move.rstrip("%")) / 100
+    rows = sc.run(exps, args.series, move)
+    if args.json:
+        print(json.dumps(rows, indent=1))
+        return 0
+    print("If {} moves {:+.0%} ({}): share moves beyond the market, over that month and the next".format(
+        series[args.series].name, move, sc.SCENARIO_RULE))
+    for d in rows:
+        rng = "" if d["range"] is None else "[{:+.1%} .. {:+.1%}]".format(*d["range"])
+        print("  {:22} {:12} {:>7} {:20} {:6} {}".format(
+            d["company"], d["basis"], "" if d["move"] is None else "{:+.1%}".format(d["move"]), rng,
+            d["role"] or "-", d["verdict"]))
     return 0
 
 
@@ -274,12 +422,28 @@ def main(argv=None):
     a.add_argument("--include", action="append", default=[], choices=["utility", "depends_on"],
                    help="add what's left out by default (repeatable)")
     a.add_argument("--json", action="store_true")
-    sub.add_parser("events")
+    ev = sub.add_parser("events")
+    ev.add_argument("--drafts", action="store_true", help="include unreviewed drafts")
+    rv = sub.add_parser("review")
+    g = rv.add_mutually_exclusive_group()
+    g.add_argument("--accept", metavar="ID", help="move a draft into data/events/")
+    g.add_argument("--reject", metavar="ID", help="delete a draft")
     im = sub.add_parser("impact")
     im.add_argument("event")
     im.add_argument("--max-tier", type=int, default=3, choices=[0, 1, 2, 3],
                     help="hide evidence above this tier (0 reported .. 3 reasoned)")
     im.add_argument("--json", action="store_true")
+    im.add_argument("--drafts", action="store_true", help="also look up unreviewed drafts")
+    lk = sub.add_parser("links")
+    lk.add_argument("--company", action="append", default=[], help="only this company (repeatable)")
+    lk.add_argument("--all", action="store_true", help="also list placebo pairs (no predicted link)")
+    lk.add_argument("--json", action="store_true")
+    lk.add_argument("--write", action="store_true", help="save the results for backtest.html")
+    sc = sub.add_parser("scenario")
+    sc.add_argument("series", nargs="?", help="a price series id, e.g. wb-copper")
+    sc.add_argument("move", nargs="?", help="the price move in percent, e.g. 20 or -15")
+    sc.add_argument("--company", help="instead: every price this company is exposed to")
+    sc.add_argument("--json", action="store_true")
     for s in (t, r, c, tr, im, a):
         s.add_argument("--as-of")
     args = p.parse_args(argv)
@@ -293,7 +457,8 @@ def main(argv=None):
         return 1
     return {"validate": cmd_validate, "due": cmd_due, "tree": cmd_tree, "risk": cmd_risk, "country": cmd_country,
             "export": cmd_export, "events": cmd_events, "impact": cmd_impact, "trade": cmd_trade,
-            "assemble": cmd_assemble}[args.cmd](ds, args)
+            "assemble": cmd_assemble, "links": cmd_links, "review": cmd_review,
+            "scenario": cmd_scenario}[args.cmd](ds, args)
 
 
 if __name__ == "__main__":

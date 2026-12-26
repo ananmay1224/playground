@@ -1,0 +1,7 @@
+id: first-quantum
+name: First Quantum Minerals
+hq_country: CA
+listings:
+  - {ticker: FM, exchange: XTSE, currency: CAD}
+notes: >
+  Cobre Panama (90%) and Kansanshi and Sentinel in Zambia.

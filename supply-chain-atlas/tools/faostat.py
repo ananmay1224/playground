@@ -35,6 +35,8 @@ ITEMS = {
     "maize": ("56", "world maize production"),
     "soybeans": ("236", "world soybean production"),
     "eggs": ("1062", "world hen egg production"),
+    "coffee-beans": ("656", "world green coffee production"),
+    "cocoa-beans": ("661", "world cocoa bean production"),
 }
 PRODUCTION = "5510"   # element code: Production, tonnes
 WORLD = "5000"
@@ -50,6 +52,9 @@ ISO = {
     "169": "PY", "19": "BO", "234": "UY", "110": "JP", "16": "BD", "44": "CO",
     "106": "IT", "203": "ES", "183": "RO", "97": "HU", "171": "PH", "237": "VN",
     "216": "TH", "117": "KR", "150": "NL", "131": "MY",
+    "107": "CI", "81": "GH", "32": "CM", "58": "EC", "95": "HN", "226": "UG", "170": "PE",
+    "89": "GT", "157": "NI", "120": "LA", "56": "DO", "168": "PG", "197": "SL", "217": "TG",
+    "48": "CR", "236": "VE", "123": "LR", "29": "BI", "184": "RW", "215": "TZ", "114": "KE", "37": "CF", "90": "GN", "250": "CD",
 }
 SKIP = {"351"}
 

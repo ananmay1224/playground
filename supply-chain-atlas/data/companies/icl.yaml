@@ -1,0 +1,8 @@
+id: icl
+name: ICL Group
+hq_country: IL
+listings:
+  - {ticker: ICL, exchange: XTAE, currency: ILS}
+  - {ticker: ICL, exchange: XNYS, currency: USD, primary: false}
+notes: >
+  Israel Chemicals: potash from the Dead Sea (Dead Sea Works), and mines in Spain and the UK.

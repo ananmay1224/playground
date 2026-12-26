@@ -145,15 +145,15 @@ class TestAssemble(unittest.TestCase):
         self.assertIn("no inputs recorded", c.coverage["neon-gas"]["gaps"])
 
     def test_real_food_chains_share_ammonia(self):
-        """Bread and eggs share no material with laptops, and share ammonia (fertiliser
-        for wheat and maize) with each other: one store, two chains."""
+        """Bread and eggs share no material with laptops, and share the fertilisers
+        (ammonia and potash, for wheat and maize) with each other: one store, two chains."""
         from atlas.load import load
         atlas = Atlas(load())
         bread, eggs = assemble(atlas, "bread"), assemble(atlas, "eggs")
         laptop = set(assemble(atlas, "laptop").materials)
         self.assertFalse(laptop & set(bread.materials))
         self.assertFalse(laptop & set(eggs.materials))
-        self.assertEqual(set(bread.materials) & set(eggs.materials), {"ammonia", "natural-gas"})
+        self.assertEqual(set(bread.materials) & set(eggs.materials), {"ammonia", "natural-gas", "potash"})
         self.assertEqual(bread.other_demand["ammonia"]["uses"], ["maize"])
         self.assertEqual(bread.materials["bakers-yeast"].alt_group, "leavening")
         self.assertNotIn("water", bread.materials)   # a utility, left out by default

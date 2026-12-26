@@ -1,0 +1,22 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: vietnam-drought-2024
+name: Drought in Vietnam's robusta belt
+label: drought
+start: '2024-04-26'
+status: settled
+sources:
+- asiae-vietnam-coffee-2024
+footprints:
+- kind: countries
+  countries:
+  - VN
+  materials:
+  - coffee-beans
+claims:
+- text: Drought in Vietnam, the second-largest producer, was pushing coffee prices up.
+  tier: 0
+  source: asiae-vietnam-coffee-2024
+  quote: As drought continues in Vietnam, the world's second-largest coffee producer, coffee bean prices are expected
+    to surge for the time being.
+notes: A drought that built from March; 26 April is the date of the Bloomberg report the source cites, with robusta
+  near a 16-year high.

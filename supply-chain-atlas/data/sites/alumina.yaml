@@ -1,0 +1,12 @@
+# Alumina: refineries, then companies. No shares yet.
+
+- {facility: san-ciprian, sources: [wikipedia-san-ciprian-2014-02], confidence: med}
+- {facility: alunorte, sources: [hydro-semas-2018], confidence: med}
+- {facility: gove, sources: [wikipedia-gove-2009-12], confidence: med, valid_to: 2014-06}
+- {facility: aughinish, sources: [wikipedia-aughinish-2018-01, wikipedia-aughinish-2026-03], confidence: med}
+- {company: rio-tinto, sources: [wikipedia-rio-tinto-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: alcoa, sources: [wikipedia-alcoa-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: norsk-hydro, sources: [wikipedia-norsk-hydro-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: rusal, country: RU, sources: [wikipedia-rusal-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: south32, sources: [wikipedia-south32-2015-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: chalco, country: CN, sources: [wikipedia-chalco-2008-04], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}

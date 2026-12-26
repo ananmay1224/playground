@@ -24,3 +24,16 @@
 - {country: "US", sources: [usgs-mcs-2026-nitrogen], confidence: high}
 - {country: "UZ", sources: [usgs-mcs-2026-nitrogen], confidence: high}
 - {country: "VN", sources: [usgs-mcs-2026-nitrogen], confidence: high}
+
+# Named producers' plants (facilities.yaml). No shares yet: the USGS country totals
+# above already count their output.
+- {facility: cf-donaldsonville, sources: [cf-industries-10k-2025, wikipedia-cf-industries], confidence: high}
+- {facility: cf-medicine-hat, sources: [cf-industries-10k-2025], confidence: med}
+- {facility: cf-courtright, sources: [cf-industries-10k-2025], confidence: med}
+- {facility: cf-billingham, sources: [wikipedia-cf-industries], confidence: med, valid_to: 2023-06, estimated: true,
+   notes: "Ammonia closed for good in 2023; the month is ours, not sourced yet."}
+- {facility: yara-porsgrunn, sources: [wikipedia-yara], confidence: high}
+- {facility: yara-sluiskil, sources: [wikipedia-yara], confidence: high}
+- {facility: yara-pilbara, sources: [wikipedia-yara], confidence: high, valid_from: 2006-04}
+- {facility: yara-belle-plaine, sources: [wikipedia-yara], confidence: high}
+- {facility: yara-brega, sources: [wikipedia-yara], confidence: med}

@@ -1,0 +1,21 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: norsk-hydro-cyberattack-2019
+name: Ransomware attack on Norsk Hydro
+label: cyberattack
+start: '2019-03-19'
+status: settled
+sources:
+- fortune-hydro-cyber-2019
+footprints:
+- kind: entities
+  entities:
+  - norsk-hydro
+claims:
+- text: Hydro switched to manual operations as far as possible.
+  tier: 0
+  source: fortune-hydro-cyber-2019
+  quote: An “extensive cyber-attack” struck the company early in the day, European time, and it has been
+    forced to switch to manual operations “as far as possible,” Hydro said in a statement.
+notes: LockerGoga ransomware. Most smelters kept running manually; extrusion plants were hit harder. No
+  sourced loss figure.

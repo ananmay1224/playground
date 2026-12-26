@@ -1,0 +1,28 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: hawesville-idle-2022
+name: Century idles Hawesville smelter on energy prices (US)
+label: energy curtailment
+start: '2022-06-22'
+status: settled
+sources:
+- century-8k-2022-06-22
+footprints:
+- kind: entities
+  entities:
+  - hawesville-smelter
+  capacity_loss:
+    low: 1.0
+    high: 1.0
+    tier: 0
+    source: century-8k-2022-06-22
+    quote: 'Century Aluminum Company (NASDAQ: CENX), the largest producer of primary aluminum in the United
+      States, has announced it will temporarily idle its smelter in Hawesville, Kentucky, as a direct
+      result of skyrocketing energy costs.'
+  duration_days:
+    low: 270
+    high: 365
+    tier: 0
+    source: century-8k-2022-06-22
+    quote: The company says it expects to idle operations for a period of approximately nine to twelve
+      months until energy prices return to more normalized levels.

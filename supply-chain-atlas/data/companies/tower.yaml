@@ -1,4 +1,6 @@
 id: tower
 name: Tower Semiconductor
 hq_country: IL
+listings:
+  - {ticker: TSEM, exchange: XNAS, currency: USD}
 aliases: [TowerJazz]

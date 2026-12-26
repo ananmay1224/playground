@@ -1,0 +1,29 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: grasberg-mud-rush-2025
+name: Mud rush suspends Grasberg (Indonesia)
+label: mine accident
+start: '2025-09-09'
+status: settled
+sources:
+- star-grasberg-mudrush-2025
+- fcx-8k-2025-09-11
+footprints:
+- kind: entities
+  entities:
+  - grasberg
+  capacity_loss:
+    low: 1.0
+    high: 1.0
+    tier: 0
+    source: fcx-8k-2025-09-11
+    quote: To prioritize the safe evacuation of the seven contractor workers, mining operations in the
+      Grasberg minerals district remain temporarily suspended.
+claims:
+- text: Freeport Indonesia halted operations after the mud rush trapped seven workers.
+  tier: 0
+  source: star-grasberg-mudrush-2025
+  quote: 'TIMIKA, (Indonesia): Freeport Indonesia said Tuesday (Sept 9) it has temporarily halted operations
+    at an underground mining site in restive Papua following a landslide that trapped seven workers.'
+notes: The mud rush hit the Grasberg Block Cave late on 8 September 2025. See grasberg-force-majeure-2025
+  for the guidance cut two weeks later.

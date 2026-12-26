@@ -1,0 +1,8 @@
+id: grupo-bimbo
+name: Grupo Bimbo
+hq_country: MX
+listings:
+  - {ticker: BIMBOA, exchange: XMEX, currency: MXN}
+notes: >
+  The world's largest baker by most counts, with plants in over 30 countries. A buyer of
+  flour, so wheat is a cost.

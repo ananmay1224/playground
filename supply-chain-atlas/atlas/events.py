@@ -5,6 +5,8 @@ An event is a fact, like an edge. Its impact on supply chains is never stored he
 same files always give the same answer. See docs/model/events.md.
 
 Layout: data/events/<id>.yaml, one event per file, the file named after its id.
+Drafts written by ingestion (tools/ingest.py) wait in data/events/drafts/<id>.yaml
+until a person accepts them with `atlas review`. See docs/model/ingestion.md.
 """
 from __future__ import annotations
 
@@ -98,6 +100,22 @@ class OutOfModel:
 
 
 @dataclass
+class Drafted:
+    """Where an event file came from, when ingestion wrote it rather than a person.
+
+    `sources` holds new citations the draft needs, in the `Source` schema. They move
+    into data/sources.yaml when the draft is accepted, so an accepted event has none.
+    """
+    by: str                          # the script that wrote it, e.g. "tools/ingest.py gdelt"
+    at: str                          # when (UTC timestamp)
+    model: Optional[str] = None      # the model id, or None when no model was involved
+    items: List[Dict[str, str]] = field(default_factory=list)   # feed items read: feed, id, url
+    sources: List[Dict[str, str]] = field(default_factory=list)  # new Source entries
+    checks: List[str] = field(default_factory=list)  # what code changed or dropped in the model's output
+    reviewed: Optional[str] = None   # date a person accepted it; required outside drafts/
+
+
+@dataclass
 class Event:
     id: str
     name: str
@@ -110,6 +128,7 @@ class Event:
     claims: List[Claim] = field(default_factory=list)
     out_of_model: List[OutOfModel] = field(default_factory=list)
     notes: str = ""
+    drafted: Optional[Drafted] = None   # set when ingestion wrote the file
 
 
 # ---------------------------------------------------------------- loading
@@ -159,20 +178,50 @@ def _parse(raw, where, errors) -> Optional[Event]:
     raw["out_of_model"] = [o for o in (_build(OutOfModel, o, "{} out_of_model[{}]".format(where, i), errors)
                                        for i, o in enumerate(raw.get("out_of_model") or [])) if o]
     raw["footprints"] = fps
+    if raw.get("drafted") is not None:
+        d = dict(raw["drafted"]) if isinstance(raw["drafted"], dict) else raw["drafted"]
+        if isinstance(d, dict):
+            for k in ("at", "reviewed"):
+                if k in d:
+                    d[k] = _s(d[k])
+            d["sources"] = [_source_dict(x) for x in (d.get("sources") or [])]
+        raw["drafted"] = _build(Drafted, d, where + " drafted", errors)
     return _build(Event, raw, where, errors)
 
 
-def load_events(ds: Dataset, data_dir: str = DATA_DIR):
-    """Returns (events by id, errors). Checks every reference against `ds`."""
+def parse_event(raw, where: str = "event"):
+    """Returns (Event or None, errors) for one event mapping, before reference checks."""
+    errors: List[str] = []
+    return _parse(raw or {}, where, errors), errors
+
+
+def _source_dict(raw):
+    # YAML reads bare dates as date objects; Source dates are strings.
+    if not isinstance(raw, dict):
+        return raw
+    return {k: _s(v) if k in ("published", "retrieved") else v for k, v in raw.items()}
+
+
+def draft_sources(ev: Event, where: str, errors: List[str]):
+    """The Source entries a draft carries, checked against the Source schema."""
+    from .model import Source
+    out = {}
+    for i, raw in enumerate(ev.drafted.sources if ev.drafted else []):
+        s = _build(Source, raw, "{} drafted sources[{}]".format(where, i), errors)
+        if s:
+            out[s.id] = s
+    return out
+
+
+def _load_dir(ds: Dataset, d: str, prefix: str, draft: bool):
     events: Dict[str, Event] = {}
     errors: List[str] = []
-    d = os.path.join(data_dir, "events")
     if not os.path.isdir(d):
         return events, errors
     for fname in sorted(os.listdir(d)):
         if not fname.endswith(".yaml"):
             continue
-        where = "events/" + fname
+        where = prefix + fname
         with open(os.path.join(d, fname)) as f:
             raw = yaml.safe_load(f)
         ev = _parse(raw or {}, where, errors)
@@ -182,19 +231,60 @@ def load_events(ds: Dataset, data_dir: str = DATA_DIR):
             errors.append("{}: id '{}' doesn't match the filename".format(where, ev.id))
         if ev.id in events:
             errors.append("{}: duplicate event id".format(where))
-        errors.extend(check_event(ev, ds, where))
+        extra = draft_sources(ev, where, errors)
+        for sid in extra:
+            if sid in ds.sources:
+                errors.append("{}: drafted source '{}' is already in sources.yaml".format(where, sid))
+        if draft:
+            if ev.drafted is None:
+                errors.append("{}: a draft needs a `drafted` block".format(where))
+            elif ev.drafted.reviewed:
+                errors.append("{}: a draft can't be `reviewed` yet".format(where))
+        elif ev.drafted is not None:
+            if not ev.drafted.reviewed:
+                errors.append("{}: drafted by {} but not reviewed; drafts belong in "
+                              "events/drafts/ until `atlas review --accept`".format(where, ev.drafted.by))
+            if extra:
+                errors.append("{}: drafted sources must move to sources.yaml when accepted".format(where))
+        errors.extend(check_event(ev, ds, where, set(extra)))
         events[ev.id] = ev
     return events, errors
 
 
+def load_events(ds: Dataset, data_dir: str = DATA_DIR, drafts: bool = False):
+    """Returns (events by id, errors). Checks every reference against `ds`.
+
+    With drafts=True, drafts from data/events/drafts/ are included (see load_drafts).
+    """
+    events, errors = _load_dir(ds, os.path.join(data_dir, "events"), "events/", draft=False)
+    if drafts:
+        more, more_errors = load_drafts(ds, data_dir)
+        errors += more_errors
+        for eid, ev in more.items():
+            if eid in events:
+                errors.append("events/drafts/{}.yaml: an accepted event already has this id".format(eid))
+            else:
+                events[eid] = ev
+    return events, errors
+
+
+def load_drafts(ds: Dataset, data_dir: str = DATA_DIR):
+    """Returns (drafts by id, errors): events ingestion wrote that nobody has reviewed.
+
+    Same checks as load_events, except that sources may also come from the draft's
+    own `drafted.sources`.
+    """
+    return _load_dir(ds, os.path.join(data_dir, "events", "drafts"), "events/drafts/", draft=True)
+
+
 # ---------------------------------------------------------------- checks
 
-def _check_evidence(o, where, ds):
+def _check_evidence(o, where, ds, extra=frozenset()):
     errs = []
     if o.tier not in INPUT_TIERS:
         errs.append("{}: tier {} is set by code, not written in event files (use 0 or 3)".format(
             where, o.tier))
-    if o.source is not None and o.source not in ds.sources:
+    if o.source is not None and o.source not in ds.sources and o.source not in extra:
         errs.append("{}: unknown source '{}'".format(where, o.source))
     if o.tier == 0 and not (o.source and o.quote):
         errs.append("{}: tier 0 (reported) needs a source and a quote".format(where))
@@ -203,8 +293,10 @@ def _check_evidence(o, where, ds):
     return errs
 
 
-def check_event(ev: Event, ds: Dataset, where: str) -> List[str]:
+def check_event(ev: Event, ds: Dataset, where: str, extra_sources=frozenset()) -> List[str]:
+    """Problems with one event. `extra_sources` are source ids a draft carries itself."""
     errs = []
+    known = lambda s: s in ds.sources or s in extra_sources  # noqa: E731
     if not _ID.fullmatch(ev.id or ""):
         errs.append("{}: id '{}' isn't kebab-case".format(where, ev.id))
     if ev.status not in EVENT_STATUSES:
@@ -212,12 +304,12 @@ def check_event(ev: Event, ds: Dataset, where: str) -> List[str]:
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", ev.start or ""):
         errs.append("{}: start must be a date (YYYY-MM-DD)".format(where))
     for s in ev.sources:
-        if s not in ds.sources:
+        if not known(s):
             errs.append("{}: unknown source '{}'".format(where, s))
     if not ev.footprints:
         errs.append("{}: needs at least one footprint".format(where))
     for i, c in enumerate(ev.claims):
-        errs += _check_evidence(c, "{} claims[{}]".format(where, i), ds)
+        errs += _check_evidence(c, "{} claims[{}]".format(where, i), ds, extra_sources)
 
     for i, fp in enumerate(ev.footprints):
         w = "{} footprints[{}]".format(where, i)
@@ -237,7 +329,7 @@ def check_event(ev: Event, ds: Dataset, where: str) -> List[str]:
             a = fp.area
             if not (-90 <= a.lat <= 90 and -180 <= a.lon <= 180 and a.radius_km > 0):
                 errs.append("{}: area needs a valid lat, lon and a positive radius_km".format(w))
-            if a.source is not None and a.source not in ds.sources:
+            if a.source is not None and not known(a.source):
                 errs.append("{}: area: unknown source '{}'".format(w, a.source))
         for c in fp.countries:
             if not _COUNTRY.fullmatch(c):
@@ -255,7 +347,7 @@ def check_event(ev: Event, ds: Dataset, where: str) -> List[str]:
             if r is None:
                 continue
             rw = "{} {}".format(w, k)
-            errs += _check_evidence(r, rw, ds)
+            errs += _check_evidence(r, rw, ds, extra_sources)
             if r.low > r.high:
                 errs.append("{}: low is above high".format(rw))
             if r.low < lo or (hi is not None and r.high > hi):

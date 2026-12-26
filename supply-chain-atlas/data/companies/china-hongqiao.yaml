@@ -1,0 +1,7 @@
+id: china-hongqiao
+name: China Hongqiao
+hq_country: CN
+listings:
+  - {ticker: "1378", exchange: XHKG, currency: HKD, valid_from: 2011-03-24}
+notes: >
+  Private Chinese aluminium producer, the world's largest by capacity, with bauxite from Guinea.

@@ -1,6 +1,8 @@
 id: kioxia
 name: Kioxia
 hq_country: JP
+listings:
+  - {ticker: 285A, exchange: XTKS, currency: JPY, valid_from: 2024-12-18}
 aliases: [Toshiba Memory]
 notes: >
   Called Toshiba Memory until October 2019. TrendForce's older rankings say Toshiba.

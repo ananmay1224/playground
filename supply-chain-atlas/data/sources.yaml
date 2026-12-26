@@ -852,3 +852,1010 @@
   published: 2026-12-01
   retrieved: 2026-12-01
   feed: trendforce-dram-quarterly
+
+- id: cf-industries-10k-2025
+  title: "CF Industries Holdings, Inc. Form 10-K, fiscal year 2025"
+  url: "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm"
+  publisher: SEC EDGAR
+  published: 2026-02-25
+  retrieved: 2026-12-24
+
+- id: cal-maine-10k-2026
+  title: "CAL-MAINE FOODS INC Form 10-K, fiscal year 2026"
+  url: "https://www.sec.gov/Archives/edgar/data/16160/000156276226000080/calm2026053010K.htm"
+  publisher: SEC EDGAR
+  published: 2026-07-22
+  retrieved: 2026-12-24
+
+- id: vital-farms-10k-2025
+  title: "Vital Farms, Inc. Form 10-K, fiscal year 2025"
+  url: "https://www.sec.gov/Archives/edgar/data/1579733/000119312526073423/vitl-20251228.htm"
+  publisher: SEC EDGAR
+  published: 2026-02-26
+  retrieved: 2026-12-24
+
+- id: flowers-foods-10k-2026
+  title: "FLOWERS FOODS INC Form 10-K, fiscal year 2026"
+  url: "https://www.sec.gov/Archives/edgar/data/1128928/000119312526071441/flo-20260103.htm"
+  publisher: SEC EDGAR
+  published: 2026-02-25
+  retrieved: 2026-12-24
+
+- id: wikipedia-cf-industries
+  title: "Wikipedia: CF Industries (revision 1390750212)"
+  url: "https://en.wikipedia.org/w/index.php?title=CF_Industries&oldid=1390750212"
+  publisher: Wikipedia
+  published: 2026-12-10
+  retrieved: 2026-12-24
+  # A revision link, so the quoted text stays checkable. published = that revision's date.
+
+- id: wikipedia-yara
+  title: "Wikipedia: Yara International (revision 1390447128)"
+  url: "https://en.wikipedia.org/w/index.php?title=Yara_International&oldid=1390447128"
+  publisher: Wikipedia
+  published: 2026-12-09
+  retrieved: 2026-12-24
+  # A revision link, so the quoted text stays checkable. published = that revision's date.
+
+- id: wikipedia-grupo-bimbo
+  title: "Wikipedia: Grupo Bimbo (revision 1390468087)"
+  url: "https://en.wikipedia.org/w/index.php?title=Grupo_Bimbo&oldid=1390468087"
+  publisher: Wikipedia
+  published: 2026-12-09
+  retrieved: 2026-12-24
+  # A revision link, so the quoted text stays checkable. published = that revision's date.
+
+- id: wikipedia-flowers-foods
+  title: "Wikipedia: Flowers Foods (revision 1392874453)"
+  url: "https://en.wikipedia.org/w/index.php?title=Flowers_Foods&oldid=1392874453"
+  publisher: Wikipedia
+  published: 2026-12-22
+  retrieved: 2026-12-24
+  # A revision link, so the quoted text stays checkable. published = that revision's date.
+
+- id: worldbank-cmo-monthly-2026-11
+  title: "World Bank Commodity Price Data (The Pink Sheet), monthly prices to 2026-11"
+  url: "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+  publisher: World Bank
+  published: 2026-12-02
+  retrieved: 2026-12-24
+  # published is estimated: the Pink Sheet comes out on the 2nd working day of the month after its last data month.
+
+- id: bls-cpi-average-price-eggs-2026-11
+  title: "BLS average price data: eggs, grade A, large, per doz., US city average (APU0000708111), to 2026-11"
+  url: "https://data.bls.gov/timeseries/APU0000708111"
+  publisher: US Bureau of Labor Statistics
+  published: 2026-12-15
+  retrieved: 2026-12-24
+  # published is estimated: average prices come out with the CPI, mid-month after the month they cover.
+
+- id: usgs-mcs-2026-potash
+  title: "Mineral Commodity Summaries 2026: Potash"
+  url: "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-potash.pdf"
+  publisher: U.S. Geological Survey
+  published: 2026-02-06
+  retrieved: 2026-12-24
+
+- id: wikipedia-coffee-2008
+  title: "Wikipedia: Coffee (revision 216508503)"
+  url: "https://en.wikipedia.org/w/index.php?title=Coffee&oldid=216508503"
+  publisher: Wikipedia
+  published: 2008-06-01
+  retrieved: 2026-12-24
+  # The revision live on 2008-06-01; published = that revision's date.
+
+- id: wikipedia-cocoa-bean-2008
+  title: "Wikipedia: Cocoa bean (revision 216426297)"
+  url: "https://en.wikipedia.org/w/index.php?title=Cocoa_bean&oldid=216426297"
+  publisher: Wikipedia
+  published: 2008-06-01
+  retrieved: 2026-12-24
+  # The revision live on 2008-06-01; published = that revision's date.
+
+- id: wikipedia-potash-2008
+  title: "Wikipedia: Potash (revision 216296354)"
+  url: "https://en.wikipedia.org/w/index.php?title=Potash&oldid=216296354"
+  publisher: Wikipedia
+  published: 2008-06-01
+  retrieved: 2026-12-24
+  # The revision live on 2008-06-01; published = that revision's date.
+
+- id: wikipedia-mosaic-2008
+  title: "Wikipedia: The Mosaic Company (revision 216131395)"
+  url: "https://en.wikipedia.org/w/index.php?title=The_Mosaic_Company&oldid=216131395"
+  publisher: Wikipedia
+  published: 2008-05-31
+  retrieved: 2026-12-24
+  # The revision live on 2008-06-01; published = that revision's date.
+
+- id: wikipedia-k-s-2008
+  title: "Wikipedia: K+S (revision 191401251)"
+  url: "https://en.wikipedia.org/w/index.php?title=K%2BS&oldid=191401251"
+  publisher: Wikipedia
+  published: 2008-02-14
+  retrieved: 2026-12-24
+  # The revision live on 2008-06-01; published = that revision's date.
+
+- id: wikipedia-icl-2008
+  title: "Wikipedia: ICL Group Ltd. (revision 184530366)"
+  url: "https://en.wikipedia.org/w/index.php?title=ICL_Group_Ltd.&oldid=184530366"
+  publisher: Wikipedia
+  published: 2008-01-15
+  retrieved: 2026-12-24
+  # The revision live on 2008-06-01; published = that revision's date.
+
+- id: wikipedia-nutrien-2018
+  title: "Wikipedia: Nutrien (revision 827120095)"
+  url: "https://en.wikipedia.org/w/index.php?title=Nutrien&oldid=827120095"
+  publisher: Wikipedia
+  published: 2018-02-22
+  retrieved: 2026-12-24
+  # The revision live on 2018-03-01; published = that revision's date.
+
+- id: wikipedia-hershey-2008
+  title: "Wikipedia: The Hershey Company (revision 215667628)"
+  url: "https://en.wikipedia.org/w/index.php?title=The_Hershey_Company&oldid=215667628"
+  publisher: Wikipedia
+  published: 2008-05-29
+  retrieved: 2026-12-24
+  # The revision live on 2008-06-01; published = that revision's date.
+
+- id: wikipedia-lindt-2008
+  title: "Wikipedia: Lindt (revision 215887568)"
+  url: "https://en.wikipedia.org/w/index.php?title=Lindt&oldid=215887568"
+  publisher: Wikipedia
+  published: 2008-05-30
+  retrieved: 2026-12-24
+  # The revision live on 2008-06-01; published = that revision's date.
+
+- id: wikipedia-nestle-2008
+  title: "Wikipedia: Nestlé (revision 216487601)"
+  url: "https://en.wikipedia.org/w/index.php?title=Nestl%C3%A9&oldid=216487601"
+  publisher: Wikipedia
+  published: 2008-06-01
+  retrieved: 2026-12-24
+  # The revision live on 2008-06-01; published = that revision's date.
+
+- id: wikipedia-barry-callebaut-2008
+  title: "Wikipedia: Barry Callebaut (revision 215450285)"
+  url: "https://en.wikipedia.org/w/index.php?title=Barry_Callebaut&oldid=215450285"
+  publisher: Wikipedia
+  published: 2008-05-28
+  retrieved: 2026-12-24
+  # The revision live on 2008-06-01; published = that revision's date.
+
+- id: wikipedia-starbucks-2008
+  title: "Wikipedia: Starbucks (revision 216441006)"
+  url: "https://en.wikipedia.org/w/index.php?title=Starbucks&oldid=216441006"
+  publisher: Wikipedia
+  published: 2008-06-01
+  retrieved: 2026-12-24
+  # The revision live on 2008-06-01; published = that revision's date.
+
+- id: wikipedia-mondelez-2012
+  title: "Wikipedia: Mondelez International (revision 520446275)"
+  url: "https://en.wikipedia.org/w/index.php?title=Mondelez_International&oldid=520446275"
+  publisher: Wikipedia
+  published: 2012-10-29
+  retrieved: 2026-12-24
+  # The revision live on 2012-11-01; published = that revision's date.
+
+- id: wikipedia-jde-peets-2020
+  title: "Wikipedia: JDE Peet's (revision 959630132)"
+  url: "https://en.wikipedia.org/w/index.php?title=JDE_Peet%27s&oldid=959630132"
+  publisher: Wikipedia
+  published: 2020-05-29
+  retrieved: 2026-12-24
+  # The revision live on 2020-07-01; published = that revision's date.
+
+- id: wikipedia-uralkali-2010
+  title: "Wikipedia: Uralkali (revision 299991666)"
+  url: "https://en.wikipedia.org/w/index.php?title=Uralkali&oldid=299991666"
+  publisher: Wikipedia
+  published: 2009-07-03
+  retrieved: 2026-12-24
+  # The revision live on 2010-01-01; published = that revision's date.
+
+- id: wikipedia-belaruskali-2021
+  title: "Wikipedia: Belaruskali (revision 1005407941)"
+  url: "https://en.wikipedia.org/w/index.php?title=Belaruskali&oldid=1005407941"
+  publisher: Wikipedia
+  published: 2021-02-07
+  retrieved: 2026-12-24
+  # The revision live on 2021-06-01; published = that revision's date.
+
+- id: wikipedia-smucker-2009
+  title: "Wikipedia: The J.M. Smucker Company (revision 291373197)"
+  url: "https://en.wikipedia.org/w/index.php?title=The_J.M._Smucker_Company&oldid=291373197"
+  publisher: Wikipedia
+  published: 2009-05-21
+  retrieved: 2026-12-24
+  # The revision live on 2009-06-01; published = that revision's date.
+
+- id: wikipedia-kdp-2018
+  title: "Wikipedia: Keurig Dr Pepper (revision 852807401)"
+  url: "https://en.wikipedia.org/w/index.php?title=Keurig_Dr_Pepper&oldid=852807401"
+  publisher: Wikipedia
+  published: 2018-07-31
+  retrieved: 2026-12-24
+  # The revision live on 2018-08-01; published = that revision's date.
+
+- id: wikipedia-k-s-2018
+  title: "Wikipedia: K+S (revision 827137159)"
+  url: "https://en.wikipedia.org/w/index.php?title=K%2BS&oldid=827137159"
+  publisher: Wikipedia
+  published: 2018-02-23
+  retrieved: 2026-12-24
+  # The revision live on 2018-06-01; published = that revision's date.
+
+- id: wikipedia-uralkali-2014
+  title: "Wikipedia: Uralkali (revision 631099936)"
+  url: "https://en.wikipedia.org/w/index.php?title=Uralkali&oldid=631099936"
+  publisher: Wikipedia
+  published: 2014-10-25
+  retrieved: 2026-12-24
+  # The revision live on 2014-11-01; published = that revision's date.
+
+- id: moscowtimes-uralkali-sinkhole-2014
+  title: "Russian Potash Giant Uralkali's Shares Drop After Discovery of Sinkhole"
+  url: "https://www.themoscowtimes.com/2014/11/19/russian-potash-giant-uralkalis-shares-drop-after-discovery-of-sinkhole-a41514"
+  publisher: The Moscow Times
+  published: 2014-11-19
+  retrieved: 2026-12-24
+
+- id: chemanager-k-s-december-2015
+  title: K+S Must Curb German Output in December
+  url: "https://chemanager-online.com/en/news/k-s-must-curb-german-output-in-december"
+  publisher: CHEManager
+  published: 2015-12-02
+  retrieved: 2026-12-24
+
+- id: chemanager-k-s-waste-2016
+  title: Waste Problem Curbs K+S Potash Output
+  url: "https://chemanager-online.com/en/news/waste-problem-curbs-k-s-potash-output"
+  publisher: CHEManager
+  published: 2016-03-30
+  retrieved: 2026-12-24
+
+- id: eeas-belarus-sanctions-2021
+  title: EU imposes sanctions on Belarusian economy
+  url: "https://www.eeas.europa.eu/eeas/eu-imposes-sanctions-belarusian-economy-0_en"
+  publisher: European External Action Service
+  published: 2021-06-24
+  retrieved: 2026-12-24
+
+- id: treasury-belaruskali-2021
+  title: Treasury Holds the Belarusian Regime to Account on Anniversary of Fraudulent Election (jy0315)
+  url: "https://home.treasury.gov/news/press-releases/jy0315"
+  publisher: US Department of the Treasury
+  published: 2021-08-09
+  retrieved: 2026-12-24
+
+- id: rferl-lithuania-potash-2022
+  title: Lithuania Terminates Railways Contract To Transport Belarus-Produced Potash
+  url: "https://www.rferl.org/a/belarus-lithuania-railways-potash-contract/31651043.html"
+  publisher: RFE/RL
+  published: 2022-01-12
+  retrieved: 2026-12-24
+
+- id: dtn-fertilizer-prices-2022-02
+  title: Most Fertilizer Prices Continue Upward Climb
+  url: "https://www.dtnpf.com/agriculture/web/ag/crops/article/2022/02/23/fertilizer-prices-continue-upward"
+  publisher: DTN
+  published: 2022-02-23
+  retrieved: 2026-12-24
+
+- id: nutrien-cory-curtailment-2023
+  title: Nutrien Announces Potash Production Curtailments Due to Port of Vancouver Strike
+  url: "https://www.nutrien.com/news/press-releases/nutrien-announces-potash-production-curtailments-due-to-port-of-vancouver-strike-1685"
+  publisher: Nutrien
+  published: 2023-07-11
+  retrieved: 2026-12-24
+
+- id: dtn-rail-shutdown-2024
+  title: Canadian Labour Minister Says Government Will Intervene in Railway Shutdown
+  url: "https://www.dtnpf.com/agriculture/web/ag/news/article/2024/08/22/cpkc-cn-railroads-halted-nationwide"
+  publisher: DTN
+  published: 2024-08-22
+  retrieved: 2026-12-24
+
+- id: phys-central-america-rust-2013
+  title: Central America battles to save coffee from fungus
+  url: "https://phys.org/news/2013-01-central-america-coffee-fungus.html"
+  publisher: Phys.org (AFP)
+  published: 2013-01-18
+  retrieved: 2026-12-24
+
+- id: inquirer-guatemala-rust-2013
+  title: Guatemala declares national coffee emergency
+  url: "https://newsinfo.inquirer.net/355403/guatemala-declares-national-coffee-emergency"
+  publisher: Inquirer (Associated Press)
+  published: 2013-02-09
+  retrieved: 2026-12-24
+
+- id: business-standard-arabica-2014
+  title: Arabica coffee prices post biggest gain since 2004
+  url: "https://www.business-standard.com/article/markets/arabica-coffee-prices-post-biggest-gain-since-2004-114020501608_1.html"
+  publisher: Business Standard (Bloomberg)
+  published: 2014-02-05
+  retrieved: 2026-12-24
+
+- id: phys-brazil-frost-2021
+  title: Coffee froths to new highs as Brazil frost hits crops
+  url: "https://phys.org/news/2021-07-coffee-froths-highs-brazil-frost.html"
+  publisher: Phys.org (AFP)
+  published: 2021-07-25
+  retrieved: 2026-12-24
+
+- id: asiae-vietnam-coffee-2024
+  title: "Is an Era Coming When We Can't Even Enjoy Coffee Freely... Coffee Bean Prices Hit Highest in 16 Years"
+  url: "https://www.asiae.co.kr/en/article/2024042717232810475"
+  publisher: The Asia Business Daily
+  published: 2024-04-27
+  retrieved: 2026-12-24
+
+- id: phys-brazil-drought-2024
+  title: "Brazil's farmers fret over fires and drought"
+  url: "https://phys.org/news/2024-09-brazil-farmers-fret-drought.html"
+  publisher: Phys.org (AFP)
+  published: 2024-09-16
+  retrieved: 2026-12-24
+
+- id: aljazeera-cocoa-ban-2011
+  title: Call for cocoa export ban
+  url: "https://www.aljazeera.com/news/2011/1/24/ouattara-calls-for-cocoa-export-ban"
+  publisher: Al Jazeera (Reuters)
+  published: 2011-01-24
+  retrieved: 2026-12-24
+
+- id: africanews-cocoa-weather-2016
+  title: Harsh weather conditions slow global cocoa output
+  url: "https://www.africanews.com/2016/02/02/harsh-weather-conditions-slow-global-cocoa-output/"
+  publisher: Africanews
+  published: 2016-02-02
+  retrieved: 2026-12-24
+
+- id: esm-ivory-coast-forward-sales-2023
+  title: "Ivory Coast Halts Sales Of 2024/25 Cocoa Contracts, Citing Supply Squeeze"
+  url: "https://esmmagazine.com/supply-chain/ivory-coast-halts-sales-of-2024-25-cocoa-contracts-citing-supply-squeeze-255266"
+  publisher: ESM Magazine (Reuters)
+  published: 2023-12-08
+  retrieved: 2026-12-24
+
+- id: icco-qbcs-2024-02
+  title: February 2024 Quarterly Bulletin of Cocoa Statistics
+  url: "https://www.icco.org/february-2024-quarterly-bulletin-of-cocoa-statistics/"
+  publisher: International Cocoa Organization
+  published: 2024-02-29
+  retrieved: 2026-12-24
+
+- id: myjoyonline-ghana-cocoa-delay-2024
+  title: Ghana to delay more cocoa deliveries as supply crisis worsens
+  url: "https://www.myjoyonline.com/ghana-to-delay-more-cocoa-deliveries-as-supply-crisis-worsens/"
+  publisher: MyJoyOnline (Reuters)
+  published: 2024-06-12
+  retrieved: 2026-12-24
+- id: rnz-grasberg-strike-2011
+  title: Mine paralaysed by strike
+  url: "https://www.rnz.co.nz/news/world/85278/mine-paralaysed-by-strike"
+  publisher: RNZ
+  published: 2011-09-16
+  retrieved: 2026-12-24
+
+- id: fcx-8k-2011-09-21
+  title: Freeport-McMoRan announces impacts from PT-FI labor strike (8-K exhibit 99.1)
+  url: "https://www.sec.gov/Archives/edgar/data/831259/000095012311085833/h84808exv99w1.htm"
+  publisher: Freeport-McMoRan via SEC EDGAR
+  published: 2011-09-21
+  retrieved: 2026-12-24
+
+- id: rnz-grasberg-collapse-2013
+  title: Freeport-McMoran in Papua halt operations following death of miners
+  url: "https://www.rnz.co.nz/international/pacific-news/212209/freeport-mcmoran-in-papua-halt-operations-following-death-of-miners"
+  publisher: RNZ
+  published: 2013-05-16
+  retrieved: 2026-12-24
+
+- id: fcx-8k-2013-06-12
+  title: Freeport-McMoRan updates status of operations at PT Freeport Indonesia (8-K exhibit 99.1)
+  url: "https://www.sec.gov/Archives/edgar/data/831259/000083125913000045/exhibit991.htm"
+  publisher: Freeport-McMoRan via SEC EDGAR
+  published: 2013-06-12
+  retrieved: 2026-12-24
+
+- id: rio-6k-2013-04-19
+  title: Rio Tinto first quarter 2013 operations review (6-K exhibit)
+  url: "https://www.sec.gov/Archives/edgar/data/863064/000100329713000143/es99-rt1.htm"
+  publisher: Rio Tinto via SEC EDGAR
+  published: 2013-04-19
+  retrieved: 2026-12-24
+
+- id: reuters-escondida-strike-2017
+  title: "Workers strike at BHP's Escondida copper mine in Chile (Reuters)"
+  url: "https://uk.finance.yahoo.com/news/workers-launch-strike-escondida-copper-120301338.html"
+  publisher: Reuters via Yahoo Finance
+  published: 2017-02-09
+  retrieved: 2026-12-24
+
+- id: cnbc-escondida-strike-2017
+  title: Escondida copper mine strike nears 3rd week; union denies new talks
+  url: "https://www.cnbc.com/2017/02/27/escondida-copper-mine-strike-nears-3rd-week-union-denies-new-talks.html"
+  publisher: CNBC (Reuters)
+  published: 2017-02-27
+  retrieved: 2026-12-24
+
+- id: reuters-grasberg-fm-2017
+  title: Freeport declares force majeure at Indonesia copper mine (Reuters)
+  url: "https://uk.finance.yahoo.com/news/freeport-declares-force-majeure-indonesia-163507486.html"
+  publisher: Reuters via Yahoo Finance
+  published: 2017-02-17
+  retrieved: 2026-12-24
+
+- id: fcx-8k-2017-02-20
+  title: Freeport-McMoRan update on PT-FI operations (8-K exhibit 99.1)
+  url: "https://www.sec.gov/Archives/edgar/data/831259/000083125917000009/exhibit991-2x20x2017.htm"
+  publisher: Freeport-McMoRan via SEC EDGAR
+  published: 2017-02-21
+  retrieved: 2026-12-24
+
+- id: glencore-h1-2019
+  title: Glencore 2019 Half-Year Report release
+  url: "https://www.glencore.com/media-and-insights/news/2019-Half-Year-Report-release"
+  publisher: Glencore
+  published: 2019-08-07
+  retrieved: 2026-12-24
+
+- id: mining-technology-las-bambas-2022
+  title: MMG to halt Las Bambas mine operations amid protests
+  url: "https://www.mining-technology.com/news/mmg-las-bambas-mine/"
+  publisher: Mining Technology
+  published: 2022-04-19
+  retrieved: 2026-12-24
+
+- id: iom3-las-bambas-2022
+  title: Protests put Peruvian copper mine on pause
+  url: "https://www.iom3.org/resource/protests-put-peruvian-copper-mine-on-pause.html"
+  publisher: IOM3
+  published: 2022-04-26
+  retrieved: 2026-12-24
+
+- id: reuters-cobre-panama-2023
+  title: Panama president directs First Quantum to shut copper mine after court ruling (Reuters)
+  url: "https://finance.yahoo.com/news/1-top-panama-court-rules-123904529.html"
+  publisher: Reuters via Yahoo Finance
+  published: 2023-11-28
+  retrieved: 2026-12-24
+
+- id: ap-cobre-panama-2023
+  title: "Panama's Supreme Court declares 20-year contract for Canadian copper mine unconstitutional (AP)"
+  url: "https://www.pbs.org/newshour/amp/world/panamas-supreme-court-declares-20-year-contract-for-canadian-copper-mine-unconstitutional"
+  publisher: AP via PBS
+  published: 2023-11-28
+  retrieved: 2026-12-24
+
+- id: mining-technology-kakula-2025
+  title: Ivanhoe temporarily halts operations at Kakula mine due to seismic activity
+  url: "https://finance.yahoo.com/news/ivanhoe-temporarily-halts-operations-kakula-123838468.html"
+  publisher: Mining Technology via Yahoo Finance
+  published: 2025-05-21
+  retrieved: 2026-12-24
+
+- id: reuters-codelco-guidance-2025
+  title: "Chile's Codelco cuts 2025 copper forecast after El Teniente mine collapse (Reuters)"
+  url: "https://finance.yahoo.com/news/chiles-codelco-lowers-production-outlook-151902768.html"
+  publisher: Reuters via Yahoo Finance
+  published: 2025-08-22
+  retrieved: 2026-12-24
+
+- id: star-grasberg-mudrush-2025
+  title: Freeport Indonesia suspends Papua mine operation after landslide
+  url: "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/09/09/freeport-indonesia-suspends-papua-mine-operation-after-landslide"
+  publisher: The Star
+  published: 2025-09-09
+  retrieved: 2026-12-24
+
+- id: fcx-8k-2025-09-11
+  title: Freeport provides update on PT Freeport Indonesia operations (8-K)
+  url: "https://www.sec.gov/Archives/edgar/data/831259/000083125925000039/fcx_250911.htm"
+  publisher: Freeport-McMoRan via SEC EDGAR
+  published: 2025-09-12
+  retrieved: 2026-12-24
+
+- id: fcx-8k-2025-09-24
+  title: "Freeport provides update on PT Freeport Indonesia operations: force majeure (8-K)"
+  url: "https://www.sec.gov/Archives/edgar/data/831259/000083125925000042/fcx_250924-ptfixupdate.htm"
+  publisher: Freeport-McMoRan via SEC EDGAR
+  published: 2025-09-24
+  retrieved: 2026-12-24
+
+- id: treasury-sm0338-2018
+  title: "Treasury designates Russian oligarchs, officials, and entities in response to worldwide malign activity"
+  url: "https://home.treasury.gov/news/press-releases/sm0338"
+  publisher: US Department of the Treasury
+  published: 2018-04-06
+  retrieved: 2026-12-24
+
+- id: reuters-rusal-shares-2018
+  title: Rusal shares plunge over 40 percent on U.S. sanctions (Reuters)
+  url: "https://www.business-standard.com/article/reuters/rusal-shares-plunge-over-40-percent-on-u-s-sanctions-118040900270_1.html"
+  publisher: Reuters via Business Standard
+  published: 2018-04-09
+  retrieved: 2026-12-24
+
+- id: hydro-semas-2018
+  title: "Pará authorities to order 50% production cut at Alunorte"
+  url: "https://www.hydro.com/us/global/media/news/2018/para-authorities-to-order-50-production-cut-at-alunorte/"
+  publisher: Norsk Hydro
+  published: 2018-02-27
+  retrieved: 2026-12-24
+
+- id: hydro-alunorte-fm-2018
+  title: "Alunorte issues force majeure notice following 50% production cut"
+  url: "https://integration.hydro.com/en/global/media/news/2018/alunorte-issues-force-majeure-notice-following-50-production-cut"
+  publisher: Norsk Hydro
+  published: 2018-03-02
+  retrieved: 2026-12-24
+
+- id: fortune-hydro-cyber-2019
+  title: "Aluminum giant Norsk Hydro targeted by 'extensive cyber-attack'"
+  url: "https://fortune.com/2019/03/19/norsk-hydro-cyber-attack"
+  publisher: Fortune
+  published: 2019-03-19
+  retrieved: 2026-12-24
+
+- id: alcoa-8k-2017-01-04
+  title: "Alcoa Corporation: Suralco closure; no significant fourth quarter impact from Portland outage (8-K exhibit 99)"
+  url: "https://www.sec.gov/Archives/edgar/data/1675149/000119312517001996/d294249dex99.htm"
+  publisher: Alcoa via SEC EDGAR
+  published: 2017-01-04
+  retrieved: 2026-12-24
+
+- id: alcoa-point-henry-2014
+  title: Alcoa to close Point Henry aluminum smelter and rolling mills in Australia
+  url: "https://www.howmet.com/?p=13763"
+  publisher: Alcoa (Howmet archive)
+  published: 2014-02-17
+  retrieved: 2026-12-24
+
+- id: rio-gove-2013
+  title: Rio Tinto to suspend production at Gove refinery (RNS)
+  url: "https://www.investegate.co.uk/announcement/rns/rio-tinto--rio/rio-tinto-to-suspend-production-at-gove-refinery/3444990"
+  publisher: Rio Tinto via Investegate
+  published: 2013-11-29
+  retrieved: 2026-12-24
+
+- id: alcoa-8k-2022-01-19
+  title: Alcoa fourth quarter and full year 2021 results (8-K exhibit 99.1)
+  url: "https://www.sec.gov/Archives/edgar/data/1675149/000115752322000073/a52564449ex99_1.htm"
+  publisher: Alcoa via SEC EDGAR
+  published: 2022-01-19
+  retrieved: 2026-12-24
+
+- id: century-8k-2022-06-22
+  title: Century Aluminum to temporarily idle its Hawesville smelter due to soaring energy prices (8-K exhibit 99.1)
+  url: "https://www.sec.gov/Archives/edgar/data/949157/000110465922073515/tm2219060d1_ex99-1.htm"
+  publisher: Century Aluminum via SEC EDGAR
+  published: 2022-06-22
+  retrieved: 2026-12-24
+
+- id: aljazeera-guinea-2021
+  title: Reports of Guinea unrest send aluminium prices to 10-year high (Bloomberg)
+  url: "https://www.aljazeera.com/economy/2021/9/6/reports-of-guinea-coup-send-aluminum-prices-to-decade-high"
+  publisher: Al Jazeera (Bloomberg)
+  published: 2021-09-06
+  retrieved: 2026-12-24
+
+- id: reuters-guinea-bauxite-2021
+  title: "Guinea bauxite prices rise after coup, mines report no immediate impact (Reuters)"
+  url: "https://cnbcafrica.com/2021/guinea-bauxite-prices-rise-on-political-turmoil"
+  publisher: Reuters via CNBC Africa
+  published: 2021-09-06
+  retrieved: 2026-12-24
+
+- id: wikipedia-escondida-2017-01
+  title: "Wikipedia: BHP (revision 759099069, 2017-01-09)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=759099069"
+  publisher: Wikipedia
+  published: 2017-01-09
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-grasberg-2009-12
+  title: "Wikipedia: Grasberg mine (revision 332485353, 2009-12-18)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=332485353"
+  publisher: Wikipedia
+  published: 2009-12-18
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-bingham-2009-12
+  title: "Wikipedia: Bingham Canyon Mine (revision 334649593, 2009-12-29)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=334649593"
+  publisher: Wikipedia
+  published: 2009-12-29
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-cobre-panama-2023-11
+  title: "Wikipedia: First Quantum Minerals (revision 1185832494, 2023-11-19)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=1185832494"
+  publisher: Wikipedia
+  published: 2023-11-19
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-las-bambas-2017-05
+  title: "Wikipedia: Las Bambas copper mine (revision 779926426, 2017-05-11)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=779926426"
+  publisher: Wikipedia
+  published: 2017-05-11
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-mutanda-2012-11
+  title: "Wikipedia: Mutanda mine (revision 525206288, 2012-11-27)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=525206288"
+  publisher: Wikipedia
+  published: 2012-11-27
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-kamoa-2024-09
+  title: "Wikipedia: Ivanhoe Mines (revision 1245409207, 2024-09-12)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=1245409207"
+  publisher: Wikipedia
+  published: 2024-09-12
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-el-teniente-2009-05
+  title: "Wikipedia: El Teniente (revision 291155754, 2009-05-20)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=291155754"
+  publisher: Wikipedia
+  published: 2009-05-20
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-cerro-verde-2013-07
+  title: "Wikipedia: Cerro Verde mine (revision 565553245, 2013-07-24)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=565553245"
+  publisher: Wikipedia
+  published: 2013-07-24
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-morenci-2014-08
+  title: "Wikipedia: Morenci mine (revision 622986868, 2014-08-27)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=622986868"
+  publisher: Wikipedia
+  published: 2014-08-27
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-oyu-tolgoi-2011-10
+  title: "Wikipedia: Oyu Tolgoi mine (revision 455785775, 2011-10-16)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=455785775"
+  publisher: Wikipedia
+  published: 2011-10-16
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-antamina-2014-11
+  title: "Wikipedia: Antamina mine (revision 635517646, 2014-11-26)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=635517646"
+  publisher: Wikipedia
+  published: 2014-11-26
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-los-pelambres-2014-12
+  title: "Wikipedia: Los Pelambres (revision 640270175, 2014-12-30)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=640270175"
+  publisher: Wikipedia
+  published: 2014-12-30
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-buenavista-2013-06
+  title: "Wikipedia: Buenavista mine (revision 561064324, 2013-06-22)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=561064324"
+  publisher: Wikipedia
+  published: 2013-06-22
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-kansanshi-2013-07
+  title: "Wikipedia: Kansanshi mine (revision 563668243, 2013-07-10)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=563668243"
+  publisher: Wikipedia
+  published: 2013-07-10
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-collahuasi-2013-07
+  title: "Wikipedia: Collahuasi mine (revision 563092446, 2013-07-06)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=563092446"
+  publisher: Wikipedia
+  published: 2013-07-06
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-portland-2015-07
+  title: "Wikipedia: Portland aluminium smelter (revision 671626687, 2015-07-15)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=671626687"
+  publisher: Wikipedia
+  published: 2015-07-15
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-point-henry-2009-08
+  title: "Wikipedia: Point Henry smelter (revision 308697047, 2009-08-18)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=308697047"
+  publisher: Wikipedia
+  published: 2009-08-18
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-san-ciprian-2014-02
+  title: "Wikipedia: San Cibrao (revision 594069591, 2014-02-05)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=594069591"
+  publisher: Wikipedia
+  published: 2014-02-05
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-hawesville-2022-01
+  title: "Wikipedia: Century Aluminum (revision 1068769406, 2022-01-30)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=1068769406"
+  publisher: Wikipedia
+  published: 2022-01-30
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-rusal-smelters-2018-01
+  title: "Wikipedia: Rusal (revision 822159603, 2018-01-24)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=822159603"
+  publisher: Wikipedia
+  published: 2018-01-24
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-rio-tinto-2008-12
+  title: "Wikipedia: Rio Tinto Group (revision 260305829, 2008-12-27)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=260305829"
+  publisher: Wikipedia
+  published: 2008-12-27
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-kitimat-2014-12
+  title: "Wikipedia: Kitimat (revision 639197527, 2014-12-22)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=639197527"
+  publisher: Wikipedia
+  published: 2014-12-22
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-karmoy-2013-08
+  title: "Wikipedia: Karmøy (revision 569710140, 2013-08-22)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=569710140"
+  publisher: Wikipedia
+  published: 2013-08-22
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-sunndal-2009-11
+  title: "Wikipedia: Sunndalsøra (revision 324777432, 2009-11-09)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=324777432"
+  publisher: Wikipedia
+  published: 2009-11-09
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-mozal-2009-12
+  title: "Wikipedia: Mozal (revision 331421677, 2009-12-13)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=331421677"
+  publisher: Wikipedia
+  published: 2009-12-13
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-hillside-2015-12
+  title: "Wikipedia: South32 (revision 695674485, 2015-12-17)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=695674485"
+  publisher: Wikipedia
+  published: 2015-12-17
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-gove-2009-12
+  title: "Wikipedia: Nhulunbuy (revision 332489972, 2009-12-18)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=332489972"
+  publisher: Wikipedia
+  published: 2009-12-18
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-aughinish-2018-01
+  title: "Wikipedia: Rusal (revision 822159603, 2018-01-24)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=822159603"
+  publisher: Wikipedia
+  published: 2018-01-24
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-aughinish-2026-03
+  title: "Wikipedia: Aughinish Alumina (revision 1345184132, 2026-03-24)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=1345184132"
+  publisher: Wikipedia
+  published: 2026-03-24
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-cbg-2021-07
+  title: "Wikipedia: Alcoa (revision 1035705259, 2021-07-27)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=1035705259"
+  publisher: Wikipedia
+  published: 2021-07-27
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-cbg-2021-10
+  title: "Wikipedia: Compagnie des Bauxites de Guinée (revision 1049483895, 2021-10-12)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=1049483895"
+  publisher: Wikipedia
+  published: 2021-10-12
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-dian-dian-2021-07
+  title: "Wikipedia: Rusal (revision 1036113878, 2021-07-29)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=1036113878"
+  publisher: Wikipedia
+  published: 2021-07-29
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-freeport-2008-12
+  title: "Wikipedia: Freeport-McMoRan (revision 257624538, 2008-12-13)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=257624538"
+  publisher: Wikipedia
+  published: 2008-12-13
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-southern-copper-2008-11
+  title: "Wikipedia: Southern Copper Corporation (revision 251379412, 2008-11-12)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=251379412"
+  publisher: Wikipedia
+  published: 2008-11-12
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-antofagasta-2008-12
+  title: "Wikipedia: Antofagasta plc (revision 260518069, 2008-12-28)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=260518069"
+  publisher: Wikipedia
+  published: 2008-12-28
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-bhp-2008-12
+  title: "Wikipedia: BHP (revision 261084738, 2008-12-31)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=261084738"
+  publisher: Wikipedia
+  published: 2008-12-31
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-glencore-2011-12
+  title: "Wikipedia: Glencore (revision 466629019, 2011-12-19)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=466629019"
+  publisher: Wikipedia
+  published: 2011-12-19
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-first-quantum-2008-12
+  title: "Wikipedia: First Quantum Minerals (revision 261127599, 2008-12-31)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=261127599"
+  publisher: Wikipedia
+  published: 2008-12-31
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-teck-2009-12
+  title: "Wikipedia: Teck Resources (revision 333724424, 2009-12-24)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=333724424"
+  publisher: Wikipedia
+  published: 2009-12-24
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-anglo-2008-12
+  title: "Wikipedia: Anglo American plc (revision 260518126, 2008-12-28)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=260518126"
+  publisher: Wikipedia
+  published: 2008-12-28
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-mmg-2014-10
+  title: "Wikipedia: MMG Limited (revision 630616205, 2014-10-22)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=630616205"
+  publisher: Wikipedia
+  published: 2014-10-22
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-ivanhoe-2020-06
+  title: "Wikipedia: Ivanhoe Mines (revision 964015571, 2020-06-23)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=964015571"
+  publisher: Wikipedia
+  published: 2020-06-23
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-codelco-2008-12
+  title: "Wikipedia: Codelco (revision 260907968, 2008-12-30)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=260907968"
+  publisher: Wikipedia
+  published: 2008-12-30
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-alcoa-2008-12
+  title: "Wikipedia: Alcoa (revision 260745639, 2008-12-29)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=260745639"
+  publisher: Wikipedia
+  published: 2008-12-29
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-norsk-hydro-2008-12
+  title: "Wikipedia: Norsk Hydro (revision 256158134, 2008-12-06)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=256158134"
+  publisher: Wikipedia
+  published: 2008-12-06
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-century-2016-03
+  title: "Wikipedia: Century Aluminum (revision 707850843, 2016-03-02)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=707850843"
+  publisher: Wikipedia
+  published: 2016-03-02
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-rusal-2008-12
+  title: "Wikipedia: Rusal (revision 257638387, 2008-12-13)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=257638387"
+  publisher: Wikipedia
+  published: 2008-12-13
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-south32-2015-12
+  title: "Wikipedia: South32 (revision 695674485, 2015-12-17)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=695674485"
+  publisher: Wikipedia
+  published: 2015-12-17
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-chalco-2008-04
+  title: "Wikipedia: Chalco (revision 208874729, 2008-04-28)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=208874729"
+  publisher: Wikipedia
+  published: 2008-04-28
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.
+
+- id: wikipedia-hongqiao-2017-10
+  title: "Wikipedia: China Hongqiao Group (revision 804036314, 2017-10-06)"
+  url: "https://en.wikipedia.org/w/index.php?oldid=804036314"
+  publisher: Wikipedia
+  published: 2017-10-06
+  retrieved: 2026-12-24
+  # A dated revision, so as-of backtests see this fact from then on.

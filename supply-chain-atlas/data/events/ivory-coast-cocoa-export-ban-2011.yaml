@@ -1,0 +1,21 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: ivory-coast-cocoa-export-ban-2011
+name: Ouattara calls for a ban on Ivorian cocoa exports
+label: export ban
+start: '2011-01-24'
+status: settled
+sources:
+- aljazeera-cocoa-ban-2011
+footprints:
+- kind: countries
+  countries:
+  - CI
+  materials:
+  - cocoa-beans
+  notes: An export ban, not lost output; it was hard to enforce while Gbagbo held the ports.
+claims:
+- text: Côte d'Ivoire supplied about 40% of world cocoa exports.
+  tier: 0
+  source: aljazeera-cocoa-ban-2011
+  quote: Any reduction in supply is likely to push the price of the commodity used in chocolate towards a 33-year
+    high as Cote d’Ivoire accounts for about 40 per cent of global cocoa exports.

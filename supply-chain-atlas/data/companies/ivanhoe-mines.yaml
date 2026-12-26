@@ -1,0 +1,7 @@
+id: ivanhoe-mines
+name: Ivanhoe Mines
+hq_country: CA
+listings:
+  - {ticker: IVN, exchange: XTSE, currency: CAD}
+notes: >
+  Co-owns and runs Kamoa-Kakula in Congo (39.6%) with Zijin Mining.

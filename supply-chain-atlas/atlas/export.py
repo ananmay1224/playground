@@ -1,4 +1,5 @@
-"""Export the dataset, plus the analyses, for the web page (index.html).
+"""Export the dataset, plus the analyses, for the web pages (index.html, chain.html,
+backtest.html).
 
 Writes web/data.js as `window.ATLAS = {...}` so the page also works when opened
 straight from disk (file://), where fetch() of a JSON file is blocked.
@@ -138,6 +139,110 @@ def trade_flows(ds: Dataset, atlas: Atlas) -> dict:
     return out
 
 
+# Cut-offs for the backtest page, in days after an event starts. The page can't run
+# impact itself, so it gets one result per cut-off: "what the model said" with only
+# what had been published by then. None is everything published so far.
+CUTOFF_DAYS = (0, 30, 90, 365)
+
+
+def _strip_from(v):
+    """Drop the per-footprint `from` lists inside impact ranges: the page shows the
+    combined range and its tier. (`felt_after_days.from` is a string and stays.)"""
+    if isinstance(v, dict):
+        return {k: _strip_from(x) for k, x in v.items() if not (k == "from" and isinstance(x, list))}
+    if isinstance(v, list):
+        return [_strip_from(x) for x in v]
+    return v
+
+
+def _same(a, b) -> bool:
+    """Two impact results say the same thing (their `as_of` stamps aside)."""
+    strip = lambda r: r and {k: v for k, v in r.items() if k != "as_of"}
+    return b is not None and strip(a) == strip(b)
+
+
+def _plus_days(day: str, n: int) -> str:
+    import datetime
+    return (datetime.date.fromisoformat(day) + datetime.timedelta(days=n)).isoformat()
+
+
+def _source_rows(ds: Dataset, ids):
+    return [{"id": i, "title": ds.sources[i].title, "url": ds.sources[i].url,
+             "published": ds.sources[i].published} for i in ids if i in ds.sources]
+
+
+def news_item(ds: Dataset, ev, result: dict, reviewed: bool = True) -> dict:
+    """One row of the landing page's news list: the event, its sources and a short
+    impact summary from everything published so far."""
+    summary = (ev.notes or "").strip() or (ev.claims[0].text if ev.claims else "")
+    top = [{"material": m["material"], "low": m["world_supply_lost"]["low"],
+            "high": m["world_supply_lost"]["high"], "tier": m["world_supply_lost"]["tier"],
+            "tier_name": m["world_supply_lost"]["tier_name"]}
+           for m in result["materials"][:3]]
+    return {"id": ev.id, "name": ev.name, "label": ev.label, "start": ev.start, "end": ev.end,
+            "status": ev.status, "reviewed": reviewed, "summary": summary,
+            "sources": _source_rows(ds, ev.sources),
+            "impact": {"exposed": result["exposed"], "materials": top,
+                       "hit": len(result["materials"]), "out_of_model": len(result["out_of_model"])}}
+
+
+def _with_draft_sources(ds: Dataset, ev) -> Dataset:
+    """A draft cites sources that only move into sources.yaml when it's accepted. Give
+    impact and the source rows a dataset that has them, without touching `ds`."""
+    extra = getattr(getattr(ev, "drafted", None), "sources", None) or []
+    if not extra:
+        return ds
+    import copy
+    from .model import Source
+    out = copy.copy(ds)
+    out.sources = dict(ds.sources)
+    for raw in extra:
+        src = Source(**{k: (str(v) if v is not None else None) for k, v in raw.items()})
+        out.sources.setdefault(src.id, src)
+    return out
+
+
+def events_export(ds: Dataset):
+    """News for the landing page and per-cut-off impact for the backtest page.
+
+    Impact comes from impact.py unchanged, with `as_of` set to each cut-off, so the
+    backtest page shows only what was published by then (docs/model/time.md).
+    Events that fail their checks are left out; `atlas export` refuses to write
+    while any do, so this only bites test datasets."""
+    from .events import load_drafts, load_events
+    from .impact import impact
+    from .trade import load_trade
+    events, errors = load_events(ds)
+    if errors:
+        return [], {}
+    trade, _ = load_trade(ds)
+    newest = max((s.published for s in ds.sources.values()), default=None)
+    # Unreviewed drafts from ingestion (docs/model/ingestion.md) are shown, badged, so
+    # news reaches the page before a person has checked it. A draft that fails its
+    # checks is left out rather than blocking the export.
+    drafted, draft_errors = load_drafts(ds)
+    drafts = [] if draft_errors else list(drafted.values())
+    news, backtests = [], {}
+    for ev, reviewed in [(e, True) for e in events.values()] + [(e, False) for e in drafts]:
+        ds_ev = _with_draft_sources(ds, ev)
+        now = impact(ev, Atlas(ds_ev), 3, trade)
+        news.append(news_item(ds_ev, ev, now, reviewed))
+        cutoffs, prev = [], None
+        for n in CUTOFF_DAYS:
+            day = _plus_days(ev.start, n)
+            if newest and day > newest:
+                break
+            r = _strip_from(impact(ev, Atlas(ds_ev, as_of=day), 3, trade))
+            cutoffs.append({"as_of": day, "days": n, "same_as_previous": _same(r, prev), "impact": r})
+            prev = r
+        r = _strip_from(now)
+        cutoffs.append({"as_of": None, "days": None, "same_as_previous": _same(r, prev), "impact": r})
+        backtests[ev.id] = {"reviewed": reviewed, "cutoffs": cutoffs,
+                            "sources": _source_rows(ds_ev, ev.sources)}
+    news.sort(key=lambda x: (x["start"], x["id"]), reverse=True)
+    return news, backtests
+
+
 def build(ds: Dataset) -> dict:
     atlas = Atlas(ds)
     pids = sorted(n.id for n in ds.of_kind("material"))
@@ -184,7 +289,8 @@ def build(ds: Dataset) -> dict:
     sources = {s.id: {"title": s.title, "url": s.url, "publisher": s.publisher,
                       "published": s.published, "feed": s.feed}
                for s in ds.sources.values()}
-    return {"products": products, "companies": companies,
+    news, backtests = events_export(ds)
+    return {"products": products, "companies": companies, "news": news, "events": backtests,
             "facilities": {f.id: {"name": f.name, "operator": operator_at(f),
                                   "operators": [vars(o) for o in f.operators],
                                   "country": f.country, "city": f.city,

@@ -1,0 +1,7 @@
+id: chocolate
+name: Chocolate
+category: food
+hs_codes: ["180632"]  # chocolate in blocks or bars, not filled
+notes: >
+  Bars and confectionery. Makers buy cocoa products (or grind their own beans), so
+  cocoa is their largest raw-material cost.

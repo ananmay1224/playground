@@ -1,0 +1,7 @@
+id: barry-callebaut
+name: Barry Callebaut
+hq_country: CH
+listings:
+  - {ticker: BARN, exchange: XSWX, currency: CHF}
+notes: >
+  Largest cocoa grinder and maker of industrial chocolate. Sells mostly cost-plus, so cocoa prices pass through.

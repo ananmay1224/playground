@@ -1,0 +1,29 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: grasberg-export-ban-2017
+name: Freeport declares force majeure at Grasberg (Indonesia export ban)
+label: export ban
+start: '2017-02-17'
+status: settled
+sources:
+- reuters-grasberg-fm-2017
+- fcx-8k-2017-02-20
+footprints:
+- kind: entities
+  entities:
+  - grasberg
+  capacity_loss:
+    low: 0.6
+    high: 0.6
+    tier: 0
+    source: fcx-8k-2017-02-20
+    quote: PT-FI has been unable to export concentrates and is proceeding with its plan to suspend investments
+      in Papua, reduce its production by approximately 60 percent from normal levels
+claims:
+- text: Production stopped after Indonesia banned concentrate exports in January.
+  tier: 0
+  source: reuters-grasberg-fm-2017
+  quote: Production at Freeport's giant mine in Papua, Indonesia,came to a standstill last week after
+    the government bannedcopper concentrate exports on Jan.
+notes: Indonesia banned unprocessed concentrate exports from 12 January 2017; Freeport declared force
+  majeure on 17 February. Escondida was on strike at the same time.

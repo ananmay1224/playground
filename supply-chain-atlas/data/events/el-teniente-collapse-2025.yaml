@@ -1,0 +1,22 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: el-teniente-collapse-2025
+name: Tunnel collapse at El Teniente (Chile)
+label: mine accident
+start: '2025-08-01'
+status: settled
+sources:
+- reuters-codelco-guidance-2025
+footprints:
+- kind: entities
+  entities:
+  - el-teniente
+claims:
+- text: The accident took mining and smelting offline for several days and cost 33,000 t of copper.
+  tier: 0
+  source: reuters-codelco-guidance-2025
+  quote: The accident on July 31 at El Teniente, Codelco's most profitable mine, marked a new blow, forcing
+    mining activity and smelting to go offline for several days and causing a loss of 33,000 metric tons
+    of copper, equivalent to $340 million.
+notes: 'The collapse was on the evening of 31 July 2025, so day 0 is 1 August. Codelco isn''t listed:
+  no company is ''hit'' in the share-price sense, only competitors.'

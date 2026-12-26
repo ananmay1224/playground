@@ -1,0 +1,30 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: cobre-panama-closure-2023
+name: Panama's top court voids Cobre Panama contract
+label: court ruling
+start: '2023-11-28'
+status: settled
+sources:
+- reuters-cobre-panama-2023
+- ap-cobre-panama-2023
+footprints:
+- kind: entities
+  entities:
+  - cobre-panama
+  capacity_loss:
+    low: 1.0
+    high: 1.0
+    tier: 0
+    source: reuters-cobre-panama-2023
+    quote: Panama's president said on Tuesday that Canadian miner First Quantum's lucrative copper mine
+      Cobre Panama would be shut down, hours after the country's Supreme Court decl
+    notes: The quote is cut where the fetched sentence was cut.
+claims:
+- text: The court struck down the whole concession law.
+  tier: 0
+  source: reuters-cobre-panama-2023
+  quote: '"We have decided to unanimously declare unconstitutional the entire law 406 of October 20, 2023,"
+    Supreme Court President Maria Eugenia Lopez said on Tuesday.'
+notes: Protests had blockaded the mine since late October, so much of the news was priced before the ruling.
+  The ruling date is used as day 0 because it settled the closure.

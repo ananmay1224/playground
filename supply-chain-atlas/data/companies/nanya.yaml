@@ -1,3 +1,5 @@
 id: nanya
 name: Nanya Technology
 hq_country: TW
+listings:
+  - {ticker: "2408", exchange: XTAI, currency: TWD}

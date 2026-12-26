@@ -33,6 +33,12 @@ have known it.
   `trendforce-foundry-2q25`; a mid-quarter projection gets `-forecast`. A release that
   also restates the previous quarter is still one source: the restated numbers cite it,
   and its later `published` date is what makes them replace the first version.
+- **Early evidence for long-lived facts.** A plant or a producing country cited only to
+  a 2026 report is invisible to a backtest of a 2014 shock. Where a fact was already
+  true and public earlier, add an earlier source alongside the current one: a
+  Wikipedia revision live on the date you need (`tools/wikipedia.py add <title> <date>`
+  links the revision, and `published` is the revision's own date), or an older filing.
+  The coffee, cocoa and potash country sites cite 2008 revisions this way.
 - **Everything is public.** This repo is public, so no paywalled excerpts or private
   documents.
 

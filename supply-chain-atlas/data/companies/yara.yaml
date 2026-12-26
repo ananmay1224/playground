@@ -1,0 +1,8 @@
+id: yara
+name: Yara International
+hq_country: "NO"
+listings:
+  - {ticker: YAR, exchange: XOSL, currency: NOK, valid_from: 2004-03-25}
+notes: >
+  Norwegian nitrogen fertiliser maker, spun out of Norsk Hydro in 2004. Most of its
+  ammonia is made in Europe from gas bought at European prices.

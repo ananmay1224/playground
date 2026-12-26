@@ -1,0 +1,7 @@
+id: norsk-hydro
+name: Norsk Hydro
+hq_country: "NO"
+listings:
+  - {ticker: NHY, exchange: XOSL, currency: NOK}
+notes: >
+  Norwegian aluminium group: Norwegian smelters, and since 2011 Alunorte alumina, Paragominas bauxite and Albras in Brazil.

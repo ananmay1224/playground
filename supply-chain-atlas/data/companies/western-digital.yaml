@@ -1,6 +1,8 @@
 id: western-digital
 name: Western Digital
 hq_country: US
+listings:
+  - {ticker: WDC, exchange: XNAS, currency: USD}
 aliases: [WDC, WD]
 notes: >
   Made NAND (jointly with Kioxia) until it spun the flash business off as SanDisk in

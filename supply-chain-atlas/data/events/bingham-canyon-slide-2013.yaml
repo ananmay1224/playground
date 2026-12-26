@@ -1,0 +1,21 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: bingham-canyon-slide-2013
+name: Pit-wall slide at Bingham Canyon (US)
+label: landslide
+start: '2013-04-11'
+status: settled
+sources:
+- rio-6k-2013-04-19
+footprints:
+- kind: entities
+  entities:
+  - bingham-canyon
+claims:
+- text: Rio Tinto said the slide would cut its copper output that year.
+  tier: 0
+  source: rio-6k-2013-04-19
+  quote: At Bingham Canyon, last week’s pit wall slide will have a significant impact on our copper production
+    this year.
+notes: The Manefay slide happened late on 10 April 2013 (local time) and was announced on the 11th. No
+  sourced loss figure yet.
