@@ -1,0 +1,22 @@
+# USGS Mineral Commodity Summaries 2026, potash: mine production by country.
+# Written by tools/usgs_mcs.py from the MCS data release CSV. Every country USGS names;
+# 'Other countries' (about 1%) isn't a site. Shares are output / the rounded world total, so marked estimated.
+# 12 of 12 country figures are USGS estimates.
+source: usgs-mcs-2026-potash
+period: "2025"
+shares: {basis: volume, denominator: world potash production (K2O equivalent), estimated: true}
+output: {unit: t K2O}
+market: {value: 4.9e+07, unit: t K2O}
+rows:
+  - {from: "potash@CA", shares: 0.3061, output: 1.5e+07}
+  - {from: "potash@RU", shares: 0.2041, output: 1e+07}
+  - {from: "potash@CN", shares: 0.1286, output: 6.3e+06}
+  - {from: "potash@BY", shares: 0.1224, output: 6e+06}
+  - {from: "potash@DE", shares: 0.0612, output: 3e+06}
+  - {from: "potash@LA", shares: 0.0490, output: 2.4e+06}
+  - {from: "potash@IL", shares: 0.0408, output: 2e+06}
+  - {from: "potash@JO", shares: 0.0367, output: 1.8e+06}
+  - {from: "potash@CL", shares: 0.0122, output: 600000}
+  - {from: "potash@US", shares: 0.0102, output: 500000}
+  - {from: "potash@ES", shares: 0.0092, output: 450000}
+  - {from: "potash@BR", shares: 0.0061, output: 300000}

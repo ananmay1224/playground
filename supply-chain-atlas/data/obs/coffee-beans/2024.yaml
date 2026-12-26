@@ -1,0 +1,23 @@
+# FAOSTAT crops and livestock production (QCL), 2024. Written by tools/faostat.py.
+# Countries in the top 12 in any year written, as sector-level sites. FAO prints tonnes; shares are
+# output / World total, so they're marked estimated. `flag` is FAO's: A official,
+# E estimated, I imputed, X from an international organisation.
+source: faostat-qcl-2025-12
+period: "2024"
+shares: {basis: volume, denominator: world green coffee production, estimated: true}
+output: {unit: t}
+market: {value: 1.12849e+07, unit: t}
+rows:
+  - {from: "coffee-beans@BR", shares: 0.3002, output: 3.38772e+06, notes: "flag A"}
+  - {from: "coffee-beans@VN", shares: 0.1786, output: 2.01529e+06, notes: "flag A"}
+  - {from: "coffee-beans@CO", shares: 0.0744, output: 839847, notes: "flag A"}
+  - {from: "coffee-beans@ID", shares: 0.0716, output: 807578, notes: "flag A"}
+  - {from: "coffee-beans@ET", shares: 0.0510, output: 575696, notes: "flag I"}
+  - {from: "coffee-beans@UG", shares: 0.0356, output: 402000, notes: "flag X"}
+  - {from: "coffee-beans@IN", shares: 0.0322, output: 363000, notes: "flag A"}
+  - {from: "coffee-beans@PE", shares: 0.0318, output: 358994, notes: "flag A"}
+  - {from: "coffee-beans@CF", shares: 0.0288, output: 324923, notes: "flag I"}
+  - {from: "coffee-beans@HN", shares: 0.0287, output: 324015, notes: "flag A"}
+  - {from: "coffee-beans@GT", shares: 0.0199, output: 224860, notes: "flag A"}
+  - {from: "coffee-beans@MX", shares: 0.0172, output: 194470, notes: "flag E"}
+  - {from: "coffee-beans@GN", shares: 0.0155, output: 174847, notes: "flag I"}

@@ -51,3 +51,31 @@
 - {id: UZ, name: Uzbekistan}
 - {id: VN, name: Vietnam}
 - {id: ZA, name: South Africa}
+- {id: BE, name: Belgium}
+- {id: LY, name: Libya}
+- {id: "NO", name: Norway}
+- {id: CF, name: Central African Republic}
+- {id: ET, name: Ethiopia}
+- {id: GN, name: Guinea}
+- {id: GT, name: Guatemala}
+- {id: HN, name: Honduras}
+- {id: PE, name: Peru}
+- {id: UG, name: Uganda}
+- {id: CD, name: DR Congo}
+- {id: CI, name: "Côte d'Ivoire"}
+- {id: CM, name: Cameroon}
+- {id: DO, name: Dominican Republic}
+- {id: EC, name: Ecuador}
+- {id: GH, name: Ghana}
+- {id: PG, name: Papua New Guinea}
+- {id: SL, name: Sierra Leone}
+- {id: JO, name: Jordan}
+- {id: LA, name: Laos}
+- {id: LT, name: Lithuania}
+- {id: CH, name: Switzerland}
+- {id: IS, name: Iceland}
+- {id: MN, name: Mongolia}
+- {id: MZ, name: Mozambique}
+- {id: PA, name: Panama}
+- {id: SK, name: Slovakia}
+- {id: ZM, name: Zambia}

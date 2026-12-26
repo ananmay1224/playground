@@ -1,0 +1,7 @@
+id: kroger
+name: Kroger
+hq_country: US
+listings:
+  - {ticker: KR, exchange: XNYS, currency: USD}
+notes: >
+  US supermarket chain. Named in Vital Farms' 10-K.

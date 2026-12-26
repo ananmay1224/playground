@@ -1,0 +1,7 @@
+id: freeport-mcmoran
+name: Freeport-McMoRan
+hq_country: US
+listings:
+  - {ticker: FCX, exchange: XNYS, currency: USD}
+notes: >
+  Runs Grasberg (Indonesia), Morenci (US) and Cerro Verde (Peru). One of the largest listed copper miners.

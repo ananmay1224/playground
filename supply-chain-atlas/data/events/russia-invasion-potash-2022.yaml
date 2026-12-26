@@ -1,0 +1,22 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: russia-invasion-potash-2022
+name: Russian invasion of Ukraine threatens Russian and Belarusian potash
+label: war
+start: '2022-02-24'
+status: settled
+sources:
+- dtn-fertilizer-prices-2022-02
+footprints:
+- kind: countries
+  countries:
+  - RU
+  - BY
+  materials:
+  - potash
+  notes: Sanctions and shipping risk rather than lost capacity; no capacity_loss is sourced at the start date.
+claims:
+- text: The day before, analysts warned a conflict could push fertiliser prices up.
+  tier: 0
+  source: dtn-fertilizer-prices-2022-02
+  quote: A Russia-Ukraine military conflict could completely alter the oil prices outlook and cause fertilizer prices
+    to move higher.

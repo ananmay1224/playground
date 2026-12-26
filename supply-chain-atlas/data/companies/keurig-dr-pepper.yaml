@@ -1,0 +1,7 @@
+id: keurig-dr-pepper
+name: Keurig Dr Pepper
+hq_country: US
+listings:
+  - {ticker: KDP, exchange: XNAS, currency: USD, valid_from: 2018-07-10}
+notes: >
+  Keurig coffee pods and brewers plus soft drinks, formed in July 2018 from Keurig Green Mountain and Dr Pepper Snapple.

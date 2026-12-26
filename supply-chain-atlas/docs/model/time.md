@@ -35,8 +35,15 @@ strings). Accepted forms:
 - **Two times, not one.** "What was true in 2021-Q1" (`at`) and "what could anyone
   have known by the end of 2021-Q1" (`as_of`) are different questions. The first uses
   every source, including ones published later; the second runs about a quarter
-  behind, because rankings come out two to three months after a quarter ends. The web
-  page offers both as "What was true" and "What we knew then".
+  behind, because rankings come out two to three months after a quarter ends. The
+  supply chain page (`chain.html`) offers both as "What was true" and "What we knew
+  then". The landing map (`index.html`) shows only "What was true", to keep it simple;
+  the backtest page (`backtest.html`) uses `as_of` cut-offs per event instead of
+  quarters (see [events](events.md)).
+- **The view lives in the URL.** `?root=laptop&q=2024-Q2&mode=known&select=dram`
+  (`web/common.js`), so a link between pages, or one shared with someone, opens on the
+  same product, quarter and mode. The latest quarter and "what was true" are the
+  defaults and stay out of the URL.
 - **`at` hides** an edge, company, facility or site outside its validity window (and a
   site whose company or plant is hidden), and a number whose `period` hasn't started
   yet. A plant's output rolls up to whoever operated it at `at` (`operators[]`, see

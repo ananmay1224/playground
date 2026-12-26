@@ -1,0 +1,22 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: nutrien-cory-curtailment-2023
+name: BC port strike forces Nutrien to curtail its Cory potash mine
+label: port strike
+start: '2023-07-11'
+status: settled
+sources:
+- nutrien-cory-curtailment-2023
+footprints:
+- kind: entities
+  entities:
+  - nutrien
+  materials:
+  - potash
+  notes: Only the Cory mine; Nutrien's mines aren't separate facilities yet, so the footprint names the company.
+claims:
+- text: Nutrien curtailed Cory because the Vancouver strike shut Canpotex's export terminal.
+  tier: 0
+  source: nutrien-cory-curtailment-2023
+  quote: announced today that it has curtailed production at its Cory potash mine due to the loss of export capacity
+    through Canpotex’s Neptune terminal as a result of the International Longshore and Warehouse Union (ILWU) Canada
+    strike at the Port of Vancouver

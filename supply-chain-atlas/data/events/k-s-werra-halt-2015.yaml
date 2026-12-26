@@ -1,0 +1,22 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: k-s-werra-halt-2015
+name: K+S must halt Werra potash plants for lack of wastewater permits
+label: permit halt
+start: '2015-11-27'
+status: settled
+sources:
+- chemanager-k-s-december-2015
+footprints:
+- kind: entities
+  entities:
+  - k-s-werra
+  materials:
+  - potash
+claims:
+- text: K+S expected little effect on deliveries from the December 2015 interruption.
+  tier: 0
+  source: chemanager-k-s-december-2015
+  quote: K+S said it does not anticipate that the interruption of production will have any impact on deliveries
+    to customers except in isolated cases
+notes: K+S announced on 27 November 2015 that Hattorf and Unterbreizbach would stop from 1 December pending a disposal
+  permit. No capacity figure was given.

@@ -1,0 +1,7 @@
+id: smucker
+name: J.M. Smucker
+hq_country: US
+listings:
+  - {ticker: SJM, exchange: XNYS, currency: USD}
+notes: >
+  US food company that roasts Folgers and Dunkin' retail coffee (Folgers bought from P&G in 2008). Green coffee is its largest raw-material cost.

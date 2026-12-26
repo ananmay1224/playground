@@ -1,0 +1,30 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: san-ciprian-curtailment-2021
+name: Alcoa curtails San Ciprian smelter for two years (Spain)
+label: energy curtailment
+start: '2021-12-29'
+status: settled
+sources:
+- alcoa-8k-2022-01-19
+footprints:
+- kind: entities
+  entities:
+  - san-ciprian
+  materials:
+  - aluminium
+  capacity_loss:
+    low: 1.0
+    high: 1.0
+    tier: 0
+    source: alcoa-8k-2022-01-19
+    quote: Reached agreement to curtail the San Ciprián smelter in Spain for two years;
+  duration_days:
+    low: 730
+    high: 730
+    tier: 0
+    source: alcoa-8k-2022-01-19
+    quote: Reached agreement to curtail the San Ciprián smelter in Spain for two years;
+notes: Agreed with workers on 29 December 2021 because of Spanish power prices; the alumina refinery kept
+  running. The quoted source came out on 19 January 2022, so at day 0 the atlas sees the plant hit but
+  not the size.

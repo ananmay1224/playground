@@ -19,7 +19,7 @@ is stored.
 | kind | stored in | fields |
 |---|---|---|
 | `material` | `data/materials/<id>.yaml`, one per file | `category`, `hs_codes[]`, `parent`, `utility`, `shelf_life_days[]`, `global_output[]`, `demand_split[]` |
-| `company` | `data/companies/<id>.yaml`, one per file | `hq_country`, `aliases[]`, `valid_from`, `valid_to`, `parent_company`, `external_ids`, `known_for[]` |
+| `company` | `data/companies/<id>.yaml`, one per file | `hq_country`, `aliases[]`, `valid_from`, `valid_to`, `parent_company`, `external_ids`, `known_for[]`, `listings[]` |
 | `facility` | `data/facilities.yaml` | `operators[]`, `country`, `city`, `area`, `lat`, `lon`, `location_precision` (`site` / `city` / `country`), `sources[]`, `valid_from`, `valid_to` |
 | `site` | `data/sites/<material>.yaml` | `material`, `company`, `facility`, `country`, `alt_choice`, `sources[]`, `confidence`, `estimated`, `valid_from`, `valid_to`, `capacity[]`, `output[]`, `shares[]`, `share_of_company[]` |
 | `country` | `data/places/countries.yaml` | the id is the ISO 3166-1 alpha-2 code |
@@ -84,6 +84,11 @@ facility it belongs to.
 - **"Known for" is derived.** `Atlas.known_for` lists the materials a company has
   sites for. `known_for[]` on a company is only for materials it has no site for
   yet, and those come out marked unverified, so tags can't disagree with sites.
+- **Listings sit on the company that's listed.** `listings[]` says where its shares
+  trade (ticker, exchange, currency, dates; see [prices](prices.md)). A subsidiary
+  with none is priced through its nearest listed `parent_company`: AB Mauri through
+  Associated British Foods. Private companies (CXMT, Lesaffre, EW Group) have none and
+  stay out of share-price backtests.
 - **Companies get validity windows when their identity changes.** A spin-off or merger
   makes a new id rather than renaming one: `sandisk` has `valid_from: 2025-02` (the
   spin-off from Western Digital), and Western Digital's NAND site ends then. Usually
@@ -120,6 +125,9 @@ facility it belongs to.
   `boundary`.
 - `known_for[]` must name known materials, and none the company already has a site
   for.
+- A listing's `exchange` must look like a MIC and its `currency` like an ISO 4217
+  code; the same exchange and ticker can't appear twice; a warning if a listed company
+  has no `primary` listing.
 - A node's `valid_from` can't be after its `valid_to`.
 - Give `lat` and `lon` together or not at all. They must be in range, and if present
   `location_precision` must be `site`, `city`, or `country`.

@@ -1,3 +1,5 @@
 id: globalfoundries
 name: GlobalFoundries
 hq_country: US
+listings:
+  - {ticker: GFS, exchange: XNAS, currency: USD, valid_from: 2021-10-28}

@@ -1,0 +1,26 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: ivory-coast-forward-sales-halt-2023
+name: Ivory Coast halts forward sales of its 2024/25 cocoa
+label: crop shortfall
+start: '2023-12-08'
+status: settled
+sources:
+- esm-ivory-coast-forward-sales-2023
+footprints:
+- kind: countries
+  countries:
+  - CI
+  materials:
+  - cocoa-beans
+  capacity_loss:
+    low: 0.35
+    high: 0.35
+    tier: 0
+    source: esm-ivory-coast-forward-sales-2023
+    quote: has seen a roughly 35% drop in production so far in the 2023/24 season
+    notes: Arrivals so far against the season before, not a final crop figure.
+claims:
+- text: The regulator stopped selling 2024/25 export contracts over low output.
+  tier: 0
+  source: esm-ivory-coast-forward-sales-2023
+  quote: has halted sales of cocoa export contracts for the 2024/25 season due to concerns about low output

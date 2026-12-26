@@ -1,0 +1,21 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: lithuania-belarus-potash-transit-2022
+name: Lithuania ends Belarusian potash transit through Klaipėda
+label: transit ban
+start: '2022-01-12'
+status: settled
+sources:
+- rferl-lithuania-potash-2022
+footprints:
+- kind: entities
+  entities:
+  - belaruskali
+  materials:
+  - potash
+  notes: Cuts Belaruskali's main export route; the share of exports affected isn't in the source.
+claims:
+- text: Lithuania terminated the railway contract carrying Belaruskali's potash.
+  tier: 0
+  source: rferl-lithuania-potash-2022
+  quote: Lithuania has terminated its state-owned railway contract with Minsk on the transportation of Belarusian
+    potash

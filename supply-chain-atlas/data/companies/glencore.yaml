@@ -1,0 +1,7 @@
+id: glencore
+name: Glencore
+hq_country: CH
+listings:
+  - {ticker: GLEN, exchange: XLON, currency: GBP, valid_from: 2011-05-19}
+notes: >
+  Miner and trader: Katanga and Mutanda (Congo), Collahuasi and Antamina stakes, and copper smelters. Listed in London since May 2011.

@@ -1,0 +1,7 @@
+id: cocoa-products
+name: Cocoa products (liquor, butter, powder)
+category: material
+hs_codes: ["180310", "180400", "180500"]  # cocoa paste, cocoa butter, cocoa powder
+notes: >
+  What grinders make from cocoa beans, sold on to chocolate makers. Grinders mostly
+  sell cost-plus, so bean prices pass through to their customers.

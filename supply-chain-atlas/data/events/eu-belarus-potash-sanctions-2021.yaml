@@ -1,0 +1,22 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: eu-belarus-potash-sanctions-2021
+name: EU restricts trade in Belarusian potash
+label: sanctions
+start: '2021-06-24'
+status: settled
+sources:
+- eeas-belarus-sanctions-2021
+footprints:
+- kind: countries
+  countries:
+  - BY
+  materials:
+  - potash
+  notes: 'A trade restriction, not lost capacity: what it takes off the market isn''t stated, so there''s no capacity_loss.
+    Better as a flows footprint (#17).'
+claims:
+- text: The EU restricted trade in Belarusian potash.
+  tier: 0
+  source: eeas-belarus-sanctions-2021
+  quote: Trade in petroleum products, potassium chloride ('potash'), and goods used for the production or manufacturing
+    of tobacco products is restricted.

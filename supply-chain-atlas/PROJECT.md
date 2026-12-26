@@ -1,13 +1,24 @@
 ---
 name: supply-chain-atlas
 summary: Company-level graph of global supply chains, starting with laptops, for spotting supply-shock risk.
-status: active
+status: archived
 created: 2026-11-28
 ---
 
 # supply-chain-atlas
 
 Company-level graph of global supply chains, starting with laptops, for spotting supply-shock risk.
+
+## Where it ended (2026-12-25)
+
+Archived. What works: the store and chain assembly (laptops, bread, eggs, copper,
+aluminium, potash, coffee, cocoa), events and impact, the trade layer, the four pages,
+and the what-if scenario page. The graph explains share moves (51 of 57 link signs
+right) but can't forecast them (50.85%, about a coin flip). The reasons are in
+[docs/research/forecasting-edge.md](docs/research/forecasting-edge.md): the signal is
+already priced and our sample is too small to see what's left. Use the atlas as an
+exposure tool. Open follow-ups stay as GitHub issues (#66, #68, #69, #70 for the
+backtests).
 
 ## Goal
 
@@ -71,8 +82,10 @@ Build order and status:
    See [docs/model/trade.md](docs/model/trade.md). Next: flows for sanctions (#17).
 3. Lead times and buffers (#20), recovery base rates (#21), phased recovery (#19).
 4. Events page and map overlay with a time scrubber (#22).
-5. LLM ingestion (structured feeds first: GDACS, USGS, OFAC/EU lists, GDELT; then web
-   search). Runs locally only for now.
+5. **Done (2026-12-24):** ingestion (`tools/ingest.py`). USGS and GDACS hazards become
+   drafts by code alone; GDELT news goes through Claude, with quotes checked against the
+   article. Drafts wait in `data/events/drafts/` for `atlas review`. Runs locally only.
+   See [docs/model/ingestion.md](docs/model/ingestion.md). Not yet: OFAC/EU lists, web search.
 
 Backlog: [human review of drafted events (#3)](https://github.com/ananmay1224/playground/issues/3),
 [running ingestion without exposing an API key (#4)](https://github.com/ananmay1224/playground/issues/4).
@@ -108,6 +121,34 @@ We're going deep on one vertical first to test the data model. The data model an
 reasoning behind it are in [docs/](docs/README.md), with one doc per part (nodes, edges,
 observations, time, sources, feeds, analyses, map sites, events, trade, assembly).
 
+## Plan: share prices (agreed 2026-12-24)
+
+Goal: find out whether supply-chain shocks show up in share prices the way the graph
+predicts. A shock reaches a share price in two steps (shock to commodity price, then
+commodity price to company), and each is tested on its own. Simple chains come first,
+because chips are noisy: nitrogen fertiliser (gas in, urea out), eggs, and bakers
+buying wheat. Producers first, plus a few buyers as a harder test. Share prices stay
+in the local cache, since free sources don't allow redistribution; the repo keeps
+tickers and computed statistics. Commodity prices from the World Bank (CC BY 4.0) and
+BLS (public domain) are committed. See [docs/model/prices.md](docs/model/prices.md)
+and [docs/model/backtests.md](docs/model/backtests.md).
+
+1. **Done (2026-12-24):** listings on companies, commodity series (`tools/prices.py`),
+   and the price-link test (`atlas links`): signs from the graph, monthly loadings,
+   placebos and a naive baseline, shown on `backtest.html`. First run: signs right in
+   12 of 17, 5 confirmed, 1 contradicted (CF and European gas, a second-order price
+   effect the rule doesn't have yet).
+2. Plant capacity and second-order prices in the rule, then the chemistry and food
+   companies still missing (Nutrien, OCI, ADM, Bunge, Post).
+3. Event studies: bird-flu outbreaks for eggs (USDA data, downloaded by hand), gas
+   shocks for nitrogen, then the chip events.
+4. Live predictions: commit the model's call on each new event before the market
+   answers (#49).
+5. **Done (2026-12-25):** what-if scenarios (`atlas scenario`, `scenario.html`): the
+   backtest's measured loadings read as exposures, so a price move shows who gains or
+   loses and through what. Exposure, not a forecast. Supply-loss scenarios next (#67).
+   See [docs/model/scenarios.md](docs/model/scenarios.md).
+
 ## How to run
 
 ```sh
@@ -123,6 +164,14 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m atlas events                # list and check shock events in data/events/
 .venv/bin/python -m atlas impact hualien-earthquake-2024   # what it hits, how much, how long
 .venv/bin/python -m atlas impact ukraine-neon-2022 --max-tier 0 --as-of 2022-03-15
+.venv/bin/python tools/ingest.py --dry-run          # hazard and news drafts: what passes, and the prompts
+.venv/bin/python tools/ingest.py --feeds usgs,gdacs # hazard drafts, no key; news needs ANTHROPIC_API_KEY
+.venv/bin/python -m atlas review                    # drafts waiting for review; --accept ID / --reject ID
+.venv/bin/python tools/prices.py commodities        # World Bank + BLS monthly prices -> data/prices/
+.venv/bin/python tools/prices.py shares             # daily share prices -> local cache only (not committed)
+.venv/bin/python -m atlas links                     # do share prices follow the chain? --all adds placebos
+.venv/bin/python -m atlas links --write             # web/backtest.js for backtest.html and scenario.html
+.venv/bin/python -m atlas scenario wb-copper 20      # who's exposed if copper rises 20%; --company ID for one company
 .venv/bin/python -m atlas trade dram                # top exporters of the material's HS code
 .venv/bin/python -m atlas assemble ssd --country TW  # one chain from the store, with what's known and missing
 .venv/bin/python -m atlas assemble bread             # also: eggs
@@ -132,8 +181,15 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m unittest discover tests
 ```
 
-The web view is `index.html`: open it directly, or see it on the playground site. It
-reads `web/data.js`, which `export` generates from `data/`. A test fails if it's stale.
+The web view is four static pages: `index.html` (the map and latest news),
+`chain.html?root=<product>` (one product's supply chain, with the time bar),
+`backtest.html?event=<id>` (a past event judged with only what was published by a
+cut-off) and `scenario.html?series=<id>&move=<percent>` (what if a price moves). Open them directly, or see them on the playground site. They share
+`web/common.js` and `web/style.css`, each has its own `web/page-*.js`, and all read
+`web/data.js`, which `export` generates from `data/`. A test fails if it's stale.
+`backtest.html` and `scenario.html` also load `web/backtest.js` (share-price statistics from `atlas links
+--write`) when it exists; it can't be rebuilt without the local share prices, so no test
+checks it's current.
 
 Data lives in `data/` as YAML. Every number needs a source in `data/sources.yaml`.
 Materials, companies, plants and production sites each have their own files (see

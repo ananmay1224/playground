@@ -1,0 +1,21 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: brazil-drought-2024
+name: Brazil's worst drought in seven decades threatens next year's arabica
+label: drought
+start: '2024-09-16'
+status: settled
+sources:
+- phys-brazil-drought-2024
+footprints:
+- kind: countries
+  countries:
+  - BR
+  materials:
+  - coffee-beans
+claims:
+- text: Growers in Minas Gerais were waiting for rain to set next year's crop.
+  tier: 0
+  source: phys-brazil-drought-2024
+  quote: In southeastern Minas Gerais, home to 70 percent of Brazilian Arabica, coffee growers are also anxiously
+    awaiting the rains needed to encourage their shrubs to flower and form the coffee berries that will be picked
+    next year.

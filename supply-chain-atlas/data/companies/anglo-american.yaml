@@ -1,0 +1,7 @@
+id: anglo-american
+name: Anglo American
+hq_country: GB
+listings:
+  - {ticker: AAL, exchange: XLON, currency: GBP}
+notes: >
+  Copper in Chile (Los Bronces, 44% of Collahuasi) and Peru (Quellaveco), plus iron ore and diamonds.

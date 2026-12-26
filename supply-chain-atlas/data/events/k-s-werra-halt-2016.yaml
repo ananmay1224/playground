@@ -1,0 +1,25 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: k-s-werra-halt-2016
+name: Low Werra flow halts K+S potash plants again
+label: permit halt
+start: '2016-03-29'
+status: settled
+sources:
+- chemanager-k-s-waste-2016
+footprints:
+- kind: entities
+  entities:
+  - k-s-werra
+  materials:
+  - potash
+claims:
+- text: About 950 workers went on short time at Hattorf and Unterbreizbach.
+  tier: 0
+  source: chemanager-k-s-waste-2016
+  quote: Short-time working will apply to around 650 employees at the Hattorf and the Hattorf-Wintershall mine as
+    well as to some 300 employees at Unterbreizbach and Merkers.
+- text: Wintershall kept producing.
+  tier: 0
+  source: chemanager-k-s-waste-2016
+  quote: Production at the Wintershall site will continue for the present.
+notes: Announced 29 March 2016, effective 1 April. No capacity figure was given.

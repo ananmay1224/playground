@@ -1,0 +1,9 @@
+id: bhp
+name: BHP
+hq_country: AU
+listings:
+  - {ticker: BHP, exchange: XASX, currency: AUD}
+  - {ticker: BHP, exchange: XNYS, currency: USD, primary: false, notes: ADR}
+  - {ticker: BLT, exchange: XLON, currency: GBP, primary: false, valid_to: 2022-01-28, notes: BHP Billiton plc until the 2022 unification}
+notes: >
+  Operates Escondida, the world's largest copper mine (57.5%), and owns part of Antamina. Iron ore is its biggest business.

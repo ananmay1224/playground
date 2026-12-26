@@ -1,0 +1,10 @@
+# Bauxite: mines, then companies. No shares yet.
+
+- {facility: gove, sources: [wikipedia-gove-2009-12], confidence: med}
+- {facility: cbg-sangaredi, sources: [wikipedia-cbg-2021-07, wikipedia-cbg-2021-10], confidence: med}
+- {facility: dian-dian, sources: [wikipedia-dian-dian-2021-07], confidence: med}
+- {company: rio-tinto, sources: [wikipedia-rio-tinto-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: alcoa, sources: [wikipedia-alcoa-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: norsk-hydro, sources: [wikipedia-norsk-hydro-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: rusal, country: RU, sources: [wikipedia-rusal-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: chalco, country: CN, sources: [wikipedia-chalco-2008-04], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}

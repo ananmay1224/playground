@@ -1,0 +1,25 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: icco-cocoa-deficit-forecast-2024
+name: ICCO forecasts an 11% fall in world cocoa supply
+label: crop forecast
+start: '2024-02-29'
+status: settled
+sources:
+- icco-qbcs-2024-02
+footprints:
+- kind: materials
+  materials:
+  - cocoa-beans
+  capacity_loss:
+    low: 0.109
+    high: 0.109
+    tier: 0
+    source: icco-qbcs-2024-02
+    quote: global cocoa supply is anticipated to decline by almost 11% to 4.449 million tonnes
+    notes: World gross production 4,996 to 4,449 thousand tonnes, -10.9%.
+claims:
+- text: The ICCO expected a 374,000-tonne deficit for 2023/24.
+  tier: 0
+  source: icco-qbcs-2024-02
+  quote: Surplus/deficit b/ – 99 – 74 – 374
+notes: 'A forecast, not a physical event: it tests whether new information about supply moves the shares.'

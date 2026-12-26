@@ -1,0 +1,7 @@
+id: mmg
+name: MMG
+hq_country: AU
+listings:
+  - {ticker: "1208", exchange: XHKG, currency: HKD}
+notes: >
+  Controlled by China Minmetals; runs Las Bambas in Peru (62.5%). Listed in Hong Kong.

@@ -1,0 +1,24 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: gove-refinery-suspension-2013
+name: Rio Tinto to suspend Gove alumina refinery (Australia)
+label: plant closure
+start: '2013-11-29'
+status: settled
+sources:
+- rio-gove-2013
+footprints:
+- kind: entities
+  entities:
+  - gove
+  materials:
+  - alumina
+  capacity_loss:
+    low: 1.0
+    high: 1.0
+    tier: 0
+    source: rio-gove-2013
+    quote: Rio Tinto will move to suspend alumina production at Gove and focus on its bauxite operations
+      after determining the refinery is no longer a viable business in the current market environment.
+    notes: Phased through 2014; bauxite mining continues.
+notes: A closure for economic reasons rather than an accident, but it removes supply.

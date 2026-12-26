@@ -1,0 +1,24 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: central-america-coffee-rust-2013
+name: Leaf rust spreads through Central American coffee
+label: crop disease
+start: '2013-01-18'
+status: settled
+sources:
+- phys-central-america-rust-2013
+footprints:
+- kind: countries
+  countries:
+  - HN
+  - GT
+  materials:
+  - coffee-beans
+claims:
+- text: Rust had reached 35% of the region's coffee area.
+  tier: 0
+  source: phys-central-america-rust-2013
+  quote: The parasite has latched on to 35 percent of the 958,000 hectares of sown crops, which will mean a loss
+    of two million coffee bean bags of 46 kilograms (100 pounds) each, industry officials told AFP.
+out_of_model:
+- name: Nicaragua, Costa Rica, El Salvador
+  why: Not among the top coffee producers in the atlas.

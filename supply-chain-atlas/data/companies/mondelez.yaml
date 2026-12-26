@@ -1,0 +1,7 @@
+id: mondelez
+name: Mondelez International
+hq_country: US
+listings:
+  - {ticker: MDLZ, exchange: XNAS, currency: USD, notes: "Kraft Foods Inc. (KFT) until October 2012; same company"}
+notes: >
+  Cadbury and Milka chocolate, Oreo biscuits. Owned Jacobs coffee until it went into JDE in July 2015.

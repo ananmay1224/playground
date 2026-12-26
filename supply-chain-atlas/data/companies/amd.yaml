@@ -1,4 +1,6 @@
 id: amd
 name: AMD
 hq_country: US
+listings:
+  - {ticker: AMD, exchange: XNAS, currency: USD}
 notes: "Fabless. Its chips are made by foundries, mainly TSMC."

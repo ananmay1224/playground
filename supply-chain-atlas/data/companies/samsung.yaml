@@ -1,4 +1,6 @@
 id: samsung
 name: Samsung Electronics
 hq_country: KR
+listings:
+  - {ticker: "005930", exchange: XKRX, currency: KRW}
 notes: Makes memory and runs a foundry (Samsung Foundry).

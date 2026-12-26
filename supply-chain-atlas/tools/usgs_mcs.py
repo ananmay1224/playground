@@ -34,6 +34,7 @@ EDITIONS = {
 #              denominator, unit, multiplier from the CSV's thousand metric tons)
 MATERIALS = {
     "salt": ("SALT", "Mine production", "Salt", "world salt production", "t", 1e3),
+    "potash": ("POTASH", "Mine production", "Potash", "world potash production (K2O equivalent)", "t K2O", 1e3),
     "ammonia": ("NITROGEN", "Plant production", "Nitrogen (fixed) - ammonia", "world ammonia production (N content)", "t N", 1e3),
 }
 # Country names as USGS writes them -> ISO 3166-1 alpha-2. The script stops on any it doesn't know.
@@ -43,7 +44,7 @@ ISO = {
     "Canada": "CA", "Chile": "CL", "China": "CN", "Colombia": "CO", "Congo (Kinshasa)": "CD", "Cuba": "CU",
     "Egypt": "EG", "Finland": "FI", "France": "FR", "Germany": "DE", "Greece": "GR", "India": "IN",
     "Indonesia": "ID", "Iran": "IR", "Iraq": "IQ", "Israel": "IL", "Italy": "IT", "Japan": "JP",
-    "Jordan": "JO", "Kazakhstan": "KZ", "Korea, Republic of": "KR", "Kuwait": "KW", "Libya": "LY",
+    "Jordan": "JO", "Kazakhstan": "KZ", "Korea, Republic of": "KR", "Kuwait": "KW", "Laos": "LA", "Libya": "LY",
     "Lithuania": "LT", "Malaysia": "MY", "Mexico": "MX", "Morocco": "MA", "Netherlands": "NL",
     "New Zealand": "NZ", "Nigeria": "NG", "Norway": "NO", "Oman": "OM", "Pakistan": "PK", "Peru": "PE",
     "Philippines": "PH", "Poland": "PL", "Portugal": "PT", "Qatar": "QA", "Romania": "RO", "Russia": "RU",

@@ -1,0 +1,8 @@
+id: cf-industries
+name: CF Industries
+hq_country: US
+listings:
+  - {ticker: CF, exchange: XNYS, currency: USD, valid_from: 2005-08-11}
+notes: >
+  Largest ammonia maker in North America. Its plants burn US and Canadian gas but sell
+  into a world nitrogen price, which is set by European producers when gas there is dear.

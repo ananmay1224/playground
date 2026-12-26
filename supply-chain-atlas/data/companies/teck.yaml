@@ -1,0 +1,8 @@
+id: teck
+name: Teck Resources
+hq_country: CA
+listings:
+  - {ticker: TECK.B, exchange: XTSE, currency: CAD}
+  - {ticker: TECK, exchange: XNYS, currency: USD, primary: false}
+notes: >
+  Highland Valley (Canada), Quebrada Blanca (Chile) and 22.5% of Antamina.

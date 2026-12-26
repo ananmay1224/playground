@@ -1,0 +1,13 @@
+# Roasted coffee: named roasters, one site per company. No shares yet.
+
+- {company: starbucks, country: US, sources: [wikipedia-starbucks-2008], confidence: high,
+   notes: "\"a local coffee bean roaster and retailer\"; roasting plants in the US."}
+- {company: nestle, country: CH, sources: [wikipedia-nestle-2008], confidence: high, notes: "Nescafé and Nespresso."}
+- {company: smucker, country: US, sources: [wikipedia-smucker-2009], confidence: high, valid_from: 2008-11,
+   notes: "\"On June 4, 2008, Smucker's announced that it would purchase the Folgers coffee brand division\". The deal closed in November 2008 (date ours)."}
+- {company: keurig-dr-pepper, country: US, sources: [wikipedia-kdp-2018], confidence: high, valid_from: 2018-07,
+   notes: "Keurig pods. \"Its east-coast division sells coffee and other beverages, and Keurig brewers.\""}
+- {company: jde-peets, country: NL, sources: [wikipedia-jde-peets-2020], confidence: high, valid_from: 2015-07,
+   notes: "\"It was formed in 2015 following the merger of the coffee division of Mondelez International with Douwe Egberts.\""}
+- {company: mondelez, country: US, sources: [wikipedia-mondelez-2012], confidence: med, valid_to: 2015-07,
+   notes: "Jacobs coffee, until it went into JDE in July 2015 (date ours). \"Cadbury and Milka chocolate, Jacobs coffee\"."}

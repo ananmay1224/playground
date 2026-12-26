@@ -1,0 +1,7 @@
+id: aluminium
+name: Aluminium (primary)
+category: material
+hs_codes: ["760110"]
+notes: >
+  Unwrought, not alloyed: the LME contract. Smelted from alumina with huge amounts of
+  electricity, so power prices and outages drive smelter shutdowns.

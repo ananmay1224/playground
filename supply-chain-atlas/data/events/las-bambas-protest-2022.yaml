@@ -1,0 +1,28 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: las-bambas-protest-2022
+name: Protests halt Las Bambas (Peru)
+label: community protest
+start: '2022-04-19'
+status: settled
+sources:
+- mining-technology-las-bambas-2022
+- iom3-las-bambas-2022
+footprints:
+- kind: entities
+  entities:
+  - las-bambas
+  capacity_loss:
+    low: 1.0
+    high: 1.0
+    tier: 0
+    source: mining-technology-las-bambas-2022
+    quote: Australia-based base metal mining company MMG has announced the cessation of operations at
+      its Las Bambas copper mine in Peru from 20 April following protests.
+claims:
+- text: Las Bambas is about 2% of world copper supply.
+  tier: 0
+  source: iom3-las-bambas-2022
+  quote: The copper mine accounts for 2% of global copper supplies.
+notes: Fuerabamba community members entered the mine on 14 April; MMG announced the halt on 19 April.
+  Operations restarted in June.

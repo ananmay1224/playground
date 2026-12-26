@@ -1,0 +1,8 @@
+id: copper
+name: Copper (refined cathode)
+category: material
+hs_codes: ["740311"]
+notes: >
+  Grade A cathode, the form traded on the LME and COMEX. Made by smelting and refining
+  mine concentrate, by leaching ore (SX-EW, straight to cathode) or from scrap. Mine
+  outages hit concentrate first; the cathode price is what moves.

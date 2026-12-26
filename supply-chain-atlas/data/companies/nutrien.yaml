@@ -1,0 +1,8 @@
+id: nutrien
+name: Nutrien
+hq_country: CA
+listings:
+  - {ticker: NTR, exchange: XTSE, currency: CAD, valid_from: 2018-01-02}
+  - {ticker: NTR, exchange: XNYS, currency: USD, valid_from: 2018-01-02, primary: false}
+notes: >
+  World's largest potash producer, formed on 1 January 2018 from the merger of PotashCorp and Agrium. Its potash mines are in Saskatchewan.

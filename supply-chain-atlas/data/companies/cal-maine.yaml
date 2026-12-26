@@ -1,0 +1,8 @@
+id: cal-maine
+name: Cal-Maine Foods
+hq_country: US
+listings:
+  - {ticker: CALM, exchange: XNAS, currency: USD}
+notes: >
+  Largest US egg producer. Sells mostly at prices tied to the wholesale egg market, so
+  its earnings swing with egg prices.

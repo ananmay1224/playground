@@ -1,0 +1,23 @@
+# Primary aluminium: smelters, then companies. No shares yet.
+
+- {facility: portland-smelter, sources: [wikipedia-portland-2015-07], confidence: med}
+- {facility: point-henry-smelter, sources: [wikipedia-point-henry-2009-08], confidence: med}
+- {facility: san-ciprian, sources: [wikipedia-san-ciprian-2014-02], confidence: med}
+- {facility: hawesville-smelter, sources: [wikipedia-hawesville-2022-01], confidence: med}
+- {facility: bratsk-smelter, sources: [wikipedia-rusal-smelters-2018-01], confidence: med}
+- {facility: krasnoyarsk-smelter, sources: [wikipedia-rusal-smelters-2018-01], confidence: med}
+- {facility: sayanogorsk-smelter, sources: [wikipedia-rusal-smelters-2018-01], confidence: med}
+- {facility: tomago-smelter, sources: [wikipedia-rio-tinto-2008-12], confidence: med}
+- {facility: kitimat-smelter, sources: [wikipedia-kitimat-2014-12], confidence: med}
+- {facility: karmoy-smelter, sources: [wikipedia-karmoy-2013-08], confidence: med}
+- {facility: sunndal-smelter, sources: [wikipedia-sunndal-2009-11], confidence: med}
+- {facility: mozal-smelter, sources: [wikipedia-mozal-2009-12], confidence: med}
+- {facility: hillside-smelter, sources: [wikipedia-hillside-2015-12], confidence: med}
+- {company: rio-tinto, sources: [wikipedia-rio-tinto-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: alcoa, sources: [wikipedia-alcoa-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: norsk-hydro, sources: [wikipedia-norsk-hydro-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: century-aluminum, country: US, sources: [wikipedia-century-2016-03], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: rusal, country: RU, sources: [wikipedia-rusal-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: south32, sources: [wikipedia-south32-2015-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: chalco, country: CN, sources: [wikipedia-chalco-2008-04], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: china-hongqiao, country: CN, sources: [wikipedia-hongqiao-2017-10], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}

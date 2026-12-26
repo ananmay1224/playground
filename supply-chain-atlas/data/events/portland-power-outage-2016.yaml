@@ -1,0 +1,23 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: portland-power-outage-2016
+name: Power outage freezes potlines at Portland smelter (Australia)
+label: power outage
+start: '2016-12-01'
+status: settled
+sources:
+- alcoa-8k-2017-01-04
+footprints:
+- kind: entities
+  entities:
+  - portland-smelter
+claims:
+- text: A power outage hit the Portland smelter on 1 December 2016.
+  tier: 0
+  source: alcoa-8k-2017-01-04
+  quote: Alcoa also today announced that the December 1, 2016 power outage at the Portland Aluminum smelter
+    in Victoria, Australia is not expected to have a significant unfavorable impact on fourth quarter
+    results.
+notes: A fault on the Victorian grid cut power for hours and froze metal in the pots. Press reports said
+  the smelter ran below 30% for weeks; that figure isn't from a source we could fetch, so the loss is
+  left unknown.

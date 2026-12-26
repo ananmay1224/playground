@@ -1,4 +1,6 @@
 id: vis
 name: VIS
 hq_country: TW
+listings:
+  - {ticker: "5347", exchange: ROCO, currency: TWD, notes: Taipei Exchange (TPEx)}
 aliases: [Vanguard International Semiconductor]

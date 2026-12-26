@@ -1,0 +1,8 @@
+id: copper-concentrate
+name: Copper concentrate
+category: material
+hs_codes: ["260300"]
+notes: >
+  What most copper mines ship: ore ground and floated to roughly 25-30% copper. Priced
+  off the refined copper price, less smelting and refining charges. Mine sites in the
+  atlas make this, so a mine shock hits concentrate and reaches copper downstream.

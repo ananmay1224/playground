@@ -1,0 +1,8 @@
+id: associated-british-foods
+name: Associated British Foods
+hq_country: GB
+listings:
+  - {ticker: ABF, exchange: XLON, currency: GBP}
+notes: >
+  Parent of AB Mauri (yeast). Mostly Primark and sugar by revenue, so yeast barely moves
+  its share price.

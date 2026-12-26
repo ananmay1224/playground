@@ -1,0 +1,7 @@
+id: starbucks
+name: Starbucks
+hq_country: US
+listings:
+  - {ticker: SBUX, exchange: XNAS, currency: USD}
+notes: >
+  Coffee chain that roasts its own beans, so green coffee is a direct cost.

@@ -1,0 +1,7 @@
+id: century-aluminum
+name: Century Aluminum
+hq_country: US
+listings:
+  - {ticker: CENX, exchange: XNAS, currency: USD}
+notes: >
+  US smelters (Hawesville, Sebree, Mt. Holly) and Grundartangi in Iceland.

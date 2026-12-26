@@ -1,0 +1,8 @@
+id: walmart
+name: Walmart
+hq_country: US
+listings:
+  - {ticker: WMT, exchange: XNYS, currency: USD}
+notes: >
+  Largest US grocer (including Sam's Club). Named as the largest customer in Cal-Maine's
+  and Flowers Foods' 10-Ks.

@@ -1,0 +1,7 @@
+id: zijin-mining
+name: Zijin Mining
+hq_country: CN
+listings:
+  - {ticker: "2899", exchange: XHKG, currency: HKD}
+notes: >
+  Chinese miner; 39.6% of Kamoa-Kakula and stakes in many copper and gold mines.

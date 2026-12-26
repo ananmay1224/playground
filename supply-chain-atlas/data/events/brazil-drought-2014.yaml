@@ -1,0 +1,21 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: brazil-drought-2014
+name: Drought in Brazil's coffee belt
+label: drought
+start: '2014-02-05'
+status: settled
+sources:
+- business-standard-arabica-2014
+footprints:
+- kind: countries
+  countries:
+  - BR
+  materials:
+  - coffee-beans
+claims:
+- text: Dry weather was forecast to last through 20 February in the main growing region.
+  tier: 0
+  source: business-standard-arabica-2014
+  quote: Dry weather will persist through February 20 in the country's southeast, the main growing region, according
+    to Celso Oliveira, a meteorologist at weather forecaster Somar Meteorologia.
+notes: The date of arabica's biggest daily gain since 2004.

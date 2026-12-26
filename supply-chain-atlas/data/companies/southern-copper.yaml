@@ -1,0 +1,7 @@
+id: southern-copper
+name: Southern Copper
+hq_country: US
+listings:
+  - {ticker: SCCO, exchange: XNYS, currency: USD}
+notes: >
+  Grupo Mexico's copper arm: mines and smelters in Peru and Mexico. Headquartered in Phoenix.

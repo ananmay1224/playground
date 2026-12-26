@@ -1,0 +1,33 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: alunorte-cut-2018
+name: Alunorte ordered to halve output (Brazil)
+label: environmental order
+start: '2018-02-27'
+status: settled
+sources:
+- hydro-semas-2018
+- hydro-alunorte-fm-2018
+footprints:
+- kind: entities
+  entities:
+  - alunorte
+  capacity_loss:
+    low: 0.5
+    high: 0.5
+    tier: 0
+    source: hydro-semas-2018
+    quote: The Secretariat of Environment and Sustainability in the Brazilian state of Pará (SEMAS) issued
+      a statement late on Monday stating it will order Norwegian aluminum company Norsk Hydro ASA’s alumina
+      refinery Alunorte to cut production by 50 percent due to non-compliance with a resolution to achieve
+      a freeboard of 1 meter in the bauxite residue deposit DRS1.
+claims:
+- text: Alunorte declared force majeure after the cut.
+  tier: 0
+  source: hydro-alunorte-fm-2018
+  quote: Following orders from federal, state and local authorities in Brazil for the Alunorte alumina
+    refinery to reduce production by 50 percent, Alumina do Norte do Brasil SA (Alunorte) issued a force
+    majeure notice on Friday due to the production cut and current lack of clarity into what measures
+    it would take to return Alunorte to normal operations.
+notes: The state order came late on Monday 26 February 2018, so day 0 is the 27th; force majeure followed
+  on 2 March. The cut lasted until May 2019 and also halved output at Hydro's Albras smelter.

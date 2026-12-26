@@ -1,0 +1,8 @@
+id: flowers-foods
+name: Flowers Foods
+hq_country: US
+listings:
+  - {ticker: FLO, exchange: XNYS, currency: USD}
+notes: >
+  Second-largest US commercial baker (Nature's Own, Wonder, Dave's Killer Bread). A
+  buyer of flour, so wheat is a cost.

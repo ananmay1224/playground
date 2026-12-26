@@ -1,0 +1,7 @@
+id: cocoa-beans
+name: Cocoa beans
+category: crop
+hs_codes: ["180100"]  # cocoa beans, whole or broken, raw or roasted
+notes: >
+  Côte d'Ivoire and Ghana grow over half the world's cocoa, mostly on small farms, so
+  West African weather and disease (swollen shoot) move the world price.
