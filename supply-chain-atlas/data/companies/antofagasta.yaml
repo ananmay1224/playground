@@ -1,0 +1,7 @@
+id: antofagasta
+name: Antofagasta
+hq_country: GB
+listings:
+  - {ticker: ANTO, exchange: XLON, currency: GBP}
+notes: >
+  Chilean copper miner (Los Pelambres, Centinela), listed in London.

@@ -1,0 +1,7 @@
+id: chalco
+name: Chalco (Aluminum Corporation of China)
+hq_country: CN
+listings:
+  - {ticker: "2600", exchange: XHKG, currency: HKD}
+notes: >
+  State-controlled Chinese alumina and aluminium producer, with bauxite in Guinea (Boffa).

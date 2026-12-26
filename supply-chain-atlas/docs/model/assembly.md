@@ -267,6 +267,9 @@ Done on 2026-11-30.
 
 ## Open questions
 
+- **FAOSTAT coffee outliers.** The Central African Republic and Guinea get 2–3% of world
+  coffee each from imputed figures. (#65)
+
 - **Bread and eggs.** Producers for bread and flour, yeast and layer breeder shares,
   sector-level remainders, and cycles through recycled inputs. (#30)
 - **Analyses on a chain.** `impact`, `risk` and the page export still run on the

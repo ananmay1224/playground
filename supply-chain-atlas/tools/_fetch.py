@@ -22,7 +22,9 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, ".cache")
 UA = os.environ.get("ATLAS_USER_AGENT", "supply-chain-atlas research script")
-MIN_GAP = {"comtradeapi.un.org": 1.5, "www.sec.gov": 0.2, "data.sec.gov": 0.2}   # seconds between calls
+# Seconds between calls. GDELT asks for one call per 5 s and answers 429 otherwise.
+MIN_GAP = {"comtradeapi.un.org": 1.5, "www.sec.gov": 0.2, "data.sec.gov": 0.2,
+           "api.gdeltproject.org": 6.0}
 DEFAULT_GAP = 1.0
 _last = {}
 
@@ -31,8 +33,9 @@ class FetchError(Exception):
     pass
 
 
-def _path(url):
-    h = hashlib.sha1(url.encode()).hexdigest()
+def _path(url, data=None):
+    # A POST body is part of what was asked, so it's part of the key.
+    h = hashlib.sha1(url.encode() + (b"\0" + data if data else b"")).hexdigest()
     host = urllib.parse.urlparse(url).netloc or "local"
     return os.path.join(CACHE, host, h[:2], h)
 
@@ -43,7 +46,7 @@ def cached(url):
     return p if os.path.exists(p) else None
 
 
-def get(url, ttl=None, headers=None, retries=5, quota_wait=0, empty_ok=False):
+def get(url, ttl=None, headers=None, retries=5, quota_wait=0, empty_ok=False, data=None):
     """Bytes at url, from the cache when fresh enough.
 
     quota_wait: seconds to keep waiting (5 minutes at a time) on HTTP 403/429 that
@@ -52,13 +55,13 @@ def get(url, ttl=None, headers=None, retries=5, quota_wait=0, empty_ok=False):
     """
     # Some image URLs carry non-ASCII file names (TrendForce's Chinese ones).
     url = urllib.parse.quote(url, safe=":/?&=%#+,;@~!$'()*[]")
-    p = _path(url)
+    p = _path(url, data)
     if os.environ.get("ATLAS_NO_CACHE") != "1" and os.path.exists(p):
         if ttl is None or time.time() - os.path.getmtime(p) < ttl:
             with open(p, "rb") as f:
                 return f.read()
     host = urllib.parse.urlparse(url).netloc
-    req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
+    req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, **(headers or {})})
     waited, attempt, err = 0, 0, None
     while attempt < retries:
         gap = MIN_GAP.get(host, DEFAULT_GAP) - (time.time() - _last.get(host, 0))
@@ -77,6 +80,12 @@ def get(url, ttl=None, headers=None, retries=5, quota_wait=0, empty_ok=False):
             err = "empty body"
         except urllib.error.HTTPError as e:
             err = "HTTP {}".format(e.code)
+            # Python 3.9's urllib doesn't follow 308 (permanent redirect); follow it once.
+            if e.code == 308 and e.headers.get("Location") and data is None:
+                loc = urllib.parse.urljoin(url, e.headers["Location"])
+                req = urllib.request.Request(loc, headers={"User-Agent": UA, **(headers or {})})
+                attempt += 1
+                continue
             if e.code in (403, 429) and waited < quota_wait:
                 print("  {}: {}, waiting 5 minutes".format(host, err), flush=True)
                 time.sleep(300)

@@ -1,0 +1,20 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: ghana-cocoa-delivery-delay-2024
+name: Ghana to delay more cocoa deliveries
+label: crop shortfall
+start: '2024-06-12'
+status: settled
+sources:
+- myjoyonline-ghana-cocoa-delay-2024
+footprints:
+- kind: countries
+  countries:
+  - GH
+  materials:
+  - cocoa-beans
+claims:
+- text: Ghana was expected to roll forward about half its crop's contracts.
+  tier: 0
+  source: myjoyonline-ghana-cocoa-delay-2024
+  quote: The market had previously estimated Ghana would roll forward some 250,000 metric tons of cocoa, equivalent
+    to about half its current crop.

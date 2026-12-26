@@ -1,0 +1,18 @@
+# Green coffee: one sector-level site per country (FAOSTAT). Countries in a 2008
+# Wikipedia table of the top producers also cite that revision, so backtests of older
+# shocks can see them. Output and shares are in data/obs/coffee-beans/.
+# FAO's Central African Republic and Guinea figures are imputed (flag I).
+
+- {country: "BR", sources: [faostat-qcl-2025-12, wikipedia-coffee-2008], confidence: high}
+- {country: "VN", sources: [faostat-qcl-2025-12, wikipedia-coffee-2008], confidence: high}
+- {country: "CO", sources: [faostat-qcl-2025-12, wikipedia-coffee-2008], confidence: high}
+- {country: "ID", sources: [faostat-qcl-2025-12, wikipedia-coffee-2008], confidence: high}
+- {country: "ET", sources: [faostat-qcl-2025-12, wikipedia-coffee-2008], confidence: high}
+- {country: "IN", sources: [faostat-qcl-2025-12, wikipedia-coffee-2008], confidence: high}
+- {country: "MX", sources: [faostat-qcl-2025-12, wikipedia-coffee-2008], confidence: high}
+- {country: "GT", sources: [faostat-qcl-2025-12, wikipedia-coffee-2008], confidence: high}
+- {country: "HN", sources: [faostat-qcl-2025-12, wikipedia-coffee-2008], confidence: high}
+- {country: "UG", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "PE", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "CF", sources: [faostat-qcl-2025-12], confidence: low, notes: "FAO figure imputed (flag I)."}
+- {country: "GN", sources: [faostat-qcl-2025-12], confidence: low, notes: "FAO figure imputed (flag I)."}

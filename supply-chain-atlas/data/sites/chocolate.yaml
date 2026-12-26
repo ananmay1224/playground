@@ -1,0 +1,9 @@
+# Chocolate: named makers. No shares yet.
+
+- {company: hershey, country: US, sources: [wikipedia-hershey-2008], confidence: high, notes: "\"Chocolate and candy manufacturer\""}
+- {company: mondelez, country: US, sources: [wikipedia-mondelez-2012], confidence: high,
+   notes: "\"Cadbury and Milka chocolate\". Its plants are worldwide; US is its headquarters."}
+- {company: lindt, country: CH, sources: [wikipedia-lindt-2008], confidence: high,
+   notes: "\"six factories located in Kilchberg, Switzerland; Aachen, Germany; ...\""}
+- {company: nestle, country: CH, sources: [wikipedia-nestle-2008], confidence: high,
+   notes: "\"chocolate the company's second most important activity\" (from the 1920s)."}

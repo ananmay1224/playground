@@ -1,0 +1,28 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: grasberg-tunnel-collapse-2013
+name: Tunnel collapse halts Grasberg (Indonesia)
+label: mine accident
+start: '2013-05-15'
+status: settled
+sources:
+- rnz-grasberg-collapse-2013
+- fcx-8k-2013-06-12
+footprints:
+- kind: entities
+  entities:
+  - grasberg
+  capacity_loss:
+    low: 1.0
+    high: 1.0
+    tier: 0
+    source: fcx-8k-2013-06-12
+    quote: PT‐FI temporarily suspended mining and processing activities at the Grasberg complex out of
+      respect for and in sympathy of the deceased and injured workers and their families
+claims:
+- text: Freeport suspended all operations at the mine.
+  tier: 0
+  source: rnz-grasberg-collapse-2013
+  quote: The company says Freeport has suspended all operations at the mine out of respect for the workers
+    killed .
+notes: A training tunnel collapsed on 14 May 2013, killing 28; operations were suspended the next day.

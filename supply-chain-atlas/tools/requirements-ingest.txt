@@ -1,0 +1,3 @@
+# Only tools/ingest.py needs this, and only to draft news (hazard feeds and --dry-run don't).
+# Install a release recent enough for `output_config` structured outputs and `fallbacks`.
+anthropic

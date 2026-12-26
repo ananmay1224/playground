@@ -36,6 +36,8 @@ or images yourself only for what no script covers. Start with `tools/refresh.py`
 | FAOSTAT crops | `tools/faostat.py 2020-2024 [material]` (downloads its own zip) |
 | USGS minerals | `tools/usgs_mcs.py 2026 [material]`, `--find <commodity>` to see what's there |
 | SEC 10-Ks | `tools/sec.py filings/facts/grep/add <ticker>` |
+| Wikipedia as of a date | `tools/wikipedia.py grep <title> <date> <pattern>`, `add <title> <date> --as <id>` (early evidence for backtests) |
+| Press releases in SEC filings (8-K, 6-K), by text and date | `tools/efts.py search '"Grasberg" mud' --forms 8-K --from 2025-09-01 --to 2025-09-30`, then `grep <url> <pattern>` |
 | PDF text, image OCR | `tools/_extract.py` (`pdf_text`, `ocr_boxes`), on the Mac, no tokens |
 
 - Scripts print one line per file written. Don't `cat` what they wrote unless a check failed.

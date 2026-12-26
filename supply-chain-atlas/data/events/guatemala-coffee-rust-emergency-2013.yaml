@@ -1,0 +1,21 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: guatemala-coffee-rust-emergency-2013
+name: Guatemala declares a national coffee rust emergency
+label: crop disease
+start: '2013-02-08'
+status: settled
+sources:
+- inquirer-guatemala-rust-2013
+footprints:
+- kind: countries
+  countries:
+  - GT
+  materials:
+  - coffee-beans
+claims:
+- text: Rust was affecting 70% of Guatemala's crop.
+  tier: 0
+  source: inquirer-guatemala-rust-2013
+  quote: Guatemala’s President Otto Perez Molina has declared a national emergency over the spread coffee rust,
+    a fungus that is affecting 70 percent of the country’s crop.
+notes: Declared on Friday 8 February; the AP report is dated the 9th.

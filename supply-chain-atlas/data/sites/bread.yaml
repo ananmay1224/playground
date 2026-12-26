@@ -1,0 +1,7 @@
+# Bread: named bakers. No shares yet. One site per company until their bakeries are
+# entered as facilities; `country` is where most of their bread is baked.
+
+- {company: flowers-foods, country: US, sources: [flowers-foods-10k-2026, wikipedia-flowers-foods], confidence: high,
+   notes: "\"Operating more than 40 bakeries across the United States\""}
+- {company: grupo-bimbo, country: MX, sources: [wikipedia-grupo-bimbo], confidence: med,
+   notes: "Bakes in over 30 countries; the largest are Mexico and the US (Bimbo Bakeries USA). \"a presence in over 33 countries\""}

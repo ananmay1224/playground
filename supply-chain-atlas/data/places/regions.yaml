@@ -4,4 +4,11 @@
 #
 # - {id: eu, name: European Union, type: group, countries: [...]}
 
-[]
+
+# The market priced off the Dutch TTF hub (and the UK's NBP, which tracks it). Used to
+# say which plants pay the World Bank's "Natural gas, Europe" price. Russia, Belarus
+# and Ukraine are left out: their gas was priced differently.
+- id: europe
+  name: Europe (TTF gas market)
+  type: group
+  countries: [BE, BG, DE, ES, FR, GB, IE, IT, NL, "NO", PL, RO]

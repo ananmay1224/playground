@@ -1,6 +1,8 @@
 id: sandisk
 name: SanDisk
 hq_country: US
+listings:
+  - {ticker: SNDK, exchange: XNAS, currency: USD, valid_from: 2025-02-24}
 valid_from: "2025-02"
 notes: >
   Runs its NAND fabs jointly with Kioxia in Japan. This id is the company spun off

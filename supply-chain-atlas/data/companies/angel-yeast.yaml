@@ -1,5 +1,7 @@
 id: angel-yeast
 name: Angel Yeast
 hq_country: CN
+listings:
+  - {ticker: "600298", exchange: XSHG, currency: CNY}
 notes: >
   Listed in Shanghai (600298). China's largest yeast maker.

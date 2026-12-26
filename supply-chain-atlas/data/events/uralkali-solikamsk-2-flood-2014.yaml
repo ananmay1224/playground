@@ -1,0 +1,30 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: uralkali-solikamsk-2-flood-2014
+name: Brine floods Uralkali's Solikamsk-2 potash mine
+label: mine flood
+start: '2014-11-18'
+status: settled
+sources:
+- moscowtimes-uralkali-sinkhole-2014
+footprints:
+- kind: entities
+  entities:
+  - uralkali
+  materials:
+  - potash
+  capacity_loss:
+    low: 0.2
+    high: 0.24
+    tier: 0
+    source: moscowtimes-uralkali-sinkhole-2014
+    quote: We estimate that up to 24 percent of the company's capacity might be affected
+    notes: 'Low end: the mine "accounts for a fifth of the company''s capacity" (same article).'
+  notes: Solikamsk-2 only; the footprint names the whole company, so the share applies to Uralkali's output.
+claims:
+- text: Uralkali suspended Solikamsk-2 on 18 November after brine inflows.
+  tier: 0
+  source: moscowtimes-uralkali-sinkhole-2014
+  quote: The world's largest potash producer suspended Solikamsk-2 mine work on Tuesday after high levels of brine
+    inflow were detected.
+notes: Day 0 is the day work stopped; the cited report came out the next morning, so its numbers are visible from
+  19 November.

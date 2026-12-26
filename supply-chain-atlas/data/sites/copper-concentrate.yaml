@@ -1,0 +1,31 @@
+# Copper concentrate: mines, then companies. No shares yet (USGS mine output by
+# country is the next step).
+
+- {facility: escondida, sources: [wikipedia-escondida-2017-01], confidence: med}
+- {facility: grasberg, sources: [wikipedia-grasberg-2009-12], confidence: med}
+- {facility: bingham-canyon, sources: [wikipedia-bingham-2009-12], confidence: med}
+- {facility: cobre-panama, sources: [wikipedia-cobre-panama-2023-11], confidence: med}
+- {facility: las-bambas, sources: [wikipedia-las-bambas-2017-05], confidence: med}
+- {facility: mutanda, sources: [wikipedia-mutanda-2012-11], confidence: med}
+- {facility: kamoa-kakula, sources: [wikipedia-kamoa-2024-09], confidence: med}
+- {facility: el-teniente, sources: [wikipedia-el-teniente-2009-05], confidence: med}
+- {facility: cerro-verde, sources: [wikipedia-cerro-verde-2013-07], confidence: med}
+- {facility: morenci, sources: [wikipedia-morenci-2014-08], confidence: med}
+- {facility: oyu-tolgoi, sources: [wikipedia-oyu-tolgoi-2011-10], confidence: med}
+- {facility: antamina, sources: [wikipedia-antamina-2014-11], confidence: med}
+- {facility: los-pelambres, sources: [wikipedia-los-pelambres-2014-12], confidence: med}
+- {facility: buenavista, sources: [wikipedia-buenavista-2013-06], confidence: med}
+- {facility: kansanshi, sources: [wikipedia-kansanshi-2013-07], confidence: med}
+- {facility: collahuasi, sources: [wikipedia-collahuasi-2013-07], confidence: med}
+- {company: freeport-mcmoran, country: US, sources: [wikipedia-freeport-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: southern-copper, country: PE, sources: [wikipedia-southern-copper-2008-11], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: antofagasta, country: CL, sources: [wikipedia-antofagasta-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: bhp, sources: [wikipedia-bhp-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: rio-tinto, sources: [wikipedia-rio-tinto-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: glencore, sources: [wikipedia-glencore-2011-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: first-quantum, sources: [wikipedia-first-quantum-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: teck, sources: [wikipedia-teck-2009-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: anglo-american, sources: [wikipedia-anglo-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: mmg, country: PE, sources: [wikipedia-mmg-2014-10], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: ivanhoe-mines, country: CD, sources: [wikipedia-ivanhoe-2020-06], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}
+- {company: codelco, country: CL, sources: [wikipedia-codelco-2008-12], confidence: med, notes: "Company total, or what isn't placed at a plant yet. No share entered."}

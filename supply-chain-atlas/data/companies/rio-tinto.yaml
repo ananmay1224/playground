@@ -1,0 +1,9 @@
+id: rio-tinto
+name: Rio Tinto
+hq_country: GB
+listings:
+  - {ticker: RIO, exchange: XLON, currency: GBP}
+  - {ticker: RIO, exchange: XASX, currency: AUD, primary: false}
+  - {ticker: RIO, exchange: XNYS, currency: USD, primary: false, notes: ADR}
+notes: >
+  Kennecott (Bingham Canyon), Oyu Tolgoi and 30% of Escondida in copper; Rio Tinto Aluminium (ex-Alcan) smelters, Gove and Weipa bauxite.

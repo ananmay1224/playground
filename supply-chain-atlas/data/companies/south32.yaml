@@ -1,0 +1,7 @@
+id: south32
+name: South32
+hq_country: AU
+listings:
+  - {ticker: S32, exchange: XASX, currency: AUD, valid_from: 2015-05-18}
+notes: >
+  Spun out of BHP in May 2015: Hillside (South Africa), Mozal (Mozambique), Worsley alumina (Australia).

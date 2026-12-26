@@ -285,6 +285,46 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class TestExportEvents(unittest.TestCase):
+    """News for the landing page and per-cut-off impact for the backtest page."""
+    @classmethod
+    def setUpClass(cls):
+        from atlas.export import events_export
+        cls.ds = load()
+        cls.news, cls.events = events_export(cls.ds)
+
+    def test_news_is_newest_first_and_reviewed(self):
+        starts = [n["start"] for n in self.news]
+        self.assertEqual(starts, sorted(starts, reverse=True))
+        self.assertTrue(all(n["reviewed"] for n in self.news))
+        self.assertEqual({n["id"] for n in self.news}, set(self.events))
+
+    def test_cutoffs_start_on_the_day_and_end_with_everything(self):
+        for eid, ev in self.events.items():
+            n = next(x for x in self.news if x["id"] == eid)
+            self.assertEqual(ev["cutoffs"][0]["as_of"], n["start"])
+            self.assertIsNone(ev["cutoffs"][-1]["as_of"])
+            self.assertFalse(ev["cutoffs"][0]["same_as_previous"])
+
+    def test_cutoff_hides_evidence_published_later(self):
+        # TSMC's "70% of tools recovered" came out the day after the Hualien quake, so
+        # on the day the loss at its fabs is unknown and the high end is wider.
+        cs = self.events["hualien-earthquake-2024"]["cutoffs"]
+        then = {m["material"]: m for m in cs[0]["impact"]["materials"]}
+        now = {m["material"]: m for m in cs[-1]["impact"]["materials"]}
+        w = "leading-edge-logic-wafer"
+        self.assertGreater(then[w]["world_supply_lost"]["high"], now[w]["world_supply_lost"]["high"])
+
+    def test_unreviewed_draft_is_flagged(self):
+        from atlas.events import Event
+        from atlas.export import news_item
+        ev = Event(id="fake-draft", name="Fake", start="2026-12-20", footprints=[])
+        r = {"exposed": False, "materials": [], "out_of_model": []}
+        item = news_item(self.ds, ev, r, reviewed=False)
+        self.assertFalse(item["reviewed"])
+        self.assertEqual(item["impact"]["hit"], 0)
+
+
 class TestExport(unittest.TestCase):
     def test_web_data_is_current(self):
         from atlas.export import DATA_JS, render

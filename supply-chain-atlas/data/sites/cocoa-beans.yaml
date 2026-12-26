@@ -1,0 +1,18 @@
+# Cocoa beans: one sector-level site per country (FAOSTAT). Countries in a 2008
+# Wikipedia table of producers also cite that revision, so backtests of older shocks
+# can see them. Output and shares are in data/obs/cocoa-beans/.
+
+- {country: "CI", sources: [faostat-qcl-2025-12, wikipedia-cocoa-bean-2008], confidence: high}
+- {country: "GH", sources: [faostat-qcl-2025-12, wikipedia-cocoa-bean-2008], confidence: high}
+- {country: "ID", sources: [faostat-qcl-2025-12, wikipedia-cocoa-bean-2008], confidence: high}
+- {country: "CM", sources: [faostat-qcl-2025-12, wikipedia-cocoa-bean-2008], confidence: high}
+- {country: "NG", sources: [faostat-qcl-2025-12, wikipedia-cocoa-bean-2008], confidence: high}
+- {country: "BR", sources: [faostat-qcl-2025-12, wikipedia-cocoa-bean-2008], confidence: high}
+- {country: "EC", sources: [faostat-qcl-2025-12, wikipedia-cocoa-bean-2008], confidence: high}
+- {country: "DO", sources: [faostat-qcl-2025-12, wikipedia-cocoa-bean-2008], confidence: high}
+- {country: "PE", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "SL", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "CO", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "UG", sources: [faostat-qcl-2025-12], confidence: high}
+- {country: "CD", sources: [faostat-qcl-2025-12], confidence: med}
+- {country: "PG", sources: [faostat-qcl-2025-12], confidence: high}

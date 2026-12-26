@@ -1,0 +1,30 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: guinea-coup-2021
+name: Military coup in Guinea
+label: coup
+start: '2021-09-06'
+status: settled
+sources:
+- aljazeera-guinea-2021
+- reuters-guinea-bauxite-2021
+footprints:
+- kind: countries
+  countries:
+  - GN
+  materials:
+  - bauxite
+  capacity_loss:
+    low: 0.0
+    high: 0.0
+    tier: 0
+    source: reuters-guinea-bauxite-2021
+    quote: Bauxite mines say they are operating normally
+    notes: 'A risk shock: prices moved, physical supply didn''t.'
+claims:
+- text: Aluminium rose to its highest in more than a decade on supply fears.
+  tier: 0
+  source: aljazeera-guinea-2021
+  quote: Aluminum climbed to the highest in more than a decade as political unrest in Guinea fueled concerns
+    over supply of the raw material needed to make the metal.
+notes: The coup was on Sunday 5 September 2021; markets reacted on Monday 6 September.

@@ -1,0 +1,7 @@
+id: jde-peets
+name: JDE Peet's
+hq_country: NL
+listings:
+  - {ticker: JDEP, exchange: XAMS, currency: EUR, valid_from: 2020-05-29, notes: "Keurig Dr Pepper agreed to buy it in 2025; Yahoo no longer serves its prices"}
+notes: >
+  Jacobs Douwe Egberts and Peet's Coffee: one of the largest coffee roasters. Formed in 2015 from Mondelez's coffee business and Douwe Egberts.

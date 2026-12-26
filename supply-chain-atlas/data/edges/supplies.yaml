@@ -51,3 +51,41 @@
   lead_time_days: {value: 3, estimated: true}
   shipment_interval_days: {value: 7, estimated: true}
   buffer_days: *intel-buffer
+
+# Major customers named in suppliers' 10-Ks (customers above about 10% of sales).
+# These link two listed companies, which is what the supplier-to-customer share-price
+# test needs (docs/model/backtests.md, #60).
+- from: cal-maine
+  to: walmart
+  material: eggs
+  confidence: high
+  sources: [cal-maine-10k-2026]
+  share_of_supplier_output:
+    - {value: 0.300, basis: revenue, denominator: "Cal-Maine net sales", period: "2026", source: cal-maine-10k-2026, quote: "Our largest customer, Walmart Inc. (including Sam's Club), accounted for 30.0%, 33.6% and 34.0% of our consolidated net sales dollars for fiscal 2026, 2025 and 2024"}
+    - {value: 0.336, basis: revenue, denominator: "Cal-Maine net sales", period: "2025", source: cal-maine-10k-2026, quote: "accounted for 30.0%, 33.6% and 34.0%"}
+    - {value: 0.340, basis: revenue, denominator: "Cal-Maine net sales", period: "2024", source: cal-maine-10k-2026, quote: "accounted for 30.0%, 33.6% and 34.0%"}
+  notes: "Cal-Maine's fiscal year ends in late May or early June; periods are fiscal years."
+- from: flowers-foods
+  to: walmart
+  material: bread
+  confidence: high
+  sources: [flowers-foods-10k-2026]
+  share_of_supplier_output:
+    - {value: 0.215, basis: revenue, denominator: "Flowers Foods sales", period: "2025", source: flowers-foods-10k-2026, quote: "During Fiscal 2025, our largest customer, Walmart/Sam’s Club, represented 21.5% of the company’s sales."}
+- from: vital-farms
+  to: unfi
+  material: eggs
+  confidence: high
+  sources: [vital-farms-10k-2025]
+  share_of_supplier_output:
+    - {value: 0.22, basis: revenue, denominator: "Vital Farms net revenue", period: "2025", source: vital-farms-10k-2025, quote: "UNFI (the primary distributor for Whole Foods) accounted for approximately 25%, 24% and 22% of our net revenue"}
+    - {value: 0.24, basis: revenue, denominator: "Vital Farms net revenue", period: "2024", source: vital-farms-10k-2025, quote: "approximately 25%, 24% and 22%"}
+    - {value: 0.25, basis: revenue, denominator: "Vital Farms net revenue", period: "2023", source: vital-farms-10k-2025, quote: "approximately 25%, 24% and 22%"}
+- from: vital-farms
+  to: kroger
+  material: eggs
+  confidence: med
+  sources: [vital-farms-10k-2025]
+  share_of_supplier_output:
+    - {value: 0.11, basis: unstated, denominator: "Vital Farms retail sales (third-party data)", period: "2025", source: vital-farms-10k-2025, estimated: true, quote: "Kroger accounted for approximately 11%, 12% and 11% of our retail sales for the fiscal years ended 2023, 2024 and 2025"}
+  notes: "A share of consumer retail sales from third-party data, not of Vital Farms' revenue, so the basis is unstated."

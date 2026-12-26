@@ -1,0 +1,7 @@
+id: k-plus-s
+name: K+S
+hq_country: DE
+listings:
+  - {ticker: SDF, exchange: XETR, currency: EUR}
+notes: >
+  German potash and salt producer (Werra and other German mines), with the Bethune mine in Saskatchewan since 2017.

@@ -1,0 +1,7 @@
+id: hershey
+name: Hershey
+hq_country: US
+listings:
+  - {ticker: HSY, exchange: XNYS, currency: USD}
+notes: >
+  Largest US chocolate maker. Cocoa is its biggest raw-material cost.

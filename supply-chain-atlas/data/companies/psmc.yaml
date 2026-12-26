@@ -1,5 +1,7 @@
 id: psmc
 name: PSMC
 hq_country: TW
+listings:
+  - {ticker: "6770", exchange: XTAI, currency: TWD, valid_from: 2021-12-06}
 aliases: [Powerchip, Powerchip Semiconductor Manufacturing]
 notes: Makes its own-brand DRAM and runs a foundry for logic and memory.

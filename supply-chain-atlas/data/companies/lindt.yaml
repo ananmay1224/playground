@@ -1,0 +1,7 @@
+id: lindt
+name: Lindt & Sprüngli
+hq_country: CH
+listings:
+  - {ticker: LISN, exchange: XSWX, currency: CHF}
+notes: >
+  Swiss premium chocolate maker.

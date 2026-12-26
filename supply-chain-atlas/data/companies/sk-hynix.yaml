@@ -1,5 +1,7 @@
 id: sk-hynix
 name: SK hynix
 hq_country: KR
+listings:
+  - {ticker: "000660", exchange: XKRX, currency: KRW}
 aliases: [SK Group]
 notes: "TrendForce reports NAND as \"SK Group\" (SK hynix plus Solidigm)."

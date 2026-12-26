@@ -1,0 +1,23 @@
+# Copper and aluminium shock for the second-order drift test (docs/model/backtests.md).
+# Quotes are verbatim from the fetched source; day 0 is `start`.
+id: mutanda-suspension-2019
+name: Glencore to put Mutanda on care and maintenance (Congo)
+label: mine closure
+start: '2019-08-07'
+status: settled
+sources:
+- glencore-h1-2019
+footprints:
+- kind: entities
+  entities:
+  - mutanda
+  capacity_loss:
+    low: 1.0
+    high: 1.0
+    tier: 0
+    source: glencore-h1-2019
+    quote: At Mutanda, we are planning to transition the operation to temporary care and maintenance by
+      year end, reflecting its reduced economic viability in the current market environment, primarily
+      in response to low cobalt prices.
+    notes: The loss starts at year end, not on the announcement date.
+notes: Announced with Glencore's half-year results. Mutanda was also the world's largest cobalt mine.

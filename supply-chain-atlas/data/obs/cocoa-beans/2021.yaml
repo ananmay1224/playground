@@ -1,0 +1,24 @@
+# FAOSTAT crops and livestock production (QCL), 2021. Written by tools/faostat.py.
+# Countries in the top 12 in any year written, as sector-level sites. FAO prints tonnes; shares are
+# output / World total, so they're marked estimated. `flag` is FAO's: A official,
+# E estimated, I imputed, X from an international organisation.
+source: faostat-qcl-2025-12
+period: "2021"
+shares: {basis: volume, denominator: world cocoa bean production, estimated: true}
+output: {unit: t}
+market: {value: 5.77123e+06, unit: t}
+rows:
+  - {from: "cocoa-beans@CI", shares: 0.3861, output: 2.22846e+06, notes: "flag A"}
+  - {from: "cocoa-beans@GH", shares: 0.1815, output: 1.04738e+06, notes: "flag A"}
+  - {from: "cocoa-beans@ID", shares: 0.1127, output: 650612, notes: "flag A"}
+  - {from: "cocoa-beans@BR", shares: 0.0524, output: 302126, notes: "flag A"}
+  - {from: "cocoa-beans@EC", shares: 0.0523, output: 302094, notes: "flag A"}
+  - {from: "cocoa-beans@CM", shares: 0.0511, output: 295000, notes: "flag X"}
+  - {from: "cocoa-beans@NG", shares: 0.0485, output: 280000, notes: "flag X"}
+  - {from: "cocoa-beans@PE", shares: 0.0278, output: 160522, notes: "flag A"}
+  - {from: "cocoa-beans@DO", shares: 0.0122, output: 70630.9, notes: "flag A"}
+  - {from: "cocoa-beans@CO", shares: 0.0120, output: 69040, notes: "flag A"}
+  - {from: "cocoa-beans@UG", shares: 0.0081, output: 46663, notes: "flag A"}
+  - {from: "cocoa-beans@PG", shares: 0.0073, output: 41900, notes: "flag X"}
+  - {from: "cocoa-beans@CD", shares: 0.0037, output: 21500, notes: "flag X"}
+  - {from: "cocoa-beans@SL", shares: 0.0026, output: 15000, notes: "flag X"}

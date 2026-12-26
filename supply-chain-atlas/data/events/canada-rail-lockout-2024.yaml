@@ -1,0 +1,21 @@
+# Potash, coffee and cocoa shocks for the drift test. Quotes are verbatim from the sources.
+id: canada-rail-lockout-2024
+name: Canada's two big railways lock out workers
+label: rail lockout
+start: '2024-08-22'
+status: settled
+sources:
+- dtn-rail-shutdown-2024
+footprints:
+- kind: countries
+  countries:
+  - CA
+  materials:
+  - potash
+  notes: Stops rail shipments out of Saskatchewan, not mining; the government ordered arbitration the same day.
+claims:
+- text: The labour minister cited potash among the goods the railways carry.
+  tier: 0
+  source: dtn-rail-shutdown-2024
+  quote: Our railways have impacts on the water we drink with the shipment of chlorine, and they help grow the food
+    we eat, with potash mined for fertilizer.

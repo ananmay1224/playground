@@ -111,7 +111,12 @@ def cmd_grep(a):
     name, fl = filings(cik_of(a.who), a.form)
     f = pick(fl, a.fy)
     text = plain(get_text(f["url"]))
-    sentences = re.split(r"(?<=[.;])\s+|\n+", text)
+    # Some filings (Cal-Maine's) break the line after nearly every word. Treat a single
+    # line break as a space and only a blank line as a paragraph break.
+    text = re.sub(r"[ \t\xa0]*\n(?:[ \t\xa0]*\n)+[ \t\xa0]*", "\n\n", text)
+    text = re.sub(r"(?<!\n)[ \t\xa0]*\n[ \t\xa0]*(?!\n)", " ", text)
+    text = re.sub(r"[ \t\xa0]{2,}", " ", text)
+    sentences = re.split(r"(?<=[.;])\s+|\n\n+", text)
     pat = re.compile(a.pattern, re.I)
     hits = [s.strip() for s in sentences if pat.search(s) and len(s.strip()) > 20]
     print("{} {} FY{} (filed {}): {} matching sentences{}".format(

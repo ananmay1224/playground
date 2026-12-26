@@ -100,6 +100,19 @@ class Material(Node):
 
 
 @dataclass
+class Listing:
+    """Where a company's shares trade, for a time. Prices are fetched by ticker and
+    exchange (tools/prices.py); see docs/model/prices.md."""
+    ticker: str                   # the exchange's own symbol: CF, YAR, 2330, 285A
+    exchange: str                 # ISO 10383 MIC: XNYS, XNAS, XOSL, XTAI ...
+    currency: str = ""            # ISO 4217 of the quote
+    valid_from: Optional[str] = None   # first trading day under this ticker
+    valid_to: Optional[str] = None     # delisted, renamed or moved
+    primary: bool = True          # False for a secondary line (ADR, dual listing)
+    notes: str = ""
+
+
+@dataclass
 class Company(Node):
     hq_country: str = ""          # ISO 3166-1 alpha-2
     aliases: List[str] = field(default_factory=list)
@@ -110,6 +123,7 @@ class Company(Node):
     # Hand-entered "known for" materials, only where the company has no site yet.
     # Everywhere else it's worked out from sites (Atlas.known_for).
     known_for: List[str] = field(default_factory=list)
+    listings: List[Listing] = field(default_factory=list)   # empty: private, or not entered
 
 
 @dataclass

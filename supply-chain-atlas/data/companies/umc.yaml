@@ -1,3 +1,6 @@
 id: umc
 name: UMC
 hq_country: TW
+listings:
+  - {ticker: "2303", exchange: XTAI, currency: TWD}
+  - {ticker: UMC, exchange: XNYS, currency: USD, primary: false, notes: ADR}

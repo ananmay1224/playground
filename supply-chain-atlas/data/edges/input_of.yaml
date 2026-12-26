@@ -62,3 +62,17 @@
 - {from: ammonia,     to: wheat, confidence: high, notes: "Nitrogen fertiliser. Crops grow without it, at much lower yields."}
 - {from: ammonia,     to: maize, confidence: high, notes: "Nitrogen fertiliser. Crops grow without it, at much lower yields."}
 - {from: natural-gas, to: ammonia, confidence: high, notes: "Main feedstock outside China, where most ammonia is made from coal, so not marked essential."}
+
+# ---------------------------------------------------------------- Potash fertiliser
+- {from: potash, to: wheat,    confidence: high, notes: "Potassium fertiliser. Crops grow without it, at lower yields on poor soils."}
+- {from: potash, to: maize,    confidence: high, notes: "Potassium fertiliser. Crops grow without it, at lower yields on poor soils."}
+- {from: potash, to: soybeans, confidence: high, notes: "Potassium fertiliser. Soybeans take up a lot of potassium."}
+
+# ---------------------------------------------------------------- Coffee and cocoa
+- {from: coffee-beans,   to: roasted-coffee, essential: true, confidence: high}
+- {from: cocoa-beans,    to: cocoa-products, essential: true, confidence: high}
+- {from: cocoa-products, to: chocolate,      essential: true, confidence: high, notes: "Big makers also grind some of their own beans."}
+# Copper and aluminium.
+- {from: copper-concentrate, to: copper, confidence: high, notes: "Smelted and refined into cathode. Not essential: leaching (SX-EW) and scrap also make cathode."}
+- {from: bauxite, to: alumina, confidence: high, essential: true, notes: "The only commercial feedstock for alumina."}
+- {from: alumina, to: aluminium, confidence: high, essential: true, notes: "Smelters can't run without it; about 1.9 t of alumina per t of aluminium."}

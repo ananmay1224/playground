@@ -1,0 +1,7 @@
+id: unfi
+name: United Natural Foods (UNFI)
+hq_country: US
+listings:
+  - {ticker: UNFI, exchange: XNYS, currency: USD}
+notes: >
+  Grocery distributor; the main distributor for Whole Foods. Named in Vital Farms' 10-K.

@@ -70,9 +70,9 @@ class TestDocsMatchCode(unittest.TestCase):
         names = set(events.FOOTPRINT_KINDS) | set(events.PLANNED_FOOTPRINT_KINDS)
         names |= set(events.EVENT_STATUSES) | set(events.TIERS.values()) | set(events.RANGE_FIELDS)
         names |= {"TIERS", "INPUT_TIERS", "PLANNED_FOOTPRINT_KINDS", "RANGE_FIELDS",
-                  "EVENT_STATUSES", "load_events"}
+                  "EVENT_STATUSES", "load_events", "load_drafts", "parse_event", "check_event"}
         for cls in (events.Event, events.Footprint, events.Range, events.Area, events.Claim,
-                    events.OutOfModel):
+                    events.OutOfModel, events.Drafted):
             names |= {cls.__name__} | {f.name for f in fields(cls)}
         names |= {n for n in vars(impact.Impact) if not n.startswith("_")} | {"impact", "report"}
         self.check(names, "model/events.md")
@@ -91,6 +91,52 @@ class TestDocsMatchCode(unittest.TestCase):
         names = set(flows.FLOW_BASES) | {"FLOW_BASES", "MASS", "country_flows", "flows", "size"}
         names |= {"Flow"} | {f.name for f in fields(flows.Flow)}
         self.check(names, "model/flows.md")
+
+    def test_ingestion(self):
+        import sys
+        sys.path.insert(0, os.path.join(os.path.dirname(DOCS), "tools"))
+        import ingest
+        names = set(ingest.FEEDS) | {f.name for f in fields(ingest.Item)} | {"Item", "FEEDS"}
+        names |= {"SHOCK_TERMS", "GDELT_SHOCK", "EQ_RADIUS", "EQ_DEEP_KM", "EQ_SKIP_DEPTH_KM",
+                  "GDACS_RADIUS", "MAX_TEXT", "SCHEMA", "SYSTEM", "DEFAULT_MODEL", "LEDGER"}
+        names |= {"hazard_matches", "news_passes", "hazard_draft", "call_model", "news_draft",
+                  "check_evidence", "norm", "validate_draft", "write_draft", "load_ledger",
+                  "save_ledger", "summary", "accept", "reject"}
+        names |= {"Store.catalogue", "Store.text_matches"}
+        self.check(names, "model/ingestion.md")
+
+    def test_prices(self):
+        from atlas import prices
+        names = set(prices.PRICE_FREQUENCIES) | set(prices.PRICE_BASES)
+        names |= {"PriceSeries", "Listing", "PRICE_FREQUENCIES", "PRICE_BASES", "load_series",
+                  "region_covers", "share_prices", "market_prices", "month_end", "local_path", "futures_prices"}
+        names |= {f.name for f in fields(prices.PriceSeries) if f.name != "points"}
+        names |= {f.name for f in fields(model.Listing)}
+        self.check(names, "model/prices.md")
+
+    def test_backtests(self):
+        from atlas import backtest
+        names = set(backtest.LINK_ROLES) | set(backtest.LINK_VERDICTS)
+        names |= {"LINK_RULE", "LINK_ROLES", "LINK_VERDICTS", "MAX_DEPTH", "START", "MIN_MONTHS",
+                  "T_CUTOFF", "HAC_LAGS", "predict_links", "test_links", "link_regression", "ols_hac",
+                  "score", "to_json", "tag_chains", "listed_owner", "lag_profile", "LAG_MONTHS",
+                  "EVENT_RULE", "EVENT_ROLES", "EVENT_WINDOW", "ESTIMATION", "EVENT_TEST_DAYS",
+                  "predict_event", "event_study", "test_event", "event_payload", "page_payload",
+                  "FORECAST_RULE", "FORECAST_BETA_MONTHS", "FORECAST_BIG_MOVE", "forecast_link", "forecast_links",
+                  "PARTNER_RULE", "PARTNER_DIRECTIONS", "partner_forecasts", "abnormal_monthly", "lead_test",
+                  "DRIFT_RULE", "DRIFT_PLACEBO_OFFSETS", "futures_move", "drift_call", "drift_test", "priced_by"}
+        names |= set(backtest.EVENT_ROLES)
+        for cls in (backtest.LinkPrediction, backtest.LinkResult, backtest.EventPrediction, backtest.EventResult):
+            names |= {cls.__name__} | {f.name for f in fields(cls)}
+        self.check(names, "model/backtests.md")
+
+    def test_scenarios(self):
+        from atlas import scenarios
+        names = set(scenarios.SCENARIO_BASES) | {"SCENARIO_RULE", "SCENARIO_BASES", "SCENARIO_Z",
+                                                 "SCENARIO_MAX_MOVE", "exposures", "share_move", "run",
+                                                 "to_dict", "payload"}
+        names |= {scenarios.Exposure.__name__} | {f.name for f in fields(scenarios.Exposure)}
+        self.check(names, "model/scenarios.md")
 
     def test_assembly(self):
         from atlas import assemble
